@@ -13,8 +13,15 @@ freefall-pycompat.workspace = true
 tokio.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+regex.workspace = true
 hyper = { version = "=1.13.1", default-features = false, features = ["client", "http1", "http2"] }
-hyper-util = { version = "=0.1.22", default-features = false, features = ["client", "client-legacy", "http1", "http2", "tokio"] }
+hyper-util = { version = "=0.1.22", default-features = false, features = ["client", "client-legacy", "client-proxy", "http1", "http2", "tokio"] }
 hyper-rustls = { version = "=0.27.11", default-features = false, features = ["ring", "http1", "http2", "webpki-tokio", "tls12"] }
 http-body-util = "=0.1.5"
 base64 = "=0.23.1"
+# The Service trait of the proxy-aware connector (already a hyper-util dependency).
+tower-service = "=0.3.3"
+# The user's ~/.config/freefall/config.toml.
+toml = { version = "=1.2.3", default-features = false, features = ["parse", "serde", "std"] }
+# NFKC/NFD/NFC for the offline risk check, as Python's unicodedata.
+unicode-normalization = "=0.1.26"

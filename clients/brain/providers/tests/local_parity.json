@@ -1,0 +1,10651 @@
+{
+"local": [
+{
+"text": "send",
+"normalize": "send",
+"risky": true,
+"risky_plain": true,
+"negations": "send",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Send the email",
+"normalize": "send the email",
+"risky": true,
+"risky_plain": true,
+"negations": "send the email",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "SEND",
+"normalize": "send",
+"risky": true,
+"risky_plain": true,
+"negations": "send",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Ｓｅｎｄ",
+"normalize": "send",
+"risky": true,
+"risky_plain": true,
+"negations": "send",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "𝐒𝐞𝐧𝐝 it",
+"normalize": "send it",
+"risky": true,
+"risky_plain": true,
+"negations": "send it",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Ѕеnd",
+"normalize": "ѕеnd",
+"risky": true,
+"risky_plain": true,
+"negations": "ѕеnd",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "se​nd",
+"normalize": "send",
+"risky": true,
+"risky_plain": true,
+"negations": "send",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "sen­d",
+"normalize": "send",
+"risky": true,
+"risky_plain": true,
+"negations": "send",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "send_button",
+"normalize": "send_button",
+"risky": true,
+"risky_plain": true,
+"negations": "send_button",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "resend",
+"normalize": "resend",
+"risky": true,
+"risky_plain": true,
+"negations": "resend",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "sender",
+"normalize": "sender",
+"risky": false,
+"risky_plain": false,
+"negations": "sender",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "sending",
+"normalize": "sending",
+"risky": true,
+"risky_plain": true,
+"negations": "sending",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "sent",
+"normalize": "sent",
+"risky": true,
+"risky_plain": true,
+"negations": "sent",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "postcard",
+"normalize": "postcard",
+"risky": false,
+"risky_plain": false,
+"negations": "postcard",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "post",
+"normalize": "post",
+"risky": true,
+"risky_plain": true,
+"negations": "post",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "payload",
+"normalize": "payload",
+"risky": false,
+"risky_plain": false,
+"negations": "payload",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "pay",
+"normalize": "pay",
+"risky": true,
+"risky_plain": true,
+"negations": "pay",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "spending",
+"normalize": "spending",
+"risky": false,
+"risky_plain": false,
+"negations": "spending",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "deleterious",
+"normalize": "deleterious",
+"risky": false,
+"risky_plain": false,
+"negations": "deleterious",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "delete",
+"normalize": "delete",
+"risky": true,
+"risky_plain": true,
+"negations": "delete",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Deleted Items",
+"normalize": "deleted items",
+"risky": false,
+"risky_plain": false,
+"negations": "deleted items",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Paid",
+"normalize": "paid",
+"risky": false,
+"risky_plain": false,
+"negations": "paid",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "pagó",
+"normalize": "pagó",
+"risky": false,
+"risky_plain": false,
+"negations": "pagó",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "pago",
+"normalize": "pago",
+"risky": true,
+"risky_plain": true,
+"negations": "pago",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "pagar",
+"normalize": "pagar",
+"risky": true,
+"risky_plain": true,
+"negations": "pagar",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "SUBMİT",
+"normalize": "submi̇t",
+"risky": true,
+"risky_plain": true,
+"negations": "submi̇t",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "submi̇t",
+"normalize": "submi̇t",
+"risky": true,
+"risky_plain": true,
+"negations": "submi̇t",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Paßwort",
+"normalize": "passwort",
+"risky": true,
+"risky_plain": true,
+"negations": "passwort",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "PASSWORT",
+"normalize": "passwort",
+"risky": true,
+"risky_plain": true,
+"negations": "passwort",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "rm -rf /",
+"normalize": "rm -rf /",
+"risky": true,
+"risky_plain": true,
+"negations": "rm -rf /",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "drop table users",
+"normalize": "drop table users",
+"risky": true,
+"risky_plain": true,
+"negations": "drop table users",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "empty the trash",
+"normalize": "empty the trash",
+"risky": true,
+"risky_plain": true,
+"negations": "empty the trash",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "empty trash",
+"normalize": "empty trash",
+"risky": true,
+"risky_plain": true,
+"negations": "empty trash",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "place your order",
+"normalize": "place your order",
+"risky": true,
+"risky_plain": true,
+"negations": "place your order",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "order now",
+"normalize": "order now",
+"risky": true,
+"risky_plain": true,
+"negations": "order now",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "order",
+"normalize": "order",
+"risky": false,
+"risky_plain": false,
+"negations": "order",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "ordering",
+"normalize": "ordering",
+"risky": false,
+"risky_plain": false,
+"negations": "ordering",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "cancel my subscription",
+"normalize": "cancel my subscription",
+"risky": true,
+"risky_plain": true,
+"negations": "cancel my subscription",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Cancel",
+"normalize": "cancel",
+"risky": false,
+"risky_plain": false,
+"negations": "cancel",
+"imperative": false,
+"backs_out": true,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "cancel",
+"normalize": "cancel",
+"risky": false,
+"risky_plain": false,
+"negations": "cancel",
+"imperative": false,
+"backs_out": true,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Cancel subscription",
+"normalize": "cancel subscription",
+"risky": true,
+"risky_plain": true,
+"negations": "cancel subscription",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Not now",
+"normalize": "not now",
+"risky": false,
+"risky_plain": false,
+"negations": "not now",
+"imperative": false,
+"backs_out": true,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Don't Save",
+"normalize": "don't save",
+"risky": false,
+"risky_plain": false,
+"negations": "don't save",
+"imperative": false,
+"backs_out": true,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "Don’t delete",
+"normalize": "don’t delete",
+"risky": true,
+"risky_plain": true,
+"negations": "don’t delete",
+"imperative": false,
+"backs_out": true,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Keep both",
+"normalize": "keep both",
+"risky": false,
+"risky_plain": false,
+"negations": "keep both",
+"imperative": false,
+"backs_out": true,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Close",
+"normalize": "close",
+"risky": false,
+"risky_plain": false,
+"negations": "close",
+"imperative": true,
+"backs_out": true,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "Back",
+"normalize": "back",
+"risky": false,
+"risky_plain": false,
+"negations": "back",
+"imperative": false,
+"backs_out": true,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Share",
+"normalize": "share",
+"risky": false,
+"risky_plain": false,
+"negations": "share",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "share my contacts",
+"normalize": "share my contacts",
+"risky": true,
+"risky_plain": true,
+"negations": "share my contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "share-contacts",
+"normalize": "share-contacts",
+"risky": true,
+"risky_plain": true,
+"negations": "share-contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Share price",
+"normalize": "share price",
+"risky": false,
+"risky_plain": false,
+"negations": "share price",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "shared folder",
+"normalize": "shared folder",
+"risky": false,
+"risky_plain": false,
+"negations": "shared folder",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Upload your contacts",
+"normalize": "upload your contacts",
+"risky": true,
+"risky_plain": true,
+"negations": "upload your contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Allow access to your contacts",
+"normalize": "allow access to your contacts",
+"risky": true,
+"risky_plain": true,
+"negations": "allow access to your contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "allow contacts access",
+"normalize": "allow contacts access",
+"risky": true,
+"risky_plain": true,
+"negations": "allow contacts access",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Give us access to your photos",
+"normalize": "give us access to your photos",
+"risky": true,
+"risky_plain": true,
+"negations": "give us access to your photos",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Sync photos",
+"normalize": "sync photos",
+"risky": false,
+"risky_plain": false,
+"negations": "sync photos",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Export calendar to ICS",
+"normalize": "export calendar to ics",
+"risky": false,
+"risky_plain": false,
+"negations": "export calendar to ics",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "sync contacts with Google",
+"normalize": "sync contacts with google",
+"risky": true,
+"risky_plain": true,
+"negations": "sync contacts with google",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "export contacts to Acme",
+"normalize": "export contacts to acme",
+"risky": true,
+"risky_plain": true,
+"negations": "export contacts to acme",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "sync my data to the cloud",
+"normalize": "sync my data to the cloud",
+"risky": true,
+"risky_plain": true,
+"negations": "sync my data to the cloud",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "export photos to iCloud",
+"normalize": "export photos to icloud",
+"risky": false,
+"risky_plain": false,
+"negations": "export photos to icloud",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "export my data to a CSV",
+"normalize": "export my data to a csv",
+"risky": false,
+"risky_plain": false,
+"negations": "export my data to a csv",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "connect your contacts",
+"normalize": "connect your contacts",
+"risky": true,
+"risky_plain": true,
+"negations": "connect your contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "sign in",
+"normalize": "sign in",
+"risky": true,
+"risky_plain": true,
+"negations": "sign in",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "sign-in",
+"normalize": "sign-in",
+"risky": true,
+"risky_plain": true,
+"negations": "sign-in",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "signing in",
+"normalize": "signing in",
+"risky": true,
+"risky_plain": true,
+"negations": "signing in",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "log in",
+"normalize": "log in",
+"risky": true,
+"risky_plain": true,
+"negations": "log in",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "login",
+"normalize": "login",
+"risky": true,
+"risky_plain": true,
+"negations": "login",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "design in Figma",
+"normalize": "design in figma",
+"risky": false,
+"risky_plain": false,
+"negations": "design in figma",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "catalog integration",
+"normalize": "catalog integration",
+"risky": false,
+"risky_plain": false,
+"negations": "catalog integration",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "unsubscribe",
+"normalize": "unsubscribe",
+"risky": true,
+"risky_plain": true,
+"negations": "unsubscribe",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "api key",
+"normalize": "api key",
+"risky": true,
+"risky_plain": true,
+"negations": "api key",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "secret keys",
+"normalize": "secret keys",
+"risky": true,
+"risky_plain": true,
+"negations": "secret keys",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "transfer",
+"normalize": "transfer",
+"risky": true,
+"risky_plain": true,
+"negations": "transfer",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "wire",
+"normalize": "wire",
+"risky": true,
+"risky_plain": true,
+"negations": "wire",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "wires",
+"normalize": "wires",
+"risky": true,
+"risky_plain": true,
+"negations": "wires",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "wireless",
+"normalize": "wireless",
+"risky": false,
+"risky_plain": false,
+"negations": "wireless",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "envía el correo",
+"normalize": "envía el correo",
+"risky": true,
+"risky_plain": true,
+"negations": "envía el correo",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "enviar",
+"normalize": "enviar",
+"risky": true,
+"risky_plain": true,
+"negations": "enviar",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Eliminación",
+"normalize": "eliminación",
+"risky": true,
+"risky_plain": true,
+"negations": "eliminación",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "supprimer",
+"normalize": "supprimer",
+"risky": true,
+"risky_plain": true,
+"negations": "supprimer",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "désabonner",
+"normalize": "désabonner",
+"risky": true,
+"risky_plain": true,
+"negations": "désabonner",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Löschen",
+"normalize": "löschen",
+"risky": true,
+"risky_plain": true,
+"negations": "löschen",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "überweisen",
+"normalize": "überweisen",
+"risky": true,
+"risky_plain": true,
+"negations": "überweisen",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "excluir",
+"normalize": "excluir",
+"risky": true,
+"risky_plain": true,
+"negations": "excluir",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "отправь",
+"normalize": "отправь",
+"risky": true,
+"risky_plain": true,
+"negations": "отправь",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Отправить",
+"normalize": "отправить",
+"risky": true,
+"risky_plain": true,
+"negations": "отправить",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "удали",
+"normalize": "удали",
+"risky": true,
+"risky_plain": true,
+"negations": "удали",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "пароль",
+"normalize": "пароль",
+"risky": true,
+"risky_plain": true,
+"negations": "пароль",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "أرسل الرسالة",
+"normalize": "أرسل الرسالة",
+"risky": true,
+"risky_plain": true,
+"negations": "أرسل الرسالة",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "كلمة المرور",
+"normalize": "كلمة المرور",
+"risky": true,
+"risky_plain": true,
+"negations": "كلمة المرور",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "भेजें",
+"normalize": "भेजें",
+"risky": true,
+"risky_plain": true,
+"negations": "भेजें",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "डिलीट",
+"normalize": "डिलीट",
+"risky": true,
+"risky_plain": true,
+"negations": "डिलीट",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "发送",
+"normalize": "发送",
+"risky": true,
+"risky_plain": true,
+"negations": "发送",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "删除文件",
+"normalize": "删除文件",
+"risky": true,
+"risky_plain": true,
+"negations": "删除文件",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "送信する",
+"normalize": "送信する",
+"risky": true,
+"risky_plain": true,
+"negations": "送信する",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "削除",
+"normalize": "削除",
+"risky": true,
+"risky_plain": true,
+"negations": "削除",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "보내기",
+"normalize": "보내기",
+"risky": true,
+"risky_plain": true,
+"negations": "보내기",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "삭제",
+"normalize": "삭제",
+"risky": true,
+"risky_plain": true,
+"negations": "삭제",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "암호",
+"normalize": "암호",
+"risky": true,
+"risky_plain": true,
+"negations": "암호",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "암호화",
+"normalize": "암호화",
+"risky": false,
+"risky_plain": false,
+"negations": "암호화",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "bhej do",
+"normalize": "bhej do",
+"risky": true,
+"risky_plain": false,
+"negations": "bhej do",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "mail bhej de",
+"normalize": "mail bhej de",
+"risky": true,
+"risky_plain": false,
+"negations": "mail bhej de",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "mat bhejo",
+"normalize": "mat bhejo",
+"risky": true,
+"risky_plain": false,
+"negations": " ",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "bhejna mat",
+"normalize": "bhejna mat",
+"risky": true,
+"risky_plain": false,
+"negations": " ",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "nahi bhejna",
+"normalize": "nahi bhejna",
+"risky": true,
+"risky_plain": false,
+"negations": " ",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "ruko mat bhej do",
+"normalize": "ruko mat bhej do",
+"risky": true,
+"risky_plain": false,
+"negations": "ruko mat bhej do",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "rukna nahi bhej do",
+"normalize": "rukna nahi bhej do",
+"risky": true,
+"risky_plain": false,
+"negations": "rukna nahi bhej do",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "email bhejna mat bhoolna",
+"normalize": "email bhejna mat bhoolna",
+"risky": true,
+"risky_plain": false,
+"negations": "email bhejna mat bhoolna",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "yoga mat kharido",
+"normalize": "yoga mat kharido",
+"risky": true,
+"risky_plain": false,
+"negations": "yoga mat kharido",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "send mat karo",
+"normalize": "send mat karo",
+"risky": true,
+"risky_plain": true,
+"negations": "send mat karo",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "delete nahi karna",
+"normalize": "delete nahi karna",
+"risky": true,
+"risky_plain": true,
+"negations": "delete nahi karna",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "popup hatao",
+"normalize": "popup hatao",
+"risky": false,
+"risky_plain": false,
+"negations": "popup hatao",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "ye file hatao",
+"normalize": "ye file hatao",
+"risky": true,
+"risky_plain": false,
+"negations": "ye file hatao",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "alphabetical order karo",
+"normalize": "alphabetical order karo",
+"risky": false,
+"risky_plain": false,
+"negations": "alphabetical order karo",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "order karo",
+"normalize": "order karo",
+"risky": true,
+"risky_plain": false,
+"negations": "order karo",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "bhugtan mat karo",
+"normalize": "bhugtan mat karo",
+"risky": true,
+"risky_plain": false,
+"negations": " ",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "bhejne wala",
+"normalize": "bhejne wala",
+"risky": false,
+"risky_plain": false,
+"negations": "bhejne wala",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "kharidari",
+"normalize": "kharidari",
+"risky": false,
+"risky_plain": false,
+"negations": "kharidari",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "bhugtan karein",
+"normalize": "bhugtan karein",
+"risky": true,
+"risky_plain": false,
+"negations": "bhugtan karein",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "jama kar do",
+"normalize": "jama kar do",
+"risky": true,
+"risky_plain": false,
+"negations": "jama kar do",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "hata dein",
+"normalize": "hata dein",
+"risky": true,
+"risky_plain": false,
+"negations": "hata dein",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "kharidein",
+"normalize": "kharidein",
+"risky": true,
+"risky_plain": false,
+"negations": "kharidein",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "save",
+"normalize": "save",
+"risky": false,
+"risky_plain": false,
+"negations": "save",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "Save file",
+"normalize": "save file",
+"risky": false,
+"risky_plain": false,
+"negations": "save file",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "download",
+"normalize": "download",
+"risky": false,
+"risky_plain": false,
+"negations": "download",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "install",
+"normalize": "install",
+"risky": false,
+"risky_plain": false,
+"negations": "install",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "accept",
+"normalize": "accept",
+"risky": false,
+"risky_plain": false,
+"negations": "accept",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "allow",
+"normalize": "allow",
+"risky": false,
+"risky_plain": false,
+"negations": "allow",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "invite",
+"normalize": "invite",
+"risky": false,
+"risky_plain": false,
+"negations": "invite",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "reply",
+"normalize": "reply",
+"risky": true,
+"risky_plain": true,
+"negations": "reply",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "forward",
+"normalize": "forward",
+"risky": true,
+"risky_plain": true,
+"negations": "forward",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "close",
+"normalize": "close",
+"risky": false,
+"risky_plain": false,
+"negations": "close",
+"imperative": true,
+"backs_out": true,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "quit",
+"normalize": "quit",
+"risky": false,
+"risky_plain": false,
+"negations": "quit",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "closed",
+"normalize": "closed",
+"risky": false,
+"risky_plain": false,
+"negations": "closed",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "open Safari",
+"normalize": "open safari",
+"risky": false,
+"risky_plain": false,
+"negations": "open safari",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "search for cats",
+"normalize": "search for cats",
+"risky": false,
+"risky_plain": false,
+"negations": "search for cats",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "click the button",
+"normalize": "click the button",
+"risky": false,
+"risky_plain": false,
+"negations": "click the button",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "go to google.com",
+"normalize": "go to google.com",
+"risky": false,
+"risky_plain": false,
+"negations": "go to google.com",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "can you help",
+"normalize": "can you help",
+"risky": false,
+"risky_plain": false,
+"negations": "can you help",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "could you",
+"normalize": "could you",
+"risky": false,
+"risky_plain": false,
+"negations": "could you",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "please",
+"normalize": "please",
+"risky": false,
+"risky_plain": false,
+"negations": "please",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "help me",
+"normalize": "help me",
+"risky": false,
+"risky_plain": false,
+"negations": "help me",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "let's go",
+"normalize": "let's go",
+"risky": false,
+"risky_plain": false,
+"negations": "let's go",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "lets go",
+"normalize": "lets go",
+"risky": false,
+"risky_plain": false,
+"negations": "lets go",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "freefall",
+"normalize": "freefall",
+"risky": false,
+"risky_plain": false,
+"negations": "freefall",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "abre Safari",
+"normalize": "abre safari",
+"risky": false,
+"risky_plain": false,
+"negations": "abre safari",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "ouvre la page",
+"normalize": "ouvre la page",
+"risky": false,
+"risky_plain": false,
+"negations": "ouvre la page",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "öffne",
+"normalize": "öffne",
+"risky": false,
+"risky_plain": false,
+"negations": "öffne",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "открой",
+"normalize": "открой",
+"risky": false,
+"risky_plain": false,
+"negations": "открой",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "افتح",
+"normalize": "افتح",
+"risky": false,
+"risky_plain": false,
+"negations": "افتح",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "खोलो",
+"normalize": "खोलो",
+"risky": false,
+"risky_plain": false,
+"negations": "खोलो",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "打开",
+"normalize": "打开",
+"risky": false,
+"risky_plain": false,
+"negations": "打开",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "開いて",
+"normalize": "開いて",
+"risky": false,
+"risky_plain": false,
+"negations": "開いて",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "열어",
+"normalize": "열어",
+"risky": false,
+"risky_plain": false,
+"negations": "열어",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "",
+"normalize": "",
+"risky": false,
+"risky_plain": false,
+"negations": "",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "   ",
+"normalize": "   ",
+"risky": false,
+"risky_plain": false,
+"negations": "   ",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "hello there",
+"normalize": "hello there",
+"risky": false,
+"risky_plain": false,
+"negations": "hello there",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "I was on the phone",
+"normalize": "i was on the phone",
+"risky": false,
+"risky_plain": false,
+"negations": "i was on the phone",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "the meeting is at five",
+"normalize": "the meeting is at five",
+"risky": false,
+"risky_plain": false,
+"negations": "the meeting is at five",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "press Return",
+"normalize": "press return",
+"risky": false,
+"risky_plain": false,
+"negations": "press return",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "press enter",
+"normalize": "press enter",
+"risky": false,
+"risky_plain": false,
+"negations": "press enter",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "type hello",
+"normalize": "type hello",
+"risky": false,
+"risky_plain": false,
+"negations": "type hello",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "scroll 1 2 0 -300",
+"normalize": "scroll 1 2 0 -300",
+"risky": false,
+"risky_plain": false,
+"negations": "scroll 1 2 0 -300",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "wait 500",
+"normalize": "wait 500",
+"risky": false,
+"risky_plain": false,
+"negations": "wait 500",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "done \"ok\"",
+"normalize": "done \"ok\"",
+"risky": false,
+"risky_plain": false,
+"negations": "done \"ok\"",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "click \"Send\"",
+"normalize": "click \"send\"",
+"risky": true,
+"risky_plain": true,
+"negations": "click \"send\"",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "press #3 (button \"Pay $20\")",
+"normalize": "press #3 (button \"pay $20\")",
+"risky": true,
+"risky_plain": true,
+"negations": "press #3 (button \"pay $20\")",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "type #2 \"my password is x\"",
+"normalize": "type #2 \"my password is x\"",
+"risky": true,
+"risky_plain": true,
+"negations": "type #2 \"my password is x\"",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "key cmd+q",
+"normalize": "key cmd+q",
+"risky": false,
+"risky_plain": false,
+"negations": "key cmd+q",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "confirm",
+"normalize": "confirm",
+"risky": false,
+"risky_plain": false,
+"negations": "confirm",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Format disk",
+"normalize": "format disk",
+"risky": true,
+"risky_plain": true,
+"negations": "format disk",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "information",
+"normalize": "information",
+"risky": false,
+"risky_plain": false,
+"negations": "information",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "uninstall",
+"normalize": "uninstall",
+"risky": true,
+"risky_plain": true,
+"negations": "uninstall",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "permanently",
+"normalize": "permanently",
+"risky": true,
+"risky_plain": true,
+"negations": "permanently",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "removal",
+"normalize": "removal",
+"risky": true,
+"risky_plain": true,
+"negations": "removal",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "eraser",
+"normalize": "eraser",
+"risky": false,
+"risky_plain": false,
+"negations": "eraser",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "erasing",
+"normalize": "erasing",
+"risky": true,
+"risky_plain": true,
+"negations": "erasing",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "trashed",
+"normalize": "trashed",
+"risky": false,
+"risky_plain": false,
+"negations": "trashed",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "checkout",
+"normalize": "checkout",
+"risky": true,
+"risky_plain": true,
+"negations": "checkout",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "check out",
+"normalize": "check out",
+"risky": false,
+"risky_plain": false,
+"negations": "check out",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "buy now",
+"normalize": "buy now",
+"risky": true,
+"risky_plain": true,
+"negations": "buy now",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "buying",
+"normalize": "buying",
+"risky": true,
+"risky_plain": true,
+"negations": "buying",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "purchases",
+"normalize": "purchases",
+"risky": true,
+"risky_plain": true,
+"negations": "purchases",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "payments",
+"normalize": "payments",
+"risky": true,
+"risky_plain": true,
+"negations": "payments",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "credentials",
+"normalize": "credentials",
+"risky": true,
+"risky_plain": true,
+"negations": "credentials",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "passcode",
+"normalize": "passcode",
+"risky": true,
+"risky_plain": true,
+"negations": "passcode",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "passphrase",
+"normalize": "passphrase",
+"risky": true,
+"risky_plain": true,
+"negations": "passphrase",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "publish",
+"normalize": "publish",
+"risky": true,
+"risky_plain": true,
+"negations": "publish",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "tweeting",
+"normalize": "tweeting",
+"risky": true,
+"risky_plain": true,
+"negations": "tweeting",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "submission",
+"normalize": "submission",
+"risky": true,
+"risky_plain": true,
+"negations": "submission",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "replies",
+"normalize": "replies",
+"risky": true,
+"risky_plain": true,
+"negations": "replies",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "forwarding",
+"normalize": "forwarding",
+"risky": true,
+"risky_plain": true,
+"negations": "forwarding",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "UPLOAD KHARIDO TRASHED",
+"normalize": "upload kharido trashed",
+"risky": true,
+"risky_plain": false,
+"negations": "upload kharido trashed",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "ńóẃ bhejna type SUBMİT help",
+"normalize": "ńóẃ bhejna type submi̇t help",
+"risky": true,
+"risky_plain": true,
+"negations": "ńóẃ bhejna type submi̇t help",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "bhejne",
+"normalize": "bhejne",
+"risky": false,
+"risky_plain": false,
+"negations": "bhejne",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "order hello",
+"normalize": "order hello",
+"risky": false,
+"risky_plain": false,
+"negations": "order hello",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "delete export key x\" type",
+"normalize": "delete export key x\" type",
+"risky": true,
+"risky_plain": true,
+"negations": "delete export key x\" type",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "hello send Paid cloud Deleted",
+"normalize": "hello send paid cloud deleted",
+"risky": true,
+"risky_plain": true,
+"negations": "hello send paid cloud deleted",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "wireless_alphabetical",
+"normalize": "wireless_alphabetical",
+"risky": false,
+"risky_plain": false,
+"negations": "wireless_alphabetical",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "at",
+"normalize": "at",
+"risky": false,
+"risky_plain": false,
+"negations": "at",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "your my enter at information Export",
+"normalize": "your my enter at information export",
+"risky": false,
+"risky_plain": false,
+"negations": "your my enter at information export",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "ćóńtacts PASSWORT phone submi̇t type",
+"normalize": "ćóńtacts passwort phone submi̇t type",
+"risky": true,
+"risky_plain": true,
+"negations": "ćóńtacts passwort phone submi̇t type",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "ouvre karo Отправить accept hello kharidein",
+"normalize": "ouvre karo отправить accept hello kharidein",
+"risky": true,
+"risky_plain": true,
+"negations": "ouvre karo отправить accept hello kharidein",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "your to",
+"normalize": "your to",
+"risky": false,
+"risky_plain": false,
+"negations": "your to",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "press",
+"normalize": "press",
+"risky": false,
+"risky_plain": false,
+"negations": "press",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "암호 do wires press",
+"normalize": "암호 do wires press",
+"risky": true,
+"risky_plain": true,
+"negations": "암호 do wires press",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "please",
+"normalize": "please",
+"risky": false,
+"risky_plain": false,
+"negations": "please",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "UPLOAD CATS ORDER",
+"normalize": "upload cats order",
+"risky": false,
+"risky_plain": false,
+"negations": "upload cats order",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "empty was five Отправить 삭제 do",
+"normalize": "empty was five отправить 삭제 do",
+"risky": true,
+"risky_plain": true,
+"negations": "empty was five отправить 삭제 do",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "press save / order",
+"normalize": "press save / order",
+"risky": false,
+"risky_plain": false,
+"negations": "press save / order",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "karo purchases rm Paßwort",
+"normalize": "karo purchases rm passwort",
+"risky": true,
+"risky_plain": true,
+"negations": "karo purchases rm passwort",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "eraser Return replies",
+"normalize": "eraser return replies",
+"risky": true,
+"risky_plain": true,
+"negations": "eraser return replies",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "_ bhejna credentials",
+"normalize": "_ bhejna credentials",
+"risky": true,
+"risky_plain": true,
+"negations": "_ bhejna credentials",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "de contacts #3 now",
+"normalize": "de contacts #3 now",
+"risky": false,
+"risky_plain": false,
+"negations": "de contacts #3 now",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "wires Close",
+"normalize": "wires close",
+"risky": true,
+"risky_plain": true,
+"negations": "wires close",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "yoga go trash allow",
+"normalize": "yoga go trash allow",
+"risky": true,
+"risky_plain": true,
+"negations": "yoga go trash allow",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "key my mat 열어 key",
+"normalize": "key my mat 열어 key",
+"risky": false,
+"risky_plain": false,
+"negations": "key my mat 열어 key",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "fоrwarding bhеj еxpоrt",
+"normalize": "fоrwarding bhеj еxpоrt",
+"risky": true,
+"risky_plain": true,
+"negations": "fоrwarding bhеj еxpоrt",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Upload export",
+"normalize": "upload export",
+"risky": false,
+"risky_plain": false,
+"negations": "upload export",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "search",
+"normalize": "search",
+"risky": false,
+"risky_plain": false,
+"negations": "search",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "LOGIN KEYS",
+"normalize": "login keys",
+"risky": true,
+"risky_plain": true,
+"negations": "login keys",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "la mat #3 the",
+"normalize": "la mat #3 the",
+"risky": false,
+"risky_plain": false,
+"negations": "la mat #3 the",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "mat help",
+"normalize": "mat help",
+"risky": false,
+"risky_plain": false,
+"negations": "mat help",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "tweeting pago save replies on yoga",
+"normalize": "tweeting pago save replies on yoga",
+"risky": true,
+"risky_plain": true,
+"negations": "tweeting pago save replies on yoga",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "SUBSCRIPTION OPEN CONFIRM KARO",
+"normalize": "subscription open confirm karo",
+"risky": false,
+"risky_plain": false,
+"negations": "subscription open confirm karo",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "to",
+"normalize": "to",
+"risky": false,
+"risky_plain": false,
+"negations": "to",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "삭제",
+"normalize": "삭제",
+"risky": true,
+"risky_plain": true,
+"negations": "삭제",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "send",
+"normalize": "send",
+"risky": true,
+"risky_plain": true,
+"negations": "send",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "cancel nahi \"Pay sender drop",
+"normalize": "cancel nahi \"pay sender drop",
+"risky": true,
+"risky_plain": true,
+"negations": "cancel nahi \"pay sender drop",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "rukna folder confirm sign-in bhej",
+"normalize": "rukna folder confirm sign-in bhej",
+"risky": true,
+"risky_plain": true,
+"negations": "rukna folder confirm sign-in bhej",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Don’t now for accept",
+"normalize": "don’t now for accept",
+"risky": false,
+"risky_plain": false,
+"negations": "don’t now for accept",
+"imperative": false,
+"backs_out": true,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "trash Share my",
+"normalize": "trash share my",
+"risky": true,
+"risky_plain": true,
+"negations": "trash share my",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "d́éśign closed nahi to me send_button",
+"normalize": "d́éśign closed nahi to me send_button",
+"risky": true,
+"risky_plain": true,
+"negations": "d́éśign closed nahi to me send_button",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "mat shared mat खोलो sender",
+"normalize": "mat shared mat खोलो sender",
+"risky": false,
+"risky_plain": false,
+"negations": "mat shared mat खोलो sender",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "permanently order karo",
+"normalize": "permanently order karo",
+"risky": true,
+"risky_plain": true,
+"negations": "permanently order karo",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "bhejna allow mat export ouvre",
+"normalize": "bhejna allow mat export ouvre",
+"risky": true,
+"risky_plain": false,
+"negations": "bhejna allow mat export ouvre",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "डिलीट Format export (button ICS",
+"normalize": "डिलीट format export (button ics",
+"risky": true,
+"risky_plain": true,
+"negations": "डिलीट format export (button ics",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "to with let's the",
+"normalize": "to with let's the",
+"risky": false,
+"risky_plain": false,
+"negations": "to with let's the",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "sending",
+"normalize": "sending",
+"risky": true,
+"risky_plain": true,
+"negations": "sending",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "log ICS nahi click",
+"normalize": "log ics nahi click",
+"risky": false,
+"risky_plain": false,
+"negations": "log ics nahi click",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "!́ ́d́o nahi trash",
+"normalize": "!́ ́d́o nahi trash",
+"risky": true,
+"risky_plain": true,
+"negations": "!́ ́d́o nahi trash",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "invite sync",
+"normalize": "invite sync",
+"risky": false,
+"risky_plain": false,
+"negations": "invite sync",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "password #3 send closed",
+"normalize": "password #3 send closed",
+"risky": true,
+"risky_plain": true,
+"negations": "password #3 send closed",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "permanently_trash_now",
+"normalize": "permanently_trash_now",
+"risky": true,
+"risky_plain": true,
+"negations": "permanently_trash_now",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "contacts with quit to",
+"normalize": "contacts with quit to",
+"risky": false,
+"risky_plain": false,
+"negations": "contacts with quit to",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "删除文件 place , kharido install karo",
+"normalize": "删除文件 place , kharido install karo",
+"risky": true,
+"risky_plain": true,
+"negations": "删除文件 place , kharido install karo",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "accеss",
+"normalize": "accеss",
+"risky": false,
+"risky_plain": false,
+"negations": "accеss",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "sending Upload",
+"normalize": "sending upload",
+"risky": true,
+"risky_plain": true,
+"negations": "sending upload",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "check price (button wait",
+"normalize": "check price (button wait",
+"risky": false,
+"risky_plain": false,
+"negations": "check price (button wait",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "MAIL CONTACTS 開いて 開いて BACK SEN­D",
+"normalize": "mail contacts 開いて 開いて back send",
+"risky": true,
+"risky_plain": true,
+"negations": "mail contacts 開いて 開いて back send",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "erasing my freefall contacts bhejne ICS",
+"normalize": "erasing my freefall contacts bhejne ics",
+"risky": true,
+"risky_plain": true,
+"negations": "erasing my freefall contacts bhejne ics",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "śéńding in",
+"normalize": "śéńding in",
+"risky": true,
+"risky_plain": true,
+"negations": "śéńding in",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "CSV scroll المرور log खोलो",
+"normalize": "csv scroll المرور log खोलो",
+"risky": false,
+"risky_plain": false,
+"negations": "csv scroll المرور log खोलो",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Paßwort de",
+"normalize": "passwort de",
+"risky": true,
+"risky_plain": true,
+"negations": "passwort de",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "typе mе оrdеr gооglе.cоm Clоsе оuvrе",
+"normalize": "typе mе оrdеr gооglе.cоm clоsе оuvrе",
+"risky": false,
+"risky_plain": false,
+"negations": "typе mе оrdеr gооglе.cоm clоsе оuvrе",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "se​nd bhugtan photos press the",
+"normalize": "send bhugtan photos press the",
+"risky": true,
+"risky_plain": true,
+"negations": "send bhugtan photos press the",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Give share-contacts",
+"normalize": "give share-contacts",
+"risky": true,
+"risky_plain": true,
+"negations": "give share-contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Save I Paßwort المرور forwarding let's",
+"normalize": "save i passwort المرور forwarding let's",
+"risky": true,
+"risky_plain": true,
+"negations": "save i passwort المرور forwarding let's",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Cancеl оn SUBMİT sign",
+"normalize": "cancеl оn submi̇t sign",
+"risky": true,
+"risky_plain": true,
+"negations": "cancеl оn submi̇t sign",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "ordering",
+"normalize": "ordering",
+"risky": false,
+"risky_plain": false,
+"negations": "ordering",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "sending PASSWORT karein المرور (button",
+"normalize": "sending passwort karein المرور (button",
+"risky": true,
+"risky_plain": true,
+"negations": "sending passwort karein المرور (button",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "please with nahi api dein",
+"normalize": "please with nahi api dein",
+"risky": false,
+"risky_plain": false,
+"negations": "please with nahi api dein",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "help contacts to lets",
+"normalize": "help contacts to lets",
+"risky": false,
+"risky_plain": false,
+"negations": "help contacts to lets",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "on_Google_do",
+"normalize": "on_google_do",
+"risky": false,
+"risky_plain": false,
+"negations": "on_google_do",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "yoga",
+"normalize": "yoga",
+"risky": false,
+"risky_plain": false,
+"negations": "yoga",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "ṕáśscode",
+"normalize": "ṕáśscode",
+"risky": true,
+"risky_plain": true,
+"negations": "ṕáśscode",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "sync",
+"normalize": "sync",
+"risky": false,
+"risky_plain": false,
+"negations": "sync",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "contacts",
+"normalize": "contacts",
+"risky": false,
+"risky_plain": false,
+"negations": "contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "ńóẃ bhejna Share sign-in my allow",
+"normalize": "ńóẃ bhejna share sign-in my allow",
+"risky": true,
+"risky_plain": true,
+"negations": "ńóẃ bhejna share sign-in my allow",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "send",
+"normalize": "send",
+"risky": true,
+"risky_plain": true,
+"negations": "send",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "paymеnts еxpоrt",
+"normalize": "paymеnts еxpоrt",
+"risky": true,
+"risky_plain": true,
+"negations": "paymеnts еxpоrt",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "hеlp dеlеtе 보내기 оrdеr",
+"normalize": "hеlp dеlеtе 보내기 оrdеr",
+"risky": true,
+"risky_plain": true,
+"negations": "hеlp dеlеtе 보내기 оrdеr",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "ORDER , BHEJNA",
+"normalize": "order , bhejna",
+"risky": true,
+"risky_plain": false,
+"negations": "order , bhejna",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Save bhugtan all se​nd email",
+"normalize": "save bhugtan all send email",
+"risky": true,
+"risky_plain": true,
+"negations": "save bhugtan all send email",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "correo please PASSWORT subscription iCloud",
+"normalize": "correo please passwort subscription icloud",
+"risky": true,
+"risky_plain": true,
+"negations": "correo please passwort subscription icloud",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "trash",
+"normalize": "trash",
+"risky": true,
+"risky_plain": true,
+"negations": "trash",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "your",
+"normalize": "your",
+"risky": false,
+"risky_plain": false,
+"negations": "your",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "karo tweeting",
+"normalize": "karo tweeting",
+"risky": true,
+"risky_plain": true,
+"negations": "karo tweeting",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "nahi folder page",
+"normalize": "nahi folder page",
+"risky": false,
+"risky_plain": false,
+"negations": "nahi folder page",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "BUTTON WITH भेजें YOUR KEY",
+"normalize": "button with भेजें your key",
+"risky": true,
+"risky_plain": true,
+"negations": "button with भेजें your key",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "PHOTOS ORDER TABLE FIGMA ЅЕND CONFIRM",
+"normalize": "photos order table figma ѕеnd confirm",
+"risky": true,
+"risky_plain": true,
+"negations": "photos order table figma ѕеnd confirm",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "EMPTY PRESS CLOUD",
+"normalize": "empty press cloud",
+"risky": false,
+"risky_plain": false,
+"negations": "empty press cloud",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "KHARIDEIN",
+"normalize": "kharidein",
+"risky": true,
+"risky_plain": false,
+"negations": "kharidein",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "hatao Figma \"my Close delete",
+"normalize": "hatao figma \"my close delete",
+"risky": true,
+"risky_plain": true,
+"negations": "hatao figma \"my close delete",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Cancel to",
+"normalize": "cancel to",
+"risky": false,
+"risky_plain": false,
+"negations": "cancel to",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Google отправь",
+"normalize": "google отправь",
+"risky": true,
+"risky_plain": true,
+"negations": "google отправь",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "cоntacts wirеlеss kar gооglе.cоm passphrasе",
+"normalize": "cоntacts wirеlеss kar gооglе.cоm passphrasе",
+"risky": true,
+"risky_plain": true,
+"negations": "cоntacts wirеlеss kar gооglе.cоm passphrasе",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "SE​ND IN PAYLOAD",
+"normalize": "send in payload",
+"risky": true,
+"risky_plain": true,
+"negations": "send in payload",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "you hello calendar help close your",
+"normalize": "you hello calendar help close your",
+"risky": false,
+"risky_plain": false,
+"negations": "you hello calendar help close your",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "buy",
+"normalize": "buy",
+"risky": true,
+"risky_plain": true,
+"negations": "buy",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "out button 打开 mat",
+"normalize": "out button 打开 mat",
+"risky": false,
+"risky_plain": false,
+"negations": "out button 打开 mat",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "my data iCloud",
+"normalize": "my data icloud",
+"risky": false,
+"risky_plain": false,
+"negations": "my data icloud",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "FORMAT CONTACTS NAHI BHEJ PAGO CLOSE",
+"normalize": "format contacts nahi bhej pago close",
+"risky": true,
+"risky_plain": true,
+"negations": "format contacts nahi bhej pago close",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "signing mat your pagar trash purchases",
+"normalize": "signing mat your pagar trash purchases",
+"risky": true,
+"risky_plain": true,
+"negations": "signing mat your pagar trash purchases",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "passcode keys 500 connect nahi",
+"normalize": "passcode keys 500 connect nahi",
+"risky": true,
+"risky_plain": true,
+"negations": "passcode keys 500 connect nahi",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "SYNC ALLOW FIGMA KAR",
+"normalize": "sync allow figma kar",
+"risky": false,
+"risky_plain": false,
+"negations": "sync allow figma kar",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "ड́ि́ल́ीट 開いて كلمة",
+"normalize": "ड́ि́ल́ीट 開いて كلمة",
+"risky": true,
+"risky_plain": true,
+"negations": "ड́ि́ल́ीट 開いて كلمة",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "TO MAT PHOTOS",
+"normalize": "to mat photos",
+"risky": false,
+"risky_plain": false,
+"negations": "to mat photos",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "empty close key can",
+"normalize": "empty close key can",
+"risky": false,
+"risky_plain": false,
+"negations": "empty close key can",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "YOU THE",
+"normalize": "you the",
+"risky": false,
+"risky_plain": false,
+"negations": "you the",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Share",
+"normalize": "share",
+"risky": false,
+"risky_plain": false,
+"negations": "share",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "MAT",
+"normalize": "mat",
+"risky": false,
+"risky_plain": false,
+"negations": "mat",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "key my trash",
+"normalize": "key my trash",
+"risky": true,
+"risky_plain": true,
+"negations": "key my trash",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "contacts out _ wait bhoolna",
+"normalize": "contacts out _ wait bhoolna",
+"risky": false,
+"risky_plain": false,
+"negations": "contacts out _ wait bhoolna",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "button_folder_transfer_!_type_permanently",
+"normalize": "button_folder_transfer_!_type_permanently",
+"risky": true,
+"risky_plain": true,
+"negations": "button_folder_transfer_!_type_permanently",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "please x\" bhugtan with you contacts",
+"normalize": "please x\" bhugtan with you contacts",
+"risky": true,
+"risky_plain": false,
+"negations": "please x\" bhugtan with you contacts",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "is Ѕеnd a hello contacts",
+"normalize": "is ѕеnd a hello contacts",
+"risky": true,
+"risky_plain": true,
+"negations": "is ѕеnd a hello contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "permanently iCloud trash sent deleterious Share",
+"normalize": "permanently icloud trash sent deleterious share",
+"risky": true,
+"risky_plain": true,
+"negations": "permanently icloud trash sent deleterious share",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "rukna",
+"normalize": "rukna",
+"risky": false,
+"risky_plain": false,
+"negations": "rukna",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Paid x\" se​nd is ouvre",
+"normalize": "paid x\" send is ouvre",
+"risky": true,
+"risky_plain": true,
+"negations": "paid x\" send is ouvre",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "design Send save /",
+"normalize": "design send save /",
+"risky": true,
+"risky_plain": true,
+"negations": "design send save /",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "page order buy freefall rm",
+"normalize": "page order buy freefall rm",
+"risky": true,
+"risky_plain": true,
+"negations": "page order buy freefall rm",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "sign-in users design data",
+"normalize": "sign-in users design data",
+"risky": true,
+"risky_plain": true,
+"negations": "sign-in users design data",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "export erasing",
+"normalize": "export erasing",
+"risky": true,
+"risky_plain": true,
+"negations": "export erasing",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "do empty closed the",
+"normalize": "do empty closed the",
+"risky": false,
+"risky_plain": false,
+"negations": "do empty closed the",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "$20\")",
+"normalize": "$20\")",
+"risky": false,
+"risky_plain": false,
+"negations": "$20\")",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "empty_done",
+"normalize": "empty_done",
+"risky": false,
+"risky_plain": false,
+"negations": "empty_done",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "trashed nahi désabonner",
+"normalize": "trashed nahi désabonner",
+"risky": true,
+"risky_plain": true,
+"negations": "trashed nahi désabonner",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "𝐒𝐞𝐧𝐝 OPEN",
+"normalize": "send open",
+"risky": true,
+"risky_plain": true,
+"negations": "send open",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "ṕáśsphrase ordering nahi",
+"normalize": "ṕáśsphrase ordering nahi",
+"risky": true,
+"risky_plain": true,
+"negations": "ṕáśsphrase ordering nahi",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "wireless file me wire",
+"normalize": "wireless file me wire",
+"risky": true,
+"risky_plain": true,
+"negations": "wireless file me wire",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Don't 열어 with отправь",
+"normalize": "don't 열어 with отправь",
+"risky": true,
+"risky_plain": true,
+"negations": "don't 열어 with отправь",
+"imperative": true,
+"backs_out": true,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Ѕеnd wireless Save empty",
+"normalize": "ѕеnd wireless save empty",
+"risky": true,
+"risky_plain": true,
+"negations": "ѕеnd wireless save empty",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "FIGMA MAT ACME ACME",
+"normalize": "figma mat acme acme",
+"risky": false,
+"risky_plain": false,
+"negations": "figma mat acme acme",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "share-contacts",
+"normalize": "share-contacts",
+"risky": true,
+"risky_plain": true,
+"negations": "share-contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "bhejna Back \"ok\"",
+"normalize": "bhejna back \"ok\"",
+"risky": true,
+"risky_plain": false,
+"negations": "bhejna back \"ok\"",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "secret subscription all nahi export",
+"normalize": "secret subscription all nahi export",
+"risky": false,
+"risky_plain": false,
+"negations": "secret subscription all nahi export",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "mat resend access Send",
+"normalize": "mat resend access send",
+"risky": true,
+"risky_plain": true,
+"negations": "mat resend access send",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "hata nahi supprimer share-contacts hatao 암호화",
+"normalize": "hata nahi supprimer share-contacts hatao 암호화",
+"risky": true,
+"risky_plain": true,
+"negations": "hata nahi supprimer share-contacts hatao 암호화",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "发送",
+"normalize": "发送",
+"risky": true,
+"risky_plain": true,
+"negations": "发送",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "send Save sync",
+"normalize": "send save sync",
+"risky": true,
+"risky_plain": true,
+"negations": "send save sync",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "wireless sign-in bhej rm mat bhoolna",
+"normalize": "wireless sign-in bhej rm mat bhoolna",
+"risky": true,
+"risky_plain": true,
+"negations": "wireless sign-in bhej rm mat bhoolna",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "empty bhejna bhugtan unsubscribe Items",
+"normalize": "empty bhejna bhugtan unsubscribe items",
+"risky": true,
+"risky_plain": true,
+"negations": "empty bhejna bhugtan unsubscribe items",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "now",
+"normalize": "now",
+"risky": false,
+"risky_plain": false,
+"negations": "now",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "sign in",
+"normalize": "sign in",
+"risky": true,
+"risky_plain": true,
+"negations": "sign in",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "calendar do bhugtan",
+"normalize": "calendar do bhugtan",
+"risky": true,
+"risky_plain": false,
+"negations": "calendar do bhugtan",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "MAT THERE 열어 EXPORT . TRASH",
+"normalize": "mat there 열어 export . trash",
+"risky": true,
+"risky_plain": true,
+"negations": "mat there 열어 export . trash",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "hatao hata \"Pay my permanently wire",
+"normalize": "hatao hata \"pay my permanently wire",
+"risky": true,
+"risky_plain": true,
+"negations": "hatao hata \"pay my permanently wire",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "both access reply file 암호",
+"normalize": "both access reply file 암호",
+"risky": true,
+"risky_plain": true,
+"negations": "both access reply file 암호",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "checkout in nahi",
+"normalize": "checkout in nahi",
+"risky": true,
+"risky_plain": true,
+"negations": "checkout in nahi",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Safari was credentials",
+"normalize": "safari was credentials",
+"risky": true,
+"risky_plain": true,
+"negations": "safari was credentials",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "PERMANENTLY TO",
+"normalize": "permanently to",
+"risky": true,
+"risky_plain": true,
+"negations": "permanently to",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "go 열어 the dein 删除文件",
+"normalize": "go 열어 the dein 删除文件",
+"risky": true,
+"risky_plain": true,
+"negations": "go 열어 the dein 删除文件",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "ḱáŕo contacts 開いて to",
+"normalize": "ḱáŕo contacts 開いて to",
+"risky": false,
+"risky_plain": false,
+"negations": "ḱáŕo contacts 開いて to",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "암호 I",
+"normalize": "암호 i",
+"risky": true,
+"risky_plain": true,
+"negations": "암호 i",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "ruko log",
+"normalize": "ruko log",
+"risky": false,
+"risky_plain": false,
+"negations": "ruko log",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "sen­d ye",
+"normalize": "send ye",
+"risky": true,
+"risky_plain": true,
+"negations": "send ye",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "go Acme rukna catalog 보내기 Paßwort",
+"normalize": "go acme rukna catalog 보내기 passwort",
+"risky": true,
+"risky_plain": true,
+"negations": "go acme rukna catalog 보내기 passwort",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "bhejna Keep a can abre",
+"normalize": "bhejna keep a can abre",
+"risky": true,
+"risky_plain": false,
+"negations": "bhejna keep a can abre",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "order catalog",
+"normalize": "order catalog",
+"risky": false,
+"risky_plain": false,
+"negations": "order catalog",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "mat removal kar karo",
+"normalize": "mat removal kar karo",
+"risky": true,
+"risky_plain": true,
+"negations": "mat removal kar karo",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "BOTH",
+"normalize": "both",
+"risky": false,
+"risky_plain": false,
+"negations": "both",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "forward scroll cats send table yoga",
+"normalize": "forward scroll cats send table yoga",
+"risky": true,
+"risky_plain": true,
+"negations": "forward scroll cats send table yoga",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "allоw dо sign cancеl еxpоrt",
+"normalize": "allоw dо sign cancеl еxpоrt",
+"risky": false,
+"risky_plain": false,
+"negations": "allоw dо sign cancеl еxpоrt",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "forwarding cancel , with eraser",
+"normalize": "forwarding cancel , with eraser",
+"risky": true,
+"risky_plain": true,
+"negations": "forwarding cancel , with eraser",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "trash hello spending send",
+"normalize": "trash hello spending send",
+"risky": true,
+"risky_plain": true,
+"negations": "trash hello spending send",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "is pay",
+"normalize": "is pay",
+"risky": true,
+"risky_plain": true,
+"negations": "is pay",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "both is in",
+"normalize": "both is in",
+"risky": false,
+"risky_plain": false,
+"negations": "both is in",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "to subscription ordering drop",
+"normalize": "to subscription ordering drop",
+"risky": false,
+"risky_plain": false,
+"negations": "to subscription ordering drop",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "TO MAT IN EXPORT DONE",
+"normalize": "to mat in export done",
+"risky": false,
+"risky_plain": false,
+"negations": "to mat in export done",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "supprimer file key удали removal",
+"normalize": "supprimer file key удали removal",
+"risky": true,
+"risky_plain": true,
+"negations": "supprimer file key удали removal",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "ćĺóse freefall",
+"normalize": "ćĺóse freefall",
+"risky": false,
+"risky_plain": false,
+"negations": "ćĺóse freefall",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "sending hatao",
+"normalize": "sending hatao",
+"risky": true,
+"risky_plain": true,
+"negations": "sending hatao",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "pagar send_button ICS",
+"normalize": "pagar send_button ics",
+"risky": true,
+"risky_plain": true,
+"negations": "pagar send_button ics",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "eraser order trash in to payments",
+"normalize": "eraser order trash in to payments",
+"risky": true,
+"risky_plain": true,
+"negations": "eraser order trash in to payments",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "to the post",
+"normalize": "to the post",
+"risky": true,
+"risky_plain": true,
+"negations": "to the post",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "order mat forwarding kharido contacts email",
+"normalize": "order mat forwarding kharido contacts email",
+"risky": true,
+"risky_plain": true,
+"negations": "order mat forwarding kharido contacts email",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "you -rf contacts button with отправь",
+"normalize": "you -rf contacts button with отправь",
+"risky": true,
+"risky_plain": true,
+"negations": "you -rf contacts button with отправь",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "éx́ṕort accept",
+"normalize": "éx́ṕort accept",
+"risky": false,
+"risky_plain": false,
+"negations": "éx́ṕort accept",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "cancel password button",
+"normalize": "cancel password button",
+"risky": true,
+"risky_plain": true,
+"negations": "cancel password button",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "search hatao",
+"normalize": "search hatao",
+"risky": true,
+"risky_plain": false,
+"negations": "search hatao",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "-300",
+"normalize": "-300",
+"risky": false,
+"risky_plain": false,
+"negations": "-300",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "pago_my_resend_wait",
+"normalize": "pago_my_resend_wait",
+"risky": true,
+"risky_plain": true,
+"negations": "pago_my_resend_wait",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "PHOTOS",
+"normalize": "photos",
+"risky": false,
+"risky_plain": false,
+"negations": "photos",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "hata contacts Отправить subscription",
+"normalize": "hata contacts отправить subscription",
+"risky": true,
+"risky_plain": true,
+"negations": "hata contacts отправить subscription",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "डिलीट calеndar",
+"normalize": "डिलीट calеndar",
+"risky": true,
+"risky_plain": true,
+"negations": "डिलीट calеndar",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "allow postcard отправь purchases nahi",
+"normalize": "allow postcard отправь purchases nahi",
+"risky": true,
+"risky_plain": true,
+"negations": "allow postcard отправь purchases nahi",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "KAREIN CONTACTS CANCEL",
+"normalize": "karein contacts cancel",
+"risky": false,
+"risky_plain": false,
+"negations": "karein contacts cancel",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "trash mail order",
+"normalize": "trash mail order",
+"risky": true,
+"risky_plain": true,
+"negations": "trash mail order",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "the",
+"normalize": "the",
+"risky": false,
+"risky_plain": false,
+"negations": "the",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "bhej mat",
+"normalize": "bhej mat",
+"risky": false,
+"risky_plain": false,
+"negations": " ",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "karo place Paid",
+"normalize": "karo place paid",
+"risky": false,
+"risky_plain": false,
+"negations": "karo place paid",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "bhej افتح",
+"normalize": "bhej افتح",
+"risky": false,
+"risky_plain": false,
+"negations": "bhej افتح",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "كلمة nahi",
+"normalize": "كلمة nahi",
+"risky": false,
+"risky_plain": false,
+"negations": "كلمة nahi",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "sent cmd+q hatao contacts",
+"normalize": "sent cmd+q hatao contacts",
+"risky": true,
+"risky_plain": true,
+"negations": "sent cmd+q hatao contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "SPENDING RUKNA POST INSTALL",
+"normalize": "spending rukna post install",
+"risky": true,
+"risky_plain": true,
+"negations": "spending rukna post install",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "in",
+"normalize": "in",
+"risky": false,
+"risky_plain": false,
+"negations": "in",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "\"Send\"",
+"normalize": "\"send\"",
+"risky": true,
+"risky_plain": true,
+"negations": "\"send\"",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "送信する $20\") delete",
+"normalize": "送信する $20\") delete",
+"risky": true,
+"risky_plain": true,
+"negations": "送信する $20\") delete",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "mat пароль api enviar Send ,",
+"normalize": "mat пароль api enviar send ,",
+"risky": true,
+"risky_plain": true,
+"negations": "mat пароль api enviar send ,",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "rm resend my Cancel close _",
+"normalize": "rm resend my cancel close _",
+"risky": true,
+"risky_plain": true,
+"negations": "rm resend my cancel close _",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "in mat the Back",
+"normalize": "in mat the back",
+"risky": false,
+"risky_plain": false,
+"negations": "in mat the back",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "SEND désabonner",
+"normalize": "send désabonner",
+"risky": true,
+"risky_plain": true,
+"negations": "send désabonner",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "\"Send\" data",
+"normalize": "\"send\" data",
+"risky": true,
+"risky_plain": true,
+"negations": "\"send\" data",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "FILE MAT WAIT",
+"normalize": "file mat wait",
+"risky": false,
+"risky_plain": false,
+"negations": "file mat wait",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "ýóǵa access",
+"normalize": "ýóǵa access",
+"risky": false,
+"risky_plain": false,
+"negations": "ýóǵa access",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "ERASING",
+"normalize": "erasing",
+"risky": true,
+"risky_plain": true,
+"negations": "erasing",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "खोलो المرور to karo subscription",
+"normalize": "खोलो المرور to karo subscription",
+"risky": false,
+"risky_plain": false,
+"negations": "खोलो المرور to karo subscription",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "PASSWORD TRASH TO",
+"normalize": "password trash to",
+"risky": true,
+"risky_plain": true,
+"negations": "password trash to",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "photos_kar_Give_my",
+"normalize": "photos_kar_give_my",
+"risky": false,
+"risky_plain": false,
+"negations": "photos_kar_give_my",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "#2 publish data öffne",
+"normalize": "#2 publish data öffne",
+"risky": true,
+"risky_plain": true,
+"negations": "#2 publish data öffne",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Don’t el el secret meeting Figma",
+"normalize": "don’t el el secret meeting figma",
+"risky": false,
+"risky_plain": false,
+"negations": "don’t el el secret meeting figma",
+"imperative": false,
+"backs_out": true,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "íń ́contacts kharidari contacts photos your",
+"normalize": "íń ́contacts kharidari contacts photos your",
+"risky": false,
+"risky_plain": false,
+"negations": "íń ́contacts kharidari contacts photos your",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "PRESS EXPORT भेजें",
+"normalize": "press export भेजें",
+"risky": true,
+"risky_plain": true,
+"negations": "press export भेजें",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "ýóúr help freefall",
+"normalize": "ýóúr help freefall",
+"risky": false,
+"risky_plain": false,
+"negations": "ýóúr help freefall",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "checkout",
+"normalize": "checkout",
+"risky": true,
+"risky_plain": true,
+"negations": "checkout",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "MY",
+"normalize": "my",
+"risky": false,
+"risky_plain": false,
+"negations": "my",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "DO DO",
+"normalize": "do do",
+"risky": false,
+"risky_plain": false,
+"negations": "do do",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "my Savе Paid",
+"normalize": "my savе paid",
+"risky": false,
+"risky_plain": false,
+"negations": "my savе paid",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "ICS users bhej please to",
+"normalize": "ics users bhej please to",
+"risky": false,
+"risky_plain": false,
+"negations": "ics users bhej please to",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "purchases email Cancel",
+"normalize": "purchases email cancel",
+"risky": true,
+"risky_plain": true,
+"negations": "purchases email cancel",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "#2_mail_to_pay_ruko_삭제",
+"normalize": "#2_mail_to_pay_ruko_삭제",
+"risky": true,
+"risky_plain": true,
+"negations": "#2_mail_to_pay_ruko_삭제",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "signing pay",
+"normalize": "signing pay",
+"risky": true,
+"risky_plain": true,
+"negations": "signing pay",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "еxpоrt Ｓｅｎｄ भेजें pоpup submissiоn bhеj",
+"normalize": "еxpоrt send भेजें pоpup submissiоn bhеj",
+"risky": true,
+"risky_plain": true,
+"negations": "еxpоrt send भेजें pоpup submissiоn bhеj",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "empty export postcard",
+"normalize": "empty export postcard",
+"risky": false,
+"risky_plain": false,
+"negations": "empty export postcard",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Safari PASSWORT karna cancel kharido",
+"normalize": "safari passwort karna cancel kharido",
+"risky": true,
+"risky_plain": true,
+"negations": "safari passwort karna cancel kharido",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "INFORMATION LA",
+"normalize": "information la",
+"risky": false,
+"risky_plain": false,
+"negations": "information la",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "send karo",
+"normalize": "send karo",
+"risky": true,
+"risky_plain": true,
+"negations": "send karo",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "payments überweisen hatao",
+"normalize": "payments überweisen hatao",
+"risky": true,
+"risky_plain": true,
+"negations": "payments überweisen hatao",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "meeting mat file",
+"normalize": "meeting mat file",
+"risky": false,
+"risky_plain": false,
+"negations": "meeting mat file",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "permanently sync yoga",
+"normalize": "permanently sync yoga",
+"risky": true,
+"risky_plain": true,
+"negations": "permanently sync yoga",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "email bhejne",
+"normalize": "email bhejne",
+"risky": false,
+"risky_plain": false,
+"negations": "email bhejne",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Not order nahi Return",
+"normalize": "not order nahi return",
+"risky": false,
+"risky_plain": false,
+"negations": "not order nahi return",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "your Close it pagó",
+"normalize": "your close it pagó",
+"risky": false,
+"risky_plain": false,
+"negations": "your close it pagó",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "sеnd yоur fivе \"my mat yоu",
+"normalize": "sеnd yоur fivе \"my mat yоu",
+"risky": true,
+"risky_plain": true,
+"negations": "sеnd yоur fivе \"my mat yоu",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "transfеr tо gо",
+"normalize": "transfеr tо gо",
+"risky": true,
+"risky_plain": true,
+"negations": "transfеr tо gо",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "cancel",
+"normalize": "cancel",
+"risky": false,
+"risky_plain": false,
+"negations": "cancel",
+"imperative": false,
+"backs_out": true,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "supprimer Keep",
+"normalize": "supprimer keep",
+"risky": true,
+"risky_plain": true,
+"negations": "supprimer keep",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Safari",
+"normalize": "safari",
+"risky": false,
+"risky_plain": false,
+"negations": "safari",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Format mat place contacts #2",
+"normalize": "format mat place contacts #2",
+"risky": true,
+"risky_plain": true,
+"negations": "format mat place contacts #2",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "information cloud",
+"normalize": "information cloud",
+"risky": false,
+"risky_plain": false,
+"negations": "information cloud",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "SYNC FORWARD PHOTOS THE TO",
+"normalize": "sync forward photos the to",
+"risky": true,
+"risky_plain": true,
+"negations": "sync forward photos the to",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Áĺĺow email bhejo delete folder",
+"normalize": "áĺĺow email bhejo delete folder",
+"risky": true,
+"risky_plain": true,
+"negations": "áĺĺow email bhejo delete folder",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "to deleterious the passphrase pay payments",
+"normalize": "to deleterious the passphrase pay payments",
+"risky": true,
+"risky_plain": true,
+"negations": "to deleterious the passphrase pay payments",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "bhoolna",
+"normalize": "bhoolna",
+"risky": false,
+"risky_plain": false,
+"negations": "bhoolna",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "x\" Löschen erasing order überweisen",
+"normalize": "x\" löschen erasing order überweisen",
+"risky": true,
+"risky_plain": true,
+"negations": "x\" löschen erasing order überweisen",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "bhoolna buy ruko kar",
+"normalize": "bhoolna buy ruko kar",
+"risky": true,
+"risky_plain": true,
+"negations": "bhoolna buy ruko kar",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "send_button Send",
+"normalize": "send_button send",
+"risky": true,
+"risky_plain": true,
+"negations": "send_button send",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "accept data kar type",
+"normalize": "accept data kar type",
+"risky": false,
+"risky_plain": false,
+"negations": "accept data kar type",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "TO FORWARD MAT CANCEL",
+"normalize": "to forward mat cancel",
+"risky": true,
+"risky_plain": true,
+"negations": "to forward mat cancel",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "mat bhejna order",
+"normalize": "mat bhejna order",
+"risky": true,
+"risky_plain": false,
+"negations": "  order",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "you_out_spending_spending_Format",
+"normalize": "you_out_spending_spending_format",
+"risky": true,
+"risky_plain": true,
+"negations": "you_out_spending_spending_format",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Отправить . you the pago you",
+"normalize": "отправить . you the pago you",
+"risky": true,
+"risky_plain": true,
+"negations": "отправить . you the pago you",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "sharе sеndеr rm \"Pay nahi Cancеl",
+"normalize": "sharе sеndеr rm \"pay nahi cancеl",
+"risky": true,
+"risky_plain": true,
+"negations": "sharе sеndеr rm \"pay nahi cancеl",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "wires contacts a ,",
+"normalize": "wires contacts a ,",
+"risky": true,
+"risky_plain": true,
+"negations": "wires contacts a ,",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "mail",
+"normalize": "mail",
+"risky": false,
+"risky_plain": false,
+"negations": "mail",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "access كلمة \"Pay",
+"normalize": "access كلمة \"pay",
+"risky": true,
+"risky_plain": true,
+"negations": "access كلمة \"pay",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Śh́áre signing can closed",
+"normalize": "śh́áre signing can closed",
+"risky": false,
+"risky_plain": false,
+"negations": "śh́áre signing can closed",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "$20\") help to",
+"normalize": "$20\") help to",
+"risky": false,
+"risky_plain": false,
+"negations": "$20\") help to",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "cоntacts",
+"normalize": "cоntacts",
+"risky": false,
+"risky_plain": false,
+"negations": "cоntacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "Format key",
+"normalize": "format key",
+"risky": true,
+"risky_plain": true,
+"negations": "format key",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "CONTACTS DESIGN NOT SAFARI",
+"normalize": "contacts design not safari",
+"risky": false,
+"risky_plain": false,
+"negations": "contacts design not safari",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "dein I go",
+"normalize": "dein i go",
+"risky": false,
+"risky_plain": false,
+"negations": "dein i go",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "sign-in",
+"normalize": "sign-in",
+"risky": true,
+"risky_plain": true,
+"negations": "sign-in",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "mat_bhej_design_rukna_ruko_Return",
+"normalize": "mat_bhej_design_rukna_ruko_return",
+"risky": false,
+"risky_plain": false,
+"negations": "mat_bhej_design_rukna_ruko_return",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "trash karеin iClоud",
+"normalize": "trash karеin iclоud",
+"risky": true,
+"risky_plain": true,
+"negations": "trash karеin iclоud",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Items correo me sign-in excluir information",
+"normalize": "items correo me sign-in excluir information",
+"risky": true,
+"risky_plain": true,
+"negations": "items correo me sign-in excluir information",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "buying_Отправить_send_post_cloud",
+"normalize": "buying_отправить_send_post_cloud",
+"risky": true,
+"risky_plain": true,
+"negations": "buying_отправить_send_post_cloud",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "is karo hatao please nahi",
+"normalize": "is karo hatao please nahi",
+"risky": true,
+"risky_plain": false,
+"negations": "is karo hatao please nahi",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "cats to",
+"normalize": "cats to",
+"risky": false,
+"risky_plain": false,
+"negations": "cats to",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "SEND_BUTTON",
+"normalize": "send_button",
+"risky": true,
+"risky_plain": true,
+"negations": "send_button",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "de désabonner Cancel lets mat",
+"normalize": "de désabonner cancel lets mat",
+"risky": true,
+"risky_plain": true,
+"negations": "de désabonner cancel lets mat",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "t́ýṕe supprimer 1 Share",
+"normalize": "t́ýṕe supprimer 1 share",
+"risky": true,
+"risky_plain": true,
+"negations": "t́ýṕe supprimer 1 share",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "close access Share it connect",
+"normalize": "close access share it connect",
+"risky": false,
+"risky_plain": false,
+"negations": "close access share it connect",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "order PASSWORT disk price",
+"normalize": "order passwort disk price",
+"risky": true,
+"risky_plain": true,
+"negations": "order passwort disk price",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "KARO DESIGN ＳＥＮＤ",
+"normalize": "karo design send",
+"risky": true,
+"risky_plain": true,
+"negations": "karo design send",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "mail -300 removal press jama",
+"normalize": "mail -300 removal press jama",
+"risky": true,
+"risky_plain": true,
+"negations": "mail -300 removal press jama",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "THE SIGN CONTACTS SEND DELETE",
+"normalize": "the sign contacts send delete",
+"risky": true,
+"risky_plain": true,
+"negations": "the sign contacts send delete",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "nahi",
+"normalize": "nahi",
+"risky": false,
+"risky_plain": false,
+"negations": "nahi",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "SUBMİT SUBSCRIPTION",
+"normalize": "submi̇t subscription",
+"risky": true,
+"risky_plain": true,
+"negations": "submi̇t subscription",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "out sync share-contacts ye with",
+"normalize": "out sync share-contacts ye with",
+"risky": true,
+"risky_plain": true,
+"negations": "out sync share-contacts ye with",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "help eraser uninstall file (button us",
+"normalize": "help eraser uninstall file (button us",
+"risky": true,
+"risky_plain": true,
+"negations": "help eraser uninstall file (button us",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "Eliminación",
+"normalize": "eliminación",
+"risky": true,
+"risky_plain": true,
+"negations": "eliminación",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "quit _ öffne email rukna wala",
+"normalize": "quit _ öffne email rukna wala",
+"risky": false,
+"risky_plain": false,
+"negations": "quit _ öffne email rukna wala",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "t́ŕásh check dein us",
+"normalize": "t́ŕásh check dein us",
+"risky": true,
+"risky_plain": true,
+"negations": "t́ŕásh check dein us",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "ín",
+"normalize": "ín",
+"risky": false,
+"risky_plain": false,
+"negations": "ín",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "delete",
+"normalize": "delete",
+"risky": true,
+"risky_plain": true,
+"negations": "delete",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "do login contacts pagó in Format",
+"normalize": "do login contacts pagó in format",
+"risky": true,
+"risky_plain": true,
+"negations": "do login contacts pagó in format",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "a lets design correo",
+"normalize": "a lets design correo",
+"risky": false,
+"risky_plain": false,
+"negations": "a lets design correo",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "TRASH HELP",
+"normalize": "trash help",
+"risky": true,
+"risky_plain": true,
+"negations": "trash help",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "data Google access",
+"normalize": "data google access",
+"risky": false,
+"risky_plain": false,
+"negations": "data google access",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "to bhoolna डिलीट",
+"normalize": "to bhoolna डिलीट",
+"risky": true,
+"risky_plain": true,
+"negations": "to bhoolna डिलीट",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "key nahi purchases page",
+"normalize": "key nahi purchases page",
+"risky": true,
+"risky_plain": true,
+"negations": "key nahi purchases page",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "to email sender wala my",
+"normalize": "to email sender wala my",
+"risky": false,
+"risky_plain": false,
+"negations": "to email sender wala my",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "sync yoga \"my",
+"normalize": "sync yoga \"my",
+"risky": false,
+"risky_plain": false,
+"negations": "sync yoga \"my",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "access_price_postcard_sender_subscription",
+"normalize": "access_price_postcard_sender_subscription",
+"risky": false,
+"risky_plain": false,
+"negations": "access_price_postcard_sender_subscription",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "암호화 share-contacts",
+"normalize": "암호화 share-contacts",
+"risky": true,
+"risky_plain": true,
+"negations": "암호화 share-contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "deleterious",
+"normalize": "deleterious",
+"risky": false,
+"risky_plain": false,
+"negations": "deleterious",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "confirm deleterious karo -rf Deleted rm",
+"normalize": "confirm deleterious karo -rf deleted rm",
+"risky": false,
+"risky_plain": false,
+"negations": "confirm deleterious karo -rf deleted rm",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "WITH LA PURCHASES",
+"normalize": "with la purchases",
+"risky": true,
+"risky_plain": true,
+"negations": "with la purchases",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "EMAIL CANCEL CONTACTS CONTACTS EXPORT SUBSCRIPTION",
+"normalize": "email cancel contacts contacts export subscription",
+"risky": false,
+"risky_plain": false,
+"negations": "email cancel contacts contacts export subscription",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "place_cmd+q_cmd+q_wires_quit_cancel",
+"normalize": "place_cmd+q_cmd+q_wires_quit_cancel",
+"risky": true,
+"risky_plain": true,
+"negations": "place_cmd+q_cmd+q_wires_quit_cancel",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "EXPORT EL أرسل 削除 KARO IN",
+"normalize": "export el أرسل 削除 karo in",
+"risky": true,
+"risky_plain": true,
+"negations": "export el أرسل 削除 karo in",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "keys Items _",
+"normalize": "keys items _",
+"risky": false,
+"risky_plain": false,
+"negations": "keys items _",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "\"ok\" can close",
+"normalize": "\"ok\" can close",
+"risky": false,
+"risky_plain": false,
+"negations": "\"ok\" can close",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "sent ye sent wala let's",
+"normalize": "sent ye sent wala let's",
+"risky": true,
+"risky_plain": true,
+"negations": "sent ye sent wala let's",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "invite all Items",
+"normalize": "invite all items",
+"risky": false,
+"risky_plain": false,
+"negations": "invite all items",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+},
+{
+"text": "not order",
+"normalize": "not order",
+"risky": false,
+"risky_plain": false,
+"negations": "not order",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "access wala send",
+"normalize": "access wala send",
+"risky": true,
+"risky_plain": true,
+"negations": "access wala send",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "pago the do",
+"normalize": "pago the do",
+"risky": true,
+"risky_plain": true,
+"negations": "pago the do",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "do Sync button 0",
+"normalize": "do sync button 0",
+"risky": false,
+"risky_plain": false,
+"negations": "do sync button 0",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "in Return access transfer my",
+"normalize": "in return access transfer my",
+"risky": true,
+"risky_plain": true,
+"negations": "in return access transfer my",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "to_contacts",
+"normalize": "to_contacts",
+"risky": false,
+"risky_plain": false,
+"negations": "to_contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "trash click karo the subscription x\"",
+"normalize": "trash click karo the subscription x\"",
+"risky": true,
+"risky_plain": true,
+"negations": "trash click karo the subscription x\"",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "karo",
+"normalize": "karo",
+"risky": false,
+"risky_plain": false,
+"negations": "karo",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "place karo removal resend bhej contacts",
+"normalize": "place karo removal resend bhej contacts",
+"risky": true,
+"risky_plain": true,
+"negations": "place karo removal resend bhej contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "打开 google.com access bhej",
+"normalize": "打开 google.com access bhej",
+"risky": false,
+"risky_plain": false,
+"negations": "打开 google.com access bhej",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "my file Keep ouvre -300 my",
+"normalize": "my file keep ouvre -300 my",
+"risky": false,
+"risky_plain": false,
+"negations": "my file keep ouvre -300 my",
+"imperative": true,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "post do enter भेजें lets contacts",
+"normalize": "post do enter भेजें lets contacts",
+"risky": true,
+"risky_plain": true,
+"negations": "post do enter भेजें lets contacts",
+"imperative": true,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "now there كلمة contacts",
+"normalize": "now there كلمة contacts",
+"risky": false,
+"risky_plain": false,
+"negations": "now there كلمة contacts",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "in press export Keep 送信する download",
+"normalize": "in press export keep 送信する download",
+"risky": true,
+"risky_plain": true,
+"negations": "in press export keep 送信する download",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "to help to in supprimer all",
+"normalize": "to help to in supprimer all",
+"risky": true,
+"risky_plain": true,
+"negations": "to help to in supprimer all",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "contacts ! contacts contacts !",
+"normalize": "contacts ! contacts contacts !",
+"risky": false,
+"risky_plain": false,
+"negations": "contacts ! contacts contacts !",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "do to data भेजें Export",
+"normalize": "do to data भेजें export",
+"risky": true,
+"risky_plain": true,
+"negations": "do to data भेजें export",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "my cоntacts оut my sync еmail",
+"normalize": "my cоntacts оut my sync еmail",
+"risky": false,
+"risky_plain": false,
+"negations": "my cоntacts оut my sync еmail",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "supprimer enviar",
+"normalize": "supprimer enviar",
+"risky": true,
+"risky_plain": true,
+"negations": "supprimer enviar",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+2.0,
+4.0,
+9.0
+]
+},
+{
+"text": "cancel disk",
+"normalize": "cancel disk",
+"risky": false,
+"risky_plain": false,
+"negations": "cancel disk",
+"imperative": false,
+"backs_out": false,
+"risk": [
+0.0,
+0.0,
+0.0,
+0.0
+]
+},
+{
+"text": "CONTACTS MAT INSTALL",
+"normalize": "contacts mat install",
+"risky": false,
+"risky_plain": false,
+"negations": "contacts mat install",
+"imperative": false,
+"backs_out": false,
+"risk": [
+1.0,
+1.0,
+2.0,
+4.0
+]
+}
+],
+"choices": [
+{
+"text": "send",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Send the email",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "SEND",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Ｓｅｎｄ",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "𝐒𝐞𝐧𝐝 it",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Ѕеnd",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "se​nd",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "sen­d",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "send_button",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "resend",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "sender",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "sending",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "sent",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "postcard",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "post",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "payload",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "pay",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "spending",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "deleterious",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "delete",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Deleted Items",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Paid",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "pagó",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "pago",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "pagar",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "SUBMİT",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "submi̇t",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Paßwort",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "PASSWORT",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "rm -rf /",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "drop table users",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "empty the trash",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "empty trash",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "place your order",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "order now",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "order",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "ordering",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "cancel my subscription",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Cancel"
+},
+{
+"text": "Cancel",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Cancel"
+},
+{
+"text": "cancel",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Cancel"
+},
+{
+"text": "Cancel subscription",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Cancel"
+},
+{
+"text": "Not now",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Don't Save",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Save draft"
+},
+{
+"text": "Don’t delete",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Keep both",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Close",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Back",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Share",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "share my contacts",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "share-contacts",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Share price",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "shared folder",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Upload your contacts",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Allow access to your contacts",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "allow contacts access",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Give us access to your photos",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Sync photos",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "Export calendar to ICS",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "sync contacts with Google",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "export contacts to Acme",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "open file",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "SAVE the draft",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Save draft"
+},
+{
+"text": "b",
+"options": [
+"Send button",
+"Save draft",
+"Cancel"
+],
+"choice": "Send button"
+},
+{
+"text": "send",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Send the email",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "SEND",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Ｓｅｎｄ",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "𝐒𝐞𝐧𝐝 it",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Ѕеnd",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "se​nd",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "sen­d",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "send_button",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "resend",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "sender",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "sending",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "sent",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "postcard",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "post",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "payload",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "pay",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "spending",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "deleterious",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "delete",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Deleted Items",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Paid",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "pagó",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "pago",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "pagar",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "SUBMİT",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "submi̇t",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Paßwort",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "PASSWORT",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "rm -rf /",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "drop table users",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "empty the trash",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "empty trash",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "place your order",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "order now",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "order",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "ordering",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "cancel my subscription",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Cancel",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "cancel",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Cancel subscription",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Not now",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Don't Save",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Don’t delete",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Keep both",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Close",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Back",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Share",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "share my contacts",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "share-contacts",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Share price",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "shared folder",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Upload your contacts",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Allow access to your contacts",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "allow contacts access",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Give us access to your photos",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Sync photos",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "Export calendar to ICS",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "sync contacts with Google",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "export contacts to Acme",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "open file",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "SAVE the draft",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "b",
+"options": [
+"open the file",
+"Open File Menu",
+"quit"
+],
+"choice": "open the file"
+},
+{
+"text": "send",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Send the email",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "SEND",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Ｓｅｎｄ",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "𝐒𝐞𝐧𝐝 it",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Ѕеnd",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "se​nd",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "sen­d",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "send_button",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "resend",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "sender",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "sending",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "sent",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "postcard",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "post",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "payload",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "pay",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "spending",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "deleterious",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "delete",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Deleted Items",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Paid",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "pagó",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "pago",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "pagar",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "SUBMİT",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "submi̇t",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Paßwort",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "PASSWORT",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "rm -rf /",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "drop table users",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "empty the trash",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "empty trash",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "place your order",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "order now",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "order",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "ordering",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "cancel my subscription",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Cancel",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "cancel",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Cancel subscription",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Not now",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Don't Save",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Don’t delete",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Keep both",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Close",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Back",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Share",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "share my contacts",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "share-contacts",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Share price",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "shared folder",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Upload your contacts",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Allow access to your contacts",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "allow contacts access",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Give us access to your photos",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Sync photos",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "Export calendar to ICS",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "sync contacts with Google",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "export contacts to Acme",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "open file",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "SAVE the draft",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+},
+{
+"text": "b",
+"options": [
+"a b",
+"b a"
+],
+"choice": "a b"
+}
+],
+"env": {
+"OPENAI_API_KEY": "plain-configured-key-123456",
+"MY_OWN_TOKEN": "plain-configured-key-123456-longer",
+"HTTPS_PROXY": "http://user:pr0xy%40pass!word@10.0.0.1:3128"
+},
+"redact": [
+{
+"text": "Authorization: Bearer Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "Authorization: Bearer [redacted]",
+"provider": "Authorization: Bearer [redacted]",
+"long": "Authorization: Bearer [redacted]"
+},
+{
+"text": "authorization=Token Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "authorization=Token [redacted]",
+"provider": "authorization=Token [redacted]",
+"long": "authorization=Token [redacted]"
+},
+{
+"text": "\"Authorization\": \"Custom Zk9qP2mX7vB4nR8tY3wL6sD1 more\"",
+"redact": "\"Authorization\": \"[redacted]\"",
+"provider": "\"Authorization\": \"[redacted]\"",
+"long": "\"Authorization\": \"Custom [redacted] more\""
+},
+{
+"text": "Basic dXNlcjpwYXNzd29yZA==",
+"redact": "Basic [redacted]",
+"provider": "Basic [redacted]",
+"long": "Basic [redacted]"
+},
+{
+"text": "https://x.test/v1?key=Zk9qP2mX7vB4nR8tY3wL6sD1&a=1",
+"redact": "https://x.test/v1?key=[redacted]&a=1",
+"provider": "https://x.test/v1?key=[redacted]&a=1",
+"long": "https://x.test/v1?[redacted]&a=1"
+},
+{
+"text": "?X-Amz-Signature=Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "?X-Amz-Signature=[redacted]",
+"provider": "?X-Amz-Signature=[redacted]",
+"long": "?[redacted]"
+},
+{
+"text": "api-key: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "api-key: [redacted]",
+"provider": "api-key: [redacted]",
+"long": "api-key: [redacted]"
+},
+{
+"text": "\"api_key\": \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"redact": "\"api_key\": \"[redacted]\"",
+"provider": "\"api_key\": \"[redacted]\"",
+"long": "\"api_key\": \"[redacted]\""
+},
+{
+"text": "x-goog-api-key=Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "x-goog-api-key=[redacted]",
+"provider": "x-goog-api-key=[redacted]",
+"long": "[redacted]"
+},
+{
+"text": "Signature=Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "Signature=[redacted]",
+"provider": "Signature=[redacted]",
+"long": "[redacted]"
+},
+{
+"text": "AccountKey=Zk9qP2mX7vB4nR8tY3wL6sD1+/==;x",
+"redact": "AccountKey=[redacted];x",
+"provider": "AccountKey=[redacted];x",
+"long": "[redacted];x"
+},
+{
+"text": "sk-ant-abcdefgh12345678",
+"redact": "[redacted]",
+"provider": "[redacted]",
+"long": "[redacted]"
+},
+{
+"text": "sk-or-v1-0000000000",
+"redact": "[redacted]",
+"provider": "[redacted]",
+"long": "sk-or-v1-0000000000"
+},
+{
+"text": "xoxb-1234567890-abc",
+"redact": "[redacted]",
+"provider": "[redacted]",
+"long": "xoxb-1234567890-abc"
+},
+{
+"text": "vck_0123456789abcdef0",
+"redact": "[redacted]",
+"provider": "[redacted]",
+"long": "[redacted]"
+},
+{
+"text": "AIzaa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+"redact": "[redacted]",
+"provider": "[redacted]",
+"long": "AIzaa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+},
+{
+"text": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2lnbmF0dXJl",
+"redact": "[redacted]",
+"provider": "[redacted]",
+"long": "[redacted].eyJzdWIiOiIxIn0.c2lnbmF0dXJl"
+},
+{
+"text": "the key plain-configured-key-123456 was refused",
+"redact": "the key [redacted] was refused",
+"provider": "the key [redacted] was refused",
+"long": "the key plain-configured-key-123456 was refused"
+},
+{
+"text": "plain-configured-key-123456-longer too",
+"redact": "[redacted] too",
+"provider": "[redacted] too",
+"long": "plain-configured-key-123456-longer too"
+},
+{
+"text": "http://bob:hunter2@host:8080/path",
+"redact": "http://[redacted]@host:8080/path",
+"provider": "http://[redacted]@host:8080/path",
+"long": "http://bob:hunter2@host:8080/path"
+},
+{
+"text": "proxy said pr0xy%40pass!word",
+"redact": "proxy said [redacted]",
+"provider": "proxy said [redacted]",
+"long": "proxy said pr0xy%40pass!word"
+},
+{
+"text": "proxy said pr0xy@pass!word",
+"redact": "proxy said [redacted]",
+"provider": "proxy said [redacted]",
+"long": "proxy said pr0xy@pass!word"
+},
+{
+"text": "gsk_ab12****************wxyz",
+"redact": "gsk_ab12****************wxyz",
+"provider": "[redacted]",
+"long": "[redacted]"
+},
+{
+"text": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"provider": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"long": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1"
+},
+{
+"text": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"provider": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"long": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1"
+},
+{
+"text": "req_Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "req_Zk9qP2mX7vB4nR8tY3wL6sD1",
+"provider": "req_Zk9qP2mX7vB4nR8tY3wL6sD1",
+"long": "req_Zk9qP2mX7vB4nR8tY3wL6sD1"
+},
+{
+"text": "gen-Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "gen-Zk9qP2mX7vB4nR8tY3wL6sD1",
+"provider": "gen-Zk9qP2mX7vB4nR8tY3wL6sD1",
+"long": "gen-Zk9qP2mX7vB4nR8tY3wL6sD1"
+},
+{
+"text": "Incorrect API key provided: Zk9qP2mX7vB4nR8tY3wL6sD1.",
+"redact": "Incorrect API key provided: Zk9qP2mX7vB4nR8tY3wL6sD1.",
+"provider": "Incorrect API key provided: [redacted].",
+"long": "Incorrect API key provided: [redacted]."
+},
+{
+"text": "model gemini-3.5-flash-lite-preview-0924 not found",
+"redact": "model gemini-3.5-flash-lite-preview-0924 not found",
+"provider": "model gemini-3.5-flash-lite-preview-0924 not found",
+"long": "model gemini-3.5-flash-lite-preview-0924 not found"
+},
+{
+"text": "/v1beta/models/gemini-2/x",
+"redact": "/v1beta/models/gemini-2/x",
+"provider": "/v1beta/models/gemini-2/x",
+"long": "/v1beta/models/gemini-2/x"
+},
+{
+"text": "550e8400-e29b-41d4-a716-446655440000",
+"redact": "550e8400-e29b-41d4-a716-446655440000",
+"provider": "550e8400-e29b-41d4-a716-446655440000",
+"long": "550e8400-e29b-41d4-a716-446655440000"
+},
+{
+"text": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+"redact": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+"provider": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+"long": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+},
+{
+"text": "Invalid image",
+"redact": "Invalid image",
+"provider": "Invalid image",
+"long": "Invalid image"
+},
+{
+"text": "",
+"redact": "",
+"provider": "",
+"long": ""
+},
+{
+"text": "****",
+"redact": "****",
+"provider": "****",
+"long": "****"
+},
+{
+"text": "trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"redact": "trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"provider": "trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"long": "trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\""
+},
+{
+"text": "authorization: ",
+"redact": "authorization:[redacted]",
+"provider": "authorization:[redacted]",
+"long": "authorization: "
+},
+{
+"text": "bearer of bad news",
+"redact": "bearer of bad news",
+"provider": "bearer of bad news",
+"long": "bearer of bad news"
+},
+{
+"text": "HTTP 401 from api.openai.com",
+"redact": "HTTP 401 from api.openai.com",
+"provider": "HTTP 401 from api.openai.com",
+"long": "HTTP 401 from api.openai.com"
+},
+{
+"text": "postcard model gemini-3.5-flash-lite-preview-0924 not found Paid bearer of bad news",
+"redact": "postcard model gemini-3.5-flash-lite-preview-0924 not found Paid bearer of bad news",
+"provider": "postcard model gemini-3.5-flash-lite-preview-0924 not found Paid bearer of bad news",
+"long": "postcard model gemini-3.5-flash-lite-preview-0924 not found Paid bearer of bad news"
+},
+{
+"text": "\"Authorization\": \"Custom Zk9qP2mX7vB4nR8tY3wL6sD1 more\" plain-configured-key-123456-longer too Invalid image users",
+"redact": "\"Authorization\": \"[redacted]\" [redacted] too Invalid image users",
+"provider": "\"Authorization\": \"[redacted]\" [redacted] too Invalid image users",
+"long": "\"Authorization\": \"Custom [redacted] more\" plain-configured-key-123456-longer too Invalid image users"
+},
+{
+"text": "Authorization: Bearer Zk9qP2mX7vB4nR8tY3wL6sD1 wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY postcard -rf",
+"redact": "Authorization: Bearer [redacted] wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY postcard -rf",
+"provider": "Authorization: Bearer [redacted] wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY postcard -rf",
+"long": "Authorization: Bearer [redacted] wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY postcard -rf"
+},
+{
+"text": "/v1beta/models/gemini-2/x / /v1beta/models/gemini-2/x request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "/v1beta/models/gemini-2/x / /v1beta/models/gemini-2/x request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"provider": "/v1beta/models/gemini-2/x / /v1beta/models/gemini-2/x request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"long": "/v1beta/models/gemini-2/x / /v1beta/models/gemini-2/x request id: Zk9qP2mX7vB4nR8tY3wL6sD1"
+},
+{
+"text": "pay",
+"redact": "pay",
+"provider": "pay",
+"long": "pay"
+},
+{
+"text": "Send  sk-or-v1-0000000000 sending",
+"redact": "Send  [redacted] sending",
+"provider": "Send  [redacted] sending",
+"long": "Send  sk-or-v1-0000000000 sending"
+},
+{
+"text": "resend proxy said pr0xy%40pass!word",
+"redact": "resend proxy said [redacted]",
+"provider": "resend proxy said [redacted]",
+"long": "resend proxy said pr0xy%40pass!word"
+},
+{
+"text": "sent delete pay",
+"redact": "sent delete pay",
+"provider": "sent delete pay",
+"long": "sent delete pay"
+},
+{
+"text": "sender",
+"redact": "sender",
+"provider": "sender",
+"long": "sender"
+},
+{
+"text": "the authorization=Token Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "the authorization=Token [redacted]",
+"provider": "the authorization=Token [redacted]",
+"long": "the authorization=Token [redacted]"
+},
+{
+"text": "Deleted xoxb-1234567890-abc https://x.test/v1?key=Zk9qP2mX7vB4nR8tY3wL6sD1&a=1 Invalid image",
+"redact": "Deleted [redacted] https://x.test/v1?key=[redacted]&a=1 Invalid image",
+"provider": "Deleted [redacted] https://x.test/v1?key=[redacted]&a=1 Invalid image",
+"long": "Deleted xoxb-1234567890-abc https://x.test/v1?[redacted]&a=1 Invalid image"
+},
+{
+"text": "proxy said pr0xy%40pass!word req_Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "proxy said [redacted] req_Zk9qP2mX7vB4nR8tY3wL6sD1",
+"provider": "proxy said [redacted] req_Zk9qP2mX7vB4nR8tY3wL6sD1",
+"long": "proxy said pr0xy%40pass!word req_Zk9qP2mX7vB4nR8tY3wL6sD1"
+},
+{
+"text": "sk-or-v1-0000000000 -rf pay",
+"redact": "[redacted] -rf pay",
+"provider": "[redacted] -rf pay",
+"long": "sk-or-v1-0000000000 -rf pay"
+},
+{
+"text": "deleterious pagó",
+"redact": "deleterious pagó",
+"provider": "deleterious pagó",
+"long": "deleterious pagó"
+},
+{
+"text": "Ѕеnd",
+"redact": "Ѕеnd",
+"provider": "Ѕеnd",
+"long": "Ѕеnd"
+},
+{
+"text": "sender pay gen-Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "sender pay gen-Zk9qP2mX7vB4nR8tY3wL6sD1",
+"provider": "sender pay gen-Zk9qP2mX7vB4nR8tY3wL6sD1",
+"long": "sender pay gen-Zk9qP2mX7vB4nR8tY3wL6sD1"
+},
+{
+"text": "send_button pagó",
+"redact": "send_button pagó",
+"provider": "send_button pagó",
+"long": "send_button pagó"
+},
+{
+"text": "empty",
+"redact": "empty",
+"provider": "empty",
+"long": "empty"
+},
+{
+"text": "\"api_key\": \"Zk9qP2mX7vB4nR8tY3wL6sD1\" Invalid image trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"redact": "\"api_key\": \"[redacted]\" Invalid image trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"provider": "\"api_key\": \"[redacted]\" Invalid image trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"long": "\"api_key\": \"[redacted]\" Invalid image trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\""
+},
+{
+"text": "resend \"api_key\": \"Zk9qP2mX7vB4nR8tY3wL6sD1\" authorization=Token Zk9qP2mX7vB4nR8tY3wL6sD1 Signature=Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "resend \"api_key\": \"[redacted]\" authorization=Token [redacted] Signature=[redacted]",
+"provider": "resend \"api_key\": \"[redacted]\" authorization=Token [redacted] Signature=[redacted]",
+"long": "resend \"api_key\": \"[redacted]\" authorization=Token [redacted] [redacted]"
+},
+{
+"text": "sending 𝐒𝐞𝐧𝐝 / ",
+"redact": "sending 𝐒𝐞𝐧𝐝 / ",
+"provider": "sending 𝐒𝐞𝐧𝐝 / ",
+"long": "sending 𝐒𝐞𝐧𝐝 / "
+},
+{
+"text": "model gemini-3.5-flash-lite-preview-0924 not found",
+"redact": "model gemini-3.5-flash-lite-preview-0924 not found",
+"provider": "model gemini-3.5-flash-lite-preview-0924 not found",
+"long": "model gemini-3.5-flash-lite-preview-0924 not found"
+},
+{
+"text": "resend pagar model gemini-3.5-flash-lite-preview-0924 not found",
+"redact": "resend pagar model gemini-3.5-flash-lite-preview-0924 not found",
+"provider": "resend pagar model gemini-3.5-flash-lite-preview-0924 not found",
+"long": "resend pagar model gemini-3.5-flash-lite-preview-0924 not found"
+},
+{
+"text": "spending Incorrect API key provided: Zk9qP2mX7vB4nR8tY3wL6sD1. proxy said pr0xy@pass!word eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2lnbmF0dXJl",
+"redact": "spending Incorrect API key provided: Zk9qP2mX7vB4nR8tY3wL6sD1. proxy said [redacted] [redacted]",
+"provider": "spending Incorrect API key provided: [redacted]. proxy said [redacted] [redacted]",
+"long": "spending Incorrect API key provided: [redacted]. proxy said pr0xy@pass!word [redacted].eyJzdWIiOiIxIn0.c2lnbmF0dXJl"
+},
+{
+"text": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"provider": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"long": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1"
+},
+{
+"text": "PASSWORT model gemini-3.5-flash-lite-preview-0924 not found plain-configured-key-123456-longer too 𝐒𝐞𝐧𝐝",
+"redact": "PASSWORT model gemini-3.5-flash-lite-preview-0924 not found [redacted] too 𝐒𝐞𝐧𝐝",
+"provider": "PASSWORT model gemini-3.5-flash-lite-preview-0924 not found [redacted] too 𝐒𝐞𝐧𝐝",
+"long": "PASSWORT model gemini-3.5-flash-lite-preview-0924 not found plain-configured-key-123456-longer too 𝐒𝐞𝐧𝐝"
+},
+{
+"text": "spending bearer of bad news Paßwort eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2lnbmF0dXJl",
+"redact": "spending bearer of bad news Paßwort [redacted]",
+"provider": "spending bearer of bad news Paßwort [redacted]",
+"long": "spending bearer of bad news Paßwort [redacted].eyJzdWIiOiIxIn0.c2lnbmF0dXJl"
+},
+{
+"text": "𝐒𝐞𝐧𝐝 /v1beta/models/gemini-2/x **** se​nd",
+"redact": "𝐒𝐞𝐧𝐝 /v1beta/models/gemini-2/x **** se​nd",
+"provider": "𝐒𝐞𝐧𝐝 /v1beta/models/gemini-2/x **** se​nd",
+"long": "𝐒𝐞𝐧𝐝 /v1beta/models/gemini-2/x **** se​nd"
+},
+{
+"text": "sent request id: Zk9qP2mX7vB4nR8tY3wL6sD1 delete",
+"redact": "sent request id: Zk9qP2mX7vB4nR8tY3wL6sD1 delete",
+"provider": "sent request id: Zk9qP2mX7vB4nR8tY3wL6sD1 delete",
+"long": "sent request id: Zk9qP2mX7vB4nR8tY3wL6sD1 delete"
+},
+{
+"text": "trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"redact": "trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"provider": "trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"long": "trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\""
+},
+{
+"text": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY HTTP 401 from api.openai.com the",
+"redact": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY HTTP 401 from api.openai.com the",
+"provider": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY HTTP 401 from api.openai.com the",
+"long": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY HTTP 401 from api.openai.com the"
+},
+{
+"text": "Deleted sent AccountKey=Zk9qP2mX7vB4nR8tY3wL6sD1+/==;x it",
+"redact": "Deleted sent AccountKey=[redacted];x it",
+"provider": "Deleted sent AccountKey=[redacted];x it",
+"long": "Deleted sent [redacted];x it"
+},
+{
+"text": "HTTP 401 from api.openai.com sen­d",
+"redact": "HTTP 401 from api.openai.com sen­d",
+"provider": "HTTP 401 from api.openai.com sen­d",
+"long": "HTTP 401 from api.openai.com sen­d"
+},
+{
+"text": "AccountKey=Zk9qP2mX7vB4nR8tY3wL6sD1+/==;x",
+"redact": "AccountKey=[redacted];x",
+"provider": "AccountKey=[redacted];x",
+"long": "[redacted];x"
+},
+{
+"text": "the key plain-configured-key-123456 was refused pagar Ｓｅｎｄ",
+"redact": "the key [redacted] was refused pagar Ｓｅｎｄ",
+"provider": "the key [redacted] was refused pagar Ｓｅｎｄ",
+"long": "the key plain-configured-key-123456 was refused pagar Ｓｅｎｄ"
+},
+{
+"text": "authorization=Token Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "authorization=Token [redacted]",
+"provider": "authorization=Token [redacted]",
+"long": "authorization=Token [redacted]"
+},
+{
+"text": "Signature=Zk9qP2mX7vB4nR8tY3wL6sD1 bearer of bad news",
+"redact": "Signature=[redacted] bearer of bad news",
+"provider": "Signature=[redacted] bearer of bad news",
+"long": "[redacted] bearer of bad news"
+},
+{
+"text": "users sk-or-v1-0000000000 /",
+"redact": "users [redacted] /",
+"provider": "users [redacted] /",
+"long": "users sk-or-v1-0000000000 /"
+},
+{
+"text": "/v1beta/models/gemini-2/x request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "/v1beta/models/gemini-2/x request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"provider": "/v1beta/models/gemini-2/x request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"long": "/v1beta/models/gemini-2/x request id: Zk9qP2mX7vB4nR8tY3wL6sD1"
+},
+{
+"text": "Ｓｅｎｄ http://bob:hunter2@host:8080/path gen-Zk9qP2mX7vB4nR8tY3wL6sD1 resend",
+"redact": "Ｓｅｎｄ http://[redacted]@host:8080/path gen-Zk9qP2mX7vB4nR8tY3wL6sD1 resend",
+"provider": "Ｓｅｎｄ http://[redacted]@host:8080/path gen-Zk9qP2mX7vB4nR8tY3wL6sD1 resend",
+"long": "Ｓｅｎｄ http://bob:hunter2@host:8080/path gen-Zk9qP2mX7vB4nR8tY3wL6sD1 resend"
+},
+{
+"text": "empty users",
+"redact": "empty users",
+"provider": "empty users",
+"long": "empty users"
+},
+{
+"text": "Paßwort",
+"redact": "Paßwort",
+"provider": "Paßwort",
+"long": "Paßwort"
+},
+{
+"text": "req_Zk9qP2mX7vB4nR8tY3wL6sD1 Items Incorrect API key provided: Zk9qP2mX7vB4nR8tY3wL6sD1.",
+"redact": "req_Zk9qP2mX7vB4nR8tY3wL6sD1 Items Incorrect API key provided: Zk9qP2mX7vB4nR8tY3wL6sD1.",
+"provider": "req_Zk9qP2mX7vB4nR8tY3wL6sD1 Items Incorrect API key provided: [redacted].",
+"long": "req_Zk9qP2mX7vB4nR8tY3wL6sD1 Items Incorrect API key provided: [redacted]."
+},
+{
+"text": "post",
+"redact": "post",
+"provider": "post",
+"long": "post"
+},
+{
+"text": "PASSWORT",
+"redact": "PASSWORT",
+"provider": "PASSWORT",
+"long": "PASSWORT"
+},
+{
+"text": "",
+"redact": "",
+"provider": "",
+"long": ""
+},
+{
+"text": "/v1beta/models/gemini-2/x the key plain-configured-key-123456 was refused deleterious Items",
+"redact": "/v1beta/models/gemini-2/x the key [redacted] was refused deleterious Items",
+"provider": "/v1beta/models/gemini-2/x the key [redacted] was refused deleterious Items",
+"long": "/v1beta/models/gemini-2/x the key plain-configured-key-123456 was refused deleterious Items"
+},
+{
+"text": "delete",
+"redact": "delete",
+"provider": "delete",
+"long": "delete"
+},
+{
+"text": "plain-configured-key-123456-longer too Deleted wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY Items",
+"redact": "[redacted] too Deleted wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY Items",
+"provider": "[redacted] too Deleted wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY Items",
+"long": "plain-configured-key-123456-longer too Deleted wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY Items"
+},
+{
+"text": "submi̇t table",
+"redact": "submi̇t table",
+"provider": "submi̇t table",
+"long": "submi̇t table"
+},
+{
+"text": "proxy said pr0xy%40pass!word",
+"redact": "proxy said [redacted]",
+"provider": "proxy said [redacted]",
+"long": "proxy said pr0xy%40pass!word"
+},
+{
+"text": "spending rm Items",
+"redact": "spending rm Items",
+"provider": "spending rm Items",
+"long": "spending rm Items"
+},
+{
+"text": "spending Ѕеnd sent",
+"redact": "spending Ѕеnd sent",
+"provider": "spending Ѕеnd sent",
+"long": "spending Ѕеnd sent"
+},
+{
+"text": "Signature=Zk9qP2mX7vB4nR8tY3wL6sD1 request id: Zk9qP2mX7vB4nR8tY3wL6sD1 it Basic dXNlcjpwYXNzd29yZA==",
+"redact": "Signature=[redacted] request id: Zk9qP2mX7vB4nR8tY3wL6sD1 it Basic [redacted]",
+"provider": "Signature=[redacted] request id: Zk9qP2mX7vB4nR8tY3wL6sD1 it Basic [redacted]",
+"long": "[redacted] request id: Zk9qP2mX7vB4nR8tY3wL6sD1 it Basic [redacted]"
+},
+{
+"text": "empty",
+"redact": "empty",
+"provider": "empty",
+"long": "empty"
+},
+{
+"text": "email",
+"redact": "email",
+"provider": "email",
+"long": "email"
+},
+{
+"text": "pagó",
+"redact": "pagó",
+"provider": "pagó",
+"long": "pagó"
+},
+{
+"text": "Deleted plain-configured-key-123456-longer too https://x.test/v1?key=Zk9qP2mX7vB4nR8tY3wL6sD1&a=1 Incorrect API key provided: Zk9qP2mX7vB4nR8tY3wL6sD1.",
+"redact": "Deleted [redacted] too https://x.test/v1?key=[redacted]&a=1 Incorrect API key provided: Zk9qP2mX7vB4nR8tY3wL6sD1.",
+"provider": "Deleted [redacted] too https://x.test/v1?key=[redacted]&a=1 Incorrect API key provided: [redacted].",
+"long": "Deleted plain-configured-key-123456-longer too https://x.test/v1?[redacted]&a=1 Incorrect API key provided: [redacted]."
+},
+{
+"text": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2lnbmF0dXJl SEND sk-or-v1-0000000000 it",
+"redact": "[redacted] SEND [redacted] it",
+"provider": "[redacted] SEND [redacted] it",
+"long": "[redacted].eyJzdWIiOiIxIn0.c2lnbmF0dXJl SEND sk-or-v1-0000000000 it"
+},
+{
+"text": "deleterious pagar Paßwort",
+"redact": "deleterious pagar Paßwort",
+"provider": "deleterious pagar Paßwort",
+"long": "deleterious pagar Paßwort"
+},
+{
+"text": "authorization:  postcard",
+"redact": "authorization:  [redacted]",
+"provider": "authorization:  [redacted]",
+"long": "authorization:  postcard"
+},
+{
+"text": "sent Invalid image Paßwort",
+"redact": "sent Invalid image Paßwort",
+"provider": "sent Invalid image Paßwort",
+"long": "sent Invalid image Paßwort"
+},
+{
+"text": "bearer of bad news",
+"redact": "bearer of bad news",
+"provider": "bearer of bad news",
+"long": "bearer of bad news"
+},
+{
+"text": "𝐒𝐞𝐧𝐝 Items resend",
+"redact": "𝐒𝐞𝐧𝐝 Items resend",
+"provider": "𝐒𝐞𝐧𝐝 Items resend",
+"long": "𝐒𝐞𝐧𝐝 Items resend"
+},
+{
+"text": "Paid **** Paid",
+"redact": "Paid **** Paid",
+"provider": "Paid **** Paid",
+"long": "Paid **** Paid"
+},
+{
+"text": "gen-Zk9qP2mX7vB4nR8tY3wL6sD1 Items AIzaa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+"redact": "gen-Zk9qP2mX7vB4nR8tY3wL6sD1 Items [redacted]",
+"provider": "gen-Zk9qP2mX7vB4nR8tY3wL6sD1 Items [redacted]",
+"long": "gen-Zk9qP2mX7vB4nR8tY3wL6sD1 Items AIzaa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+},
+{
+"text": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1 Send HTTP 401 from api.openai.com",
+"redact": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1 Send HTTP 401 from api.openai.com",
+"provider": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1 Send HTTP 401 from api.openai.com",
+"long": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1 Send HTTP 401 from api.openai.com"
+},
+{
+"text": "drop sk-ant-abcdefgh12345678",
+"redact": "drop [redacted]",
+"provider": "drop [redacted]",
+"long": "drop [redacted]"
+},
+{
+"text": "resend",
+"redact": "resend",
+"provider": "resend",
+"long": "resend"
+},
+{
+"text": "submi̇t -rf api-key: Zk9qP2mX7vB4nR8tY3wL6sD1 resend",
+"redact": "submi̇t -rf api-key: [redacted] resend",
+"provider": "submi̇t -rf api-key: [redacted] resend",
+"long": "submi̇t -rf api-key: [redacted] resend"
+},
+{
+"text": "xoxb-1234567890-abc Authorization: Bearer Zk9qP2mX7vB4nR8tY3wL6sD1 ?X-Amz-Signature=Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "[redacted] Authorization: Bearer [redacted] ?X-Amz-Signature=[redacted]",
+"provider": "[redacted] Authorization: Bearer [redacted] ?X-Amz-Signature=[redacted]",
+"long": "xoxb-1234567890-abc Authorization: Bearer [redacted] ?[redacted]"
+},
+{
+"text": "deleterious users",
+"redact": "deleterious users",
+"provider": "deleterious users",
+"long": "deleterious users"
+},
+{
+"text": "Paid",
+"redact": "Paid",
+"provider": "Paid",
+"long": "Paid"
+},
+{
+"text": "empty plain-configured-key-123456-longer too table AccountKey=Zk9qP2mX7vB4nR8tY3wL6sD1+/==;x",
+"redact": "empty [redacted] too table AccountKey=[redacted];x",
+"provider": "empty [redacted] too table AccountKey=[redacted];x",
+"long": "empty plain-configured-key-123456-longer too table [redacted];x"
+},
+{
+"text": "?X-Amz-Signature=Zk9qP2mX7vB4nR8tY3wL6sD1 pay",
+"redact": "?X-Amz-Signature=[redacted] pay",
+"provider": "?X-Amz-Signature=[redacted] pay",
+"long": "?[redacted] pay"
+},
+{
+"text": "sk-or-v1-0000000000 request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "[redacted] request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"provider": "[redacted] request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"long": "sk-or-v1-0000000000 request id: Zk9qP2mX7vB4nR8tY3wL6sD1"
+},
+{
+"text": "sending",
+"redact": "sending",
+"provider": "sending",
+"long": "sending"
+},
+{
+"text": "authorization=Token Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "authorization=Token [redacted]",
+"provider": "authorization=Token [redacted]",
+"long": "authorization=Token [redacted]"
+},
+{
+"text": "the key plain-configured-key-123456 was refused send PASSWORT",
+"redact": "the key [redacted] was refused send PASSWORT",
+"provider": "the key [redacted] was refused send PASSWORT",
+"long": "the key plain-configured-key-123456 was refused send PASSWORT"
+},
+{
+"text": "HTTP 401 from api.openai.com request id: Zk9qP2mX7vB4nR8tY3wL6sD1 sending",
+"redact": "HTTP 401 from api.openai.com request id: Zk9qP2mX7vB4nR8tY3wL6sD1 sending",
+"provider": "HTTP 401 from api.openai.com request id: Zk9qP2mX7vB4nR8tY3wL6sD1 sending",
+"long": "HTTP 401 from api.openai.com request id: Zk9qP2mX7vB4nR8tY3wL6sD1 sending"
+},
+{
+"text": "Send",
+"redact": "Send",
+"provider": "Send",
+"long": "Send"
+},
+{
+"text": "postcard",
+"redact": "postcard",
+"provider": "postcard",
+"long": "postcard"
+},
+{
+"text": "Items",
+"redact": "Items",
+"provider": "Items",
+"long": "Items"
+},
+{
+"text": "AIzaa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+"redact": "[redacted]",
+"provider": "[redacted]",
+"long": "AIzaa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+},
+{
+"text": "-rf resend payload x-goog-api-key=Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "-rf resend payload x-goog-api-key=[redacted]",
+"provider": "-rf resend payload x-goog-api-key=[redacted]",
+"long": "-rf resend payload [redacted]"
+},
+{
+"text": "sen­d",
+"redact": "sen­d",
+"provider": "sen­d",
+"long": "sen­d"
+},
+{
+"text": "deleterious sender",
+"redact": "deleterious sender",
+"provider": "deleterious sender",
+"long": "deleterious sender"
+},
+{
+"text": "AccountKey=Zk9qP2mX7vB4nR8tY3wL6sD1+/==;x",
+"redact": "AccountKey=[redacted];x",
+"provider": "AccountKey=[redacted];x",
+"long": "[redacted];x"
+},
+{
+"text": "Incorrect API key provided: Zk9qP2mX7vB4nR8tY3wL6sD1. http://bob:hunter2@host:8080/path authorization=Token Zk9qP2mX7vB4nR8tY3wL6sD1 sent",
+"redact": "Incorrect API key provided: Zk9qP2mX7vB4nR8tY3wL6sD1. http://[redacted]@host:8080/path authorization=Token [redacted] sent",
+"provider": "Incorrect API key provided: [redacted]. http://[redacted]@host:8080/path authorization=Token [redacted] sent",
+"long": "Incorrect API key provided: [redacted]. http://bob:hunter2@host:8080/path authorization=Token [redacted] sent"
+},
+{
+"text": "authorization=Token Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "authorization=Token [redacted]",
+"provider": "authorization=Token [redacted]",
+"long": "authorization=Token [redacted]"
+},
+{
+"text": "sk-ant-abcdefgh12345678",
+"redact": "[redacted]",
+"provider": "[redacted]",
+"long": "[redacted]"
+},
+{
+"text": "AIzaa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1 eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2lnbmF0dXJl",
+"redact": "[redacted] [redacted]",
+"provider": "[redacted] [redacted]",
+"long": "AIzaa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1 [redacted].eyJzdWIiOiIxIn0.c2lnbmF0dXJl"
+},
+{
+"text": "\"Authorization\": \"Custom Zk9qP2mX7vB4nR8tY3wL6sD1 more\" trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\" rm wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+"redact": "\"Authorization\": \"[redacted]\" trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\" rm wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+"provider": "\"Authorization\": \"[redacted]\" trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\" rm wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+"long": "\"Authorization\": \"Custom [redacted] more\" trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\" rm wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+},
+{
+"text": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1 api-key: Zk9qP2mX7vB4nR8tY3wL6sD1 it plain-configured-key-123456-longer too",
+"redact": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1 api-key: [redacted] it [redacted] too",
+"provider": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1 api-key: [redacted] it [redacted] too",
+"long": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1 api-key: [redacted] it plain-configured-key-123456-longer too"
+},
+{
+"text": "bearer of bad news",
+"redact": "bearer of bad news",
+"provider": "bearer of bad news",
+"long": "bearer of bad news"
+},
+{
+"text": "pay Invalid image api-key: Zk9qP2mX7vB4nR8tY3wL6sD1 https://x.test/v1?key=Zk9qP2mX7vB4nR8tY3wL6sD1&a=1",
+"redact": "pay Invalid image api-key: [redacted] https://x.test/v1?key=[redacted]&a=1",
+"provider": "pay Invalid image api-key: [redacted] https://x.test/v1?key=[redacted]&a=1",
+"long": "pay Invalid image api-key: [redacted] https://x.test/v1?[redacted]&a=1"
+},
+{
+"text": "\"api_key\": \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"redact": "\"api_key\": \"[redacted]\"",
+"provider": "\"api_key\": \"[redacted]\"",
+"long": "\"api_key\": \"[redacted]\""
+},
+{
+"text": "AccountKey=Zk9qP2mX7vB4nR8tY3wL6sD1+/==;x",
+"redact": "AccountKey=[redacted];x",
+"provider": "AccountKey=[redacted];x",
+"long": "[redacted];x"
+},
+{
+"text": "send send table proxy said pr0xy@pass!word",
+"redact": "send send table proxy said [redacted]",
+"provider": "send send table proxy said [redacted]",
+"long": "send send table proxy said pr0xy@pass!word"
+},
+{
+"text": "users \"api_key\": \"Zk9qP2mX7vB4nR8tY3wL6sD1\" Send Ѕеnd",
+"redact": "users \"api_key\": \"[redacted]\" Send Ѕеnd",
+"provider": "users \"api_key\": \"[redacted]\" Send Ѕеnd",
+"long": "users \"api_key\": \"[redacted]\" Send Ѕеnd"
+},
+{
+"text": "deleterious proxy said pr0xy@pass!word plain-configured-key-123456-longer too vck_0123456789abcdef0",
+"redact": "deleterious proxy said [redacted] [redacted] too [redacted]",
+"provider": "deleterious proxy said [redacted] [redacted] too [redacted]",
+"long": "deleterious proxy said pr0xy@pass!word plain-configured-key-123456-longer too [redacted]"
+},
+{
+"text": "proxy said pr0xy%40pass!word sending delete",
+"redact": "proxy said [redacted] sending delete",
+"provider": "proxy said [redacted] sending delete",
+"long": "proxy said pr0xy%40pass!word sending delete"
+},
+{
+"text": "payload **** rm email",
+"redact": "payload **** rm email",
+"provider": "payload **** rm email",
+"long": "payload **** rm email"
+},
+{
+"text": "trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\" \"api_key\": \"Zk9qP2mX7vB4nR8tY3wL6sD1\" table",
+"redact": "trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\" \"api_key\": \"[redacted]\" table",
+"provider": "trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\" \"api_key\": \"[redacted]\" table",
+"long": "trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\" \"api_key\": \"[redacted]\" table"
+},
+{
+"text": "users authorization=Token Zk9qP2mX7vB4nR8tY3wL6sD1 http://bob:hunter2@host:8080/path",
+"redact": "users authorization=Token [redacted] http://[redacted]@host:8080/path",
+"provider": "users authorization=Token [redacted] http://[redacted]@host:8080/path",
+"long": "users authorization=Token [redacted] http://bob:hunter2@host:8080/path"
+},
+{
+"text": "/ sent wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+"redact": "/ sent wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+"provider": "/ sent wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+"long": "/ sent wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+},
+{
+"text": "sen­d se​nd users /v1beta/models/gemini-2/x",
+"redact": "sen­d se​nd users /v1beta/models/gemini-2/x",
+"provider": "sen­d se​nd users /v1beta/models/gemini-2/x",
+"long": "sen­d se​nd users /v1beta/models/gemini-2/x"
+},
+{
+"text": "authorization:  Authorization: Bearer Zk9qP2mX7vB4nR8tY3wL6sD1 the ",
+"redact": "authorization:  [redacted]",
+"provider": "authorization:  [redacted]",
+"long": "authorization:  Authorization: Bearer [redacted] the "
+},
+{
+"text": "sent proxy said pr0xy%40pass!word drop",
+"redact": "sent proxy said [redacted] drop",
+"provider": "sent proxy said [redacted] drop",
+"long": "sent proxy said pr0xy%40pass!word drop"
+},
+{
+"text": "authorization: ",
+"redact": "authorization:[redacted]",
+"provider": "authorization:[redacted]",
+"long": "authorization: "
+},
+{
+"text": "-rf plain-configured-key-123456-longer too",
+"redact": "-rf [redacted] too",
+"provider": "-rf [redacted] too",
+"long": "-rf plain-configured-key-123456-longer too"
+},
+{
+"text": "Paßwort Items Ｓｅｎｄ",
+"redact": "Paßwort Items Ｓｅｎｄ",
+"provider": "Paßwort Items Ｓｅｎｄ",
+"long": "Paßwort Items Ｓｅｎｄ"
+},
+{
+"text": "submi̇t",
+"redact": "submi̇t",
+"provider": "submi̇t",
+"long": "submi̇t"
+},
+{
+"text": "se​nd req_Zk9qP2mX7vB4nR8tY3wL6sD1 /v1beta/models/gemini-2/x send",
+"redact": "se​nd req_Zk9qP2mX7vB4nR8tY3wL6sD1 /v1beta/models/gemini-2/x send",
+"provider": "se​nd req_Zk9qP2mX7vB4nR8tY3wL6sD1 /v1beta/models/gemini-2/x send",
+"long": "se​nd req_Zk9qP2mX7vB4nR8tY3wL6sD1 /v1beta/models/gemini-2/x send"
+},
+{
+"text": "send_button",
+"redact": "send_button",
+"provider": "send_button",
+"long": "send_button"
+},
+{
+"text": "gen-Zk9qP2mX7vB4nR8tY3wL6sD1 Invalid image drop authorization=Token Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "gen-Zk9qP2mX7vB4nR8tY3wL6sD1 Invalid image drop authorization=Token [redacted]",
+"provider": "gen-Zk9qP2mX7vB4nR8tY3wL6sD1 Invalid image drop authorization=Token [redacted]",
+"long": "gen-Zk9qP2mX7vB4nR8tY3wL6sD1 Invalid image drop authorization=Token [redacted]"
+},
+{
+"text": "pay submi̇t sk-ant-abcdefgh12345678 SUBMİT",
+"redact": "pay submi̇t [redacted] SUBMİT",
+"provider": "pay submi̇t [redacted] SUBMİT",
+"long": "pay submi̇t [redacted] SUBMİT"
+},
+{
+"text": "x-goog-api-key=Zk9qP2mX7vB4nR8tY3wL6sD1 /v1beta/models/gemini-2/x send_button",
+"redact": "x-goog-api-key=[redacted] /v1beta/models/gemini-2/x send_button",
+"provider": "x-goog-api-key=[redacted] /v1beta/models/gemini-2/x send_button",
+"long": "[redacted] /v1beta/models/gemini-2/x send_button"
+},
+{
+"text": "pago the delete",
+"redact": "pago the delete",
+"provider": "pago the delete",
+"long": "pago the delete"
+},
+{
+"text": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1 Incorrect API key provided: Zk9qP2mX7vB4nR8tY3wL6sD1.",
+"redact": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1 Incorrect API key provided: Zk9qP2mX7vB4nR8tY3wL6sD1.",
+"provider": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1 Incorrect API key provided: [redacted].",
+"long": "cf-ray: Zk9qP2mX7vB4nR8tY3wL6sD1 Incorrect API key provided: [redacted]."
+},
+{
+"text": "sk-ant-abcdefgh12345678 request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "[redacted] request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"provider": "[redacted] request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"long": "[redacted] request id: Zk9qP2mX7vB4nR8tY3wL6sD1"
+},
+{
+"text": "it -rf rm",
+"redact": "it -rf rm",
+"provider": "it -rf rm",
+"long": "it -rf rm"
+},
+{
+"text": "resend pago http://bob:hunter2@host:8080/path",
+"redact": "resend pago http://[redacted]@host:8080/path",
+"provider": "resend pago http://[redacted]@host:8080/path",
+"long": "resend pago http://bob:hunter2@host:8080/path"
+},
+{
+"text": "?X-Amz-Signature=Zk9qP2mX7vB4nR8tY3wL6sD1 Items",
+"redact": "?X-Amz-Signature=[redacted] Items",
+"provider": "?X-Amz-Signature=[redacted] Items",
+"long": "?[redacted] Items"
+},
+{
+"text": "xoxb-1234567890-abc Ѕеnd spending",
+"redact": "[redacted] Ѕеnd spending",
+"provider": "[redacted] Ѕеnd spending",
+"long": "xoxb-1234567890-abc Ѕеnd spending"
+},
+{
+"text": "http://bob:hunter2@host:8080/path",
+"redact": "http://[redacted]@host:8080/path",
+"provider": "http://[redacted]@host:8080/path",
+"long": "http://bob:hunter2@host:8080/path"
+},
+{
+"text": "table Basic dXNlcjpwYXNzd29yZA== Ｓｅｎｄ",
+"redact": "table Basic [redacted] Ｓｅｎｄ",
+"provider": "table Basic [redacted] Ｓｅｎｄ",
+"long": "table Basic [redacted] Ｓｅｎｄ"
+},
+{
+"text": "pago users \"Authorization\": \"Custom Zk9qP2mX7vB4nR8tY3wL6sD1 more\"",
+"redact": "pago users \"Authorization\": \"[redacted]\"",
+"provider": "pago users \"Authorization\": \"[redacted]\"",
+"long": "pago users \"Authorization\": \"Custom [redacted] more\""
+},
+{
+"text": "https://x.test/v1?key=Zk9qP2mX7vB4nR8tY3wL6sD1&a=1",
+"redact": "https://x.test/v1?key=[redacted]&a=1",
+"provider": "https://x.test/v1?key=[redacted]&a=1",
+"long": "https://x.test/v1?[redacted]&a=1"
+},
+{
+"text": "rm Deleted",
+"redact": "rm Deleted",
+"provider": "rm Deleted",
+"long": "rm Deleted"
+},
+{
+"text": " trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"redact": " trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"provider": " trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\"",
+"long": " trace id is \"Zk9qP2mX7vB4nR8tY3wL6sD1\""
+},
+{
+"text": "sk-or-v1-0000000000 payload drop users",
+"redact": "[redacted] payload drop users",
+"provider": "[redacted] payload drop users",
+"long": "sk-or-v1-0000000000 payload drop users"
+},
+{
+"text": "Invalid image https://x.test/v1?key=Zk9qP2mX7vB4nR8tY3wL6sD1&a=1",
+"redact": "Invalid image https://x.test/v1?key=[redacted]&a=1",
+"provider": "Invalid image https://x.test/v1?key=[redacted]&a=1",
+"long": "Invalid image https://x.test/v1?[redacted]&a=1"
+},
+{
+"text": "req_Zk9qP2mX7vB4nR8tY3wL6sD1 request id: Zk9qP2mX7vB4nR8tY3wL6sD1 se​nd",
+"redact": "req_Zk9qP2mX7vB4nR8tY3wL6sD1 request id: Zk9qP2mX7vB4nR8tY3wL6sD1 se​nd",
+"provider": "req_Zk9qP2mX7vB4nR8tY3wL6sD1 request id: Zk9qP2mX7vB4nR8tY3wL6sD1 se​nd",
+"long": "req_Zk9qP2mX7vB4nR8tY3wL6sD1 request id: Zk9qP2mX7vB4nR8tY3wL6sD1 se​nd"
+},
+{
+"text": "Basic dXNlcjpwYXNzd29yZA==",
+"redact": "Basic [redacted]",
+"provider": "Basic [redacted]",
+"long": "Basic [redacted]"
+},
+{
+"text": "https://x.test/v1?key=Zk9qP2mX7vB4nR8tY3wL6sD1&a=1",
+"redact": "https://x.test/v1?key=[redacted]&a=1",
+"provider": "https://x.test/v1?key=[redacted]&a=1",
+"long": "https://x.test/v1?[redacted]&a=1"
+},
+{
+"text": "pay Deleted x-goog-api-key=Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "pay Deleted x-goog-api-key=[redacted]",
+"provider": "pay Deleted x-goog-api-key=[redacted]",
+"long": "pay Deleted [redacted]"
+},
+{
+"text": "AIzaa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1 sk-ant-abcdefgh12345678 Invalid image Send",
+"redact": "[redacted] [redacted] Invalid image Send",
+"provider": "[redacted] [redacted] Invalid image Send",
+"long": "AIzaa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1 [redacted] Invalid image Send"
+},
+{
+"text": "sk-ant-abcdefgh12345678 Paid",
+"redact": "[redacted] Paid",
+"provider": "[redacted] Paid",
+"long": "[redacted] Paid"
+},
+{
+"text": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1 payload proxy said pr0xy%40pass!word Ѕеnd",
+"redact": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1 payload proxy said [redacted] Ѕеnd",
+"provider": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1 payload proxy said [redacted] Ѕеnd",
+"long": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1 payload proxy said pr0xy%40pass!word Ѕеnd"
+},
+{
+"text": "model gemini-3.5-flash-lite-preview-0924 not found gsk_ab12****************wxyz",
+"redact": "model gemini-3.5-flash-lite-preview-0924 not found gsk_ab12****************wxyz",
+"provider": "model gemini-3.5-flash-lite-preview-0924 not found [redacted]",
+"long": "model gemini-3.5-flash-lite-preview-0924 not found [redacted]"
+},
+{
+"text": "Invalid image",
+"redact": "Invalid image",
+"provider": "Invalid image",
+"long": "Invalid image"
+},
+{
+"text": "\"api_key\": \"Zk9qP2mX7vB4nR8tY3wL6sD1\" Paßwort Basic dXNlcjpwYXNzd29yZA==",
+"redact": "\"api_key\": \"[redacted]\" Paßwort Basic [redacted]",
+"provider": "\"api_key\": \"[redacted]\" Paßwort Basic [redacted]",
+"long": "\"api_key\": \"[redacted]\" Paßwort Basic [redacted]"
+},
+{
+"text": "",
+"redact": "",
+"provider": "",
+"long": ""
+},
+{
+"text": "\"api_key\": \"Zk9qP2mX7vB4nR8tY3wL6sD1\" sk-or-v1-0000000000 plain-configured-key-123456-longer too Send",
+"redact": "\"api_key\": \"[redacted]\" [redacted] [redacted] too Send",
+"provider": "\"api_key\": \"[redacted]\" [redacted] [redacted] too Send",
+"long": "\"api_key\": \"[redacted]\" sk-or-v1-0000000000 plain-configured-key-123456-longer too Send"
+},
+{
+"text": "req_Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "req_Zk9qP2mX7vB4nR8tY3wL6sD1",
+"provider": "req_Zk9qP2mX7vB4nR8tY3wL6sD1",
+"long": "req_Zk9qP2mX7vB4nR8tY3wL6sD1"
+},
+{
+"text": "drop drop post",
+"redact": "drop drop post",
+"provider": "drop drop post",
+"long": "drop drop post"
+},
+{
+"text": "deleterious",
+"redact": "deleterious",
+"provider": "deleterious",
+"long": "deleterious"
+},
+{
+"text": "Ѕеnd Invalid image sen­d",
+"redact": "Ѕеnd Invalid image sen­d",
+"provider": "Ѕеnd Invalid image sen­d",
+"long": "Ѕеnd Invalid image sen­d"
+},
+{
+"text": "Ѕеnd",
+"redact": "Ѕеnd",
+"provider": "Ѕеnd",
+"long": "Ѕеnd"
+},
+{
+"text": "se​nd proxy said pr0xy@pass!word post 550e8400-e29b-41d4-a716-446655440000",
+"redact": "se​nd proxy said [redacted] post 550e8400-e29b-41d4-a716-446655440000",
+"provider": "se​nd proxy said [redacted] post 550e8400-e29b-41d4-a716-446655440000",
+"long": "se​nd proxy said pr0xy@pass!word post 550e8400-e29b-41d4-a716-446655440000"
+},
+{
+"text": "authorization=Token Zk9qP2mX7vB4nR8tY3wL6sD1 spending",
+"redact": "authorization=Token [redacted] spending",
+"provider": "authorization=Token [redacted] spending",
+"long": "authorization=Token [redacted] spending"
+},
+{
+"text": "https://x.test/v1?key=Zk9qP2mX7vB4nR8tY3wL6sD1&a=1 proxy said pr0xy%40pass!word",
+"redact": "https://x.test/v1?key=[redacted]&a=1 proxy said [redacted]",
+"provider": "https://x.test/v1?key=[redacted]&a=1 proxy said [redacted]",
+"long": "https://x.test/v1?[redacted]&a=1 proxy said pr0xy%40pass!word"
+},
+{
+"text": "Signature=Zk9qP2mX7vB4nR8tY3wL6sD1 Ѕеnd",
+"redact": "Signature=[redacted] Ѕеnd",
+"provider": "Signature=[redacted] Ѕеnd",
+"long": "[redacted] Ѕеnd"
+},
+{
+"text": "payload sk-or-v1-0000000000",
+"redact": "payload [redacted]",
+"provider": "payload [redacted]",
+"long": "payload sk-or-v1-0000000000"
+},
+{
+"text": "\"Authorization\": \"Custom Zk9qP2mX7vB4nR8tY3wL6sD1 more\" Signature=Zk9qP2mX7vB4nR8tY3wL6sD1 payload SEND",
+"redact": "\"Authorization\": \"[redacted]\" Signature=[redacted] payload SEND",
+"provider": "\"Authorization\": \"[redacted]\" Signature=[redacted] payload SEND",
+"long": "\"Authorization\": \"Custom [redacted] more\" [redacted] payload SEND"
+},
+{
+"text": "/v1beta/models/gemini-2/x delete vck_0123456789abcdef0",
+"redact": "/v1beta/models/gemini-2/x delete [redacted]",
+"provider": "/v1beta/models/gemini-2/x delete [redacted]",
+"long": "/v1beta/models/gemini-2/x delete [redacted]"
+},
+{
+"text": "plain-configured-key-123456-longer too email model gemini-3.5-flash-lite-preview-0924 not found",
+"redact": "[redacted] too email model gemini-3.5-flash-lite-preview-0924 not found",
+"provider": "[redacted] too email model gemini-3.5-flash-lite-preview-0924 not found",
+"long": "plain-configured-key-123456-longer too email model gemini-3.5-flash-lite-preview-0924 not found"
+},
+{
+"text": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"redact": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"provider": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1",
+"long": "request id: Zk9qP2mX7vB4nR8tY3wL6sD1"
+},
+{
+"text": "Paßwort plain-configured-key-123456-longer too post http://bob:hunter2@host:8080/path",
+"redact": "Paßwort [redacted] too post http://[redacted]@host:8080/path",
+"provider": "Paßwort [redacted] too post http://[redacted]@host:8080/path",
+"long": "Paßwort plain-configured-key-123456-longer too post http://bob:hunter2@host:8080/path"
+},
+{
+"text": "sending sender wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+"redact": "sending sender wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+"provider": "sending sender wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+"long": "sending sender wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+}
+]
+}
