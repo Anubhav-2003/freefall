@@ -1,0 +1,52 @@
+# The native (Rust) Freefall on every supported OS and CPU. Each target is
+# built and tested on a machine of that kind; nothing is published.
+name: native
+on:
+  push:
+    branches: [rust-native]
+    paths: ["clients/**", ".github/workflows/native.yml"]
+  pull_request:
+    paths: ["clients/**", ".github/workflows/native.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: x86_64-apple-darwin, os: macos-15-intel }
+          - { target: aarch64-apple-darwin, os: macos-15 }
+          - { target: x86_64-unknown-linux-gnu, os: ubuntu-24.04 }
+          - { target: aarch64-unknown-linux-gnu, os: ubuntu-24.04-arm }
+          - { target: x86_64-pc-windows-msvc, os: windows-2025 }
+          - { target: aarch64-pc-windows-msvc, os: windows-11-arm }
+    defaults:
+      run:
+        shell: bash
+        working-directory: clients
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - name: Toolchain
+        run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }} && rustup default stable
+      - name: Test
+        run: cargo test --locked --target ${{ matrix.target }} -p freefall-pixel -p freefall-brain-api -p freefall-providers -p freefall-safety -p freefall-engine -p freefall-server -p freefall-client-core -p freefall-native
+      - name: Build
+        run: cargo build --locked --release --target ${{ matrix.target }} -p freefall-native
+      - name: Pixel benchmark
+        run: cargo run --locked --release --target ${{ matrix.target }} -p freefall-pixel --example bench
+      - uses: actions/upload-artifact@v4
+        with:
+          name: freefall-${{ matrix.target }}
+          path: |
+            clients/target/${{ matrix.target }}/release/freefall
+            clients/target/${{ matrix.target }}/release/freefall.exe
+          if-no-files-found: ignore
