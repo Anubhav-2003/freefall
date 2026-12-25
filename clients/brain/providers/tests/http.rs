@@ -756,6 +756,17 @@ fn codex_is_locked_down_and_anything_odd_stops_the_step() {
                     assert!(e.message.contains(says), "{kind}: {e:?}");
                 }
             }
+            // The same Codex as speech to text: words only, never a tool.
+            if kind == "text" || !want {
+                let heard = freefall_providers::ChatGptSpeech::new("hears", &cfg);
+                heard.warm().await;
+                let heard = heard.transcribe(b"RIFF", "English").await;
+                match heard {
+                    Ok(text) => assert_eq!(text, "press cmd+t\ndone \"typed as text\"", "{kind}"),
+                    Err(e) if kind == "shell" => assert!(e.message.contains("transcription was stopped"), "{e:?}"),
+                    Err(e) => assert!(!want && e.message.contains(says), "{kind}: {e:?}"),
+                }
+            }
             let log = std::fs::read_to_string(log).unwrap_or_default();
             assert!(!log.contains(KEY), "{kind}");
         }

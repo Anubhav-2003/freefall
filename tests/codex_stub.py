@@ -124,12 +124,13 @@ def cli():
 
 def locked_down(p):
     tools = p.get("dynamicTools") or []
+    # Speech to text (native brain) gets no tool at all.
+    hears = p.get("baseInstructions", "").startswith("You transcribe speech") and not tools
     return (
         p.get("sandbox") == "read-only"
         and p.get("approvalPolicy") == "never"
         and p.get("ephemeral") is True
-        and len(tools) == 1
-        and tools[0].get("name") == "freefall_commands"
+        and (hears or (len(tools) == 1 and tools[0].get("name") == "freefall_commands"))
         and (p.get("config") or {}).get("web_search") == "disabled"
     )
 
@@ -237,6 +238,8 @@ def serve():
             if MODE == "text":
                 for chunk in ["press cmd", "+t\n", 'done "typed as text"']:
                     out({"method": "item/agentMessage/delta", "params": {**base, "itemId": "a1", "delta": chunk}})
+                item = {"type": "agentMessage", "id": "a1", "text": 'press cmd+t\ndone "typed as text"'}
+                out({"method": "item/completed", "params": {**base, "item": item}})
             else:
                 lines = TURNS[min(turn_no - 1, len(TURNS) - 1)]
                 next_req += 1

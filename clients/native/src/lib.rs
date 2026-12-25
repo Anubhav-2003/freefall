@@ -45,7 +45,10 @@ fn only_named_hosted(m: &mut Models) {
         m.decider = "local".into();
     }
     if !m.named.contains("stt") && !m.stt_is_local(&m.stt) {
-        m.stt = "off".into();
+        // A ChatGPT plan that already sees the screen hears the user too: the
+        // same company, the same sign-in, no key.
+        let plan = matches!(split_spec(&m.provider).0.as_str(), "chatgpt" | "codex" | "gg-login");
+        m.stt = if plan { "chatgpt" } else { "off" }.into();
     }
 }
 
@@ -297,6 +300,16 @@ mod tests {
         only_named_hosted(&mut m);
         assert_eq!(m.decider, "local");
         assert_eq!(m.stt, "off");
+        for plan in ["chatgpt:default", "gg-login:default"] {
+            let mut m = Models::default();
+            m.provider = plan.into();
+            only_named_hosted(&mut m);
+            assert_eq!(m.stt, "chatgpt");
+            m.stt = "off".into();
+            m.named.insert("stt".into());
+            only_named_hosted(&mut m);
+            assert_eq!(m.stt, "off", "the user's own setting wins");
+        }
 
         let mut m = Models::default();
         m.named.insert("decider".into());

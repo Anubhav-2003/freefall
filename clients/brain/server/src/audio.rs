@@ -24,6 +24,8 @@ pub(crate) struct Mic {
     overflow: bool,
     /// One per recording; it only transcribes.
     early: Option<EarlyTranscriber>,
+    /// The speech service of this recording, made at its first sound.
+    stt: Option<Rc<Stt>>,
     /// The transcription of the last recording.
     job: Option<JoinHandle<()>>,
 }
@@ -32,6 +34,7 @@ impl Mic {
     fn drop_recording(&mut self) {
         self.buf = Vec::new();
         self.early = None;
+        self.stt = None;
     }
 
     /// Stop: the recording and its transcription are dropped.
@@ -72,6 +75,12 @@ impl Session {
         };
         if first {
             self.start_warming(); // the user is talking
+            // A bad setting is reported at the release.
+            if let Ok(stt) = self.speech() {
+                let stt = Rc::new(stt);
+                self.st.borrow_mut().mic.stt = Some(stt.clone());
+                tokio::task::spawn_local(async move { stt.warm().await });
+            }
         }
         self.feed_early(payload);
     }
@@ -87,11 +96,10 @@ impl Session {
         let mut st = self.st.borrow_mut();
         let mic = &mut st.mic;
         if mic.early.is_none() {
-            // A bad setting is reported at the release, as without early.
-            let Ok(stt) = self.speech() else {
+            let Some(stt) = mic.stt.clone() else {
                 return;
             };
-            mic.early = Some(EarlyTranscriber::new(Rc::new(stt), RATE));
+            mic.early = Some(EarlyTranscriber::new(stt, RATE));
         }
         if let Some(early) = &mut mic.early {
             early.feed(payload, &mic.buf);
@@ -130,18 +138,18 @@ impl Session {
         if empty {
             return self.error("audio_empty", "No audio: hold the talk keys");
         }
-        let (pcm, early) = {
+        let (pcm, early, stt) = {
             let mut st = self.st.borrow_mut();
             // Where a spoken "click" lands: the pointer at the release.
             st.request_pointer = crate::session::point(d.get("pointer"));
-            (std::mem::take(&mut st.mic.buf), st.mic.early.take())
+            (std::mem::take(&mut st.mic.buf), st.mic.early.take(), st.mic.stt.take())
         };
         let session = self.clone();
-        let job = tokio::task::spawn_local(async move { session.listen(pcm, early).await });
+        let job = tokio::task::spawn_local(async move { session.listen(pcm, early, stt).await });
         self.st.borrow_mut().mic.job = Some(job);
     }
 
-    async fn listen(self: Rc<Self>, pcm: Vec<u8>, early: Option<EarlyTranscriber>) {
+    async fn listen(self: Rc<Self>, pcm: Vec<u8>, early: Option<EarlyTranscriber>, stt: Option<Rc<Stt>>) {
         let early = match early {
             Some(mut run) => run.take().await,
             None => None,
@@ -150,7 +158,7 @@ impl Session {
             Some(text) => text,
             // Silence is never transcribed, nor sent to a speech service.
             None if !heard_speech(&pcm, RATE) => String::new(),
-            None => match self.speech() {
+            None => match stt.map_or_else(|| self.speech().map(Rc::new), Ok) {
                 Err(e) => return self.audio_error(e.short, &e.detail, true),
                 Ok(stt) => match stt.transcribe(&pcm, RATE).await {
                     Ok(text) => text,
@@ -182,9 +190,8 @@ impl Session {
                     "Pick a speech model in Settings > Voice.",
                     "Voice is off. See Settings.",
                 ]),
-                "Your model runs on this computer, so push to talk does not send your voice to a hosted speech \
-                 service. Pick a speech model on this computer in Settings > Voice, or set stt to choose one. \
-                 Nothing was sent. You can still type."
+                "No speech service is set up, so nothing was sent. Pick a speech model in Settings > Voice, or set \
+                 stt to choose one. You can still type."
                     .into(),
                 true,
             ),

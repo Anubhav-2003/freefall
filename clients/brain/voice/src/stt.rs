@@ -1,6 +1,7 @@
 //! Speech-to-text over HTTP (`audio/stt.py`). Specs:
 //! `openai:<model>`, `groq:<model>`, `openai-compatible:<model>`,
-//! `gemini:<model>`, `deepseek:asr`, `whisper-local[:<model>]` (a server on
+//! `gemini:<model>`, `deepseek:asr`, `chatgpt[:<model>]` (the user's ChatGPT
+//! plan through their Codex CLI, no key), `whisper-local[:<model>]` (a server on
 //! literal loopback; the audio never leaves this computer), `fake:<text>` and
 //! `off`.
 
@@ -10,7 +11,7 @@ use std::net::IpAddr;
 use std::time::Duration;
 
 use base64::Engine as _;
-use freefall_providers::{Config, Http, split_spec, url_parts};
+use freefall_providers::{ChatGptSpeech, Config, Http, split_spec, url_parts};
 use freefall_pycompat::text::{repr, strip};
 use serde_json::{Value, json};
 
@@ -130,6 +131,7 @@ enum Kind {
         key: Option<String>,
         url: String,
     },
+    ChatGpt(ChatGptSpeech),
     /// No key is sent, redirects are never followed (the client follows none)
     /// and loopback never goes through a proxy.
     Whisper {
@@ -206,6 +208,7 @@ pub fn make_stt(spec: &str, language: &str, cfg: &Config) -> Result<Stt, Setting
     let kind = match vendor.as_str() {
         "fake" => Kind::Fake(model.clone(), Cell::new(0)),
         "off" => Kind::Off,
+        "chatgpt" | "codex" | "gg-login" => Kind::ChatGpt(ChatGptSpeech::new(&model, cfg)),
         "openai" => openai("openai")?,
         "groq" => openai("groq")?,
         "openai-compatible" => openai("openai-compatible")?,
@@ -334,6 +337,13 @@ impl Stt {
         }
     }
 
+    /// The user started to talk: get ready. Nothing is sent of what they say.
+    pub async fn warm(&self) {
+        if let Kind::ChatGpt(speech) = &self.kind {
+            speech.warm().await;
+        }
+    }
+
     pub async fn transcribe(&self, pcm: &[u8], rate: u32) -> Result<String, SttError> {
         let bearer = |key: &str| ("authorization", format!("Bearer {key}"));
         match &self.kind {
@@ -401,6 +411,11 @@ impl Stt {
                 let url = format!("{url}/models/{model}:generateContent");
                 let headers = [("x-goog-api-key", key.clone())];
                 gemini_text(&self.post(&url, &headers, payload.to_string().into_bytes()).await?)
+            }
+            Kind::ChatGpt(speech) => {
+                let wav = pcm_to_wav(pcm, rate);
+                let heard = speech.transcribe(&wav, language_name(&self.language)).await;
+                heard.map_err(|e| answer(&e.message))
             }
             Kind::Whisper { model, url, netloc } => self.whisper(model, url, netloc, pcm, rate).await,
         }
