@@ -36,6 +36,7 @@ public enum EventType {
     public static let safetyStarted = "computer.safety.started"
     public static let safetyFinished = "computer.safety.finished"
     public static let confirmRequest = "confirm.request"
+    public static let confirmAnswered = "confirm.answered"
     public static let inkDraw = "ink.draw"
     public static let say = "say"
     public static let taskUpdated = "task.updated"

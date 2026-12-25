@@ -65,6 +65,8 @@ pub(crate) struct State {
     /// Kind, size and dimensions of the last JPEG, for exact heartbeats.
     validated: Option<(Arc<[u8]>, u32, u32)>,
     pub mic: crate::audio::Mic,
+    /// The id of the question that waits for the user.
+    pub confirming: Option<String>,
     pub label: String,
     pub memory: String,
     /// (time, mode, request, result, from_user)
@@ -533,6 +535,15 @@ impl Session {
         }
         if utterance::is_stop(&text) {
             return self.stop(true).await;
+        }
+        let asked = {
+            let mut st = self.st.borrow_mut();
+            let about = st.mic.about.take();
+            about.filter(|a| st.confirming.as_ref() == Some(a))
+        };
+        if let (Some(id), Some(yes)) = (asked, utterance::yes_or_no(&text)) {
+            self.emit("confirm.answered", json!({"confirm_id": id, "approved": yes}));
+            return self.resolve(&id, Value::Bool(yes));
         }
         match self.start(&text, true) {
             Ok(()) => {}

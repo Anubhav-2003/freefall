@@ -61,6 +61,7 @@ fn the_early_answer_needs_the_same_question_and_frame() {
             live: false,
             confirmations: true,
             fast_path: true,
+            ease: false,
             confirm: None,
         };
         let gate = Gate::new(cfg, Some(decider.clone() as Rc<dyn Decider>), Default::default());

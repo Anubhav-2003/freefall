@@ -79,6 +79,10 @@ pub struct GateConfig {
     pub live: bool,
     pub confirmations: bool,
     pub fast_path: bool,
+    /// Ask only about what matters: a target nobody could name, typed text and
+    /// everyday words such as Save run without a question. What sends,
+    /// deletes, pays, signs or takes a password asks as before.
+    pub ease: bool,
     pub confirm: Option<Confirm>,
 }
 
@@ -635,8 +639,13 @@ impl Gate {
         if unread.is_empty() && is_text(cmd) {
             unread = self.leaves_field(cmd, plan);
         }
+        let ordinary = self.ordinary(cmd, context, plan);
+        if ordinary {
+            unread = "";
+        }
         let allow_fast = plan.allow_fast && unread.is_empty();
-        let mut v = self.checked(cmd, v, frame, context, plan, allow_fast).await;
+        let v = v.filter(|v| !(ordinary && self.enters_at_end(cmd, v)));
+        let mut v = self.checked(cmd, v, frame, context, plan, allow_fast, ordinary).await;
         if !unread.is_empty() && v.action != Action::Deny {
             if v.action == Action::Allow {
                 v = rescored(&v, Action::Confirm, format!("always asks: {unread}"));
@@ -644,6 +653,48 @@ impl Gate {
             v.force = true;
         }
         v
+    }
+
+    /// With `ease`: nothing about the task or the screen says that a line
+    /// whose target is unknown could do harm.
+    fn ordinary(&self, cmd: &Command, context: &str, plan: &Plan) -> bool {
+        let secure = |e: &Value| {
+            ["role", "subrole"]
+                .iter()
+                .any(|k| e.get(k).and_then(Value::as_str).is_some_and(|r| r.contains("Secure")))
+        };
+        // Typed words do nothing by themselves: the task decides.
+        let action = if is_text(cmd) { "" } else { cmd.raw.as_str() };
+        self.cfg.ease && !plan.screen.iter().chain(&plan.targets).any(secure) && !risky(&format!("{action}\n{context}"))
+    }
+
+    /// One line of text with its Return at the end, and nothing held.
+    fn enters_at_end(&self, cmd: &Command, v: &Verdict) -> bool {
+        let text = text_of(cmd);
+        v.action == Action::Confirm
+            && v.reason == "multiline text presses Return"
+            && self.held_keys(&[]).is_empty()
+            && !has_line_break(text.strip_suffix(['\n', '\r']).unwrap_or(text))
+    }
+
+    /// With `ease`: a risk score that comes from typed words, which commit
+    /// nothing, or from an everyday word (Save, Download, Close, Reply).
+    fn harmless(&self, cmd: &Command, score: f64, under: &str, targets: &[Value]) -> bool {
+        const CONSENTS: [&str; 6] = ["accept", "allow", "install", "share", "invite", "quit"];
+        if !self.cfg.ease {
+            return false;
+        }
+        let els = elements(cmd, targets);
+        if is_text(cmd) {
+            let search = !els.is_empty() && els.iter().all(names::search_or_address_field);
+            return search || !has_line_break(text_of(cmd));
+        }
+        let named: Vec<String> = els.iter().map(element_describe).collect();
+        let named = normalize(&format!("{} {under} {}", cmd.raw, named.join(" ")));
+        score < 0.75
+            && !named
+                .split(|c: char| !c.is_alphanumeric())
+                .any(|w| CONSENTS.contains(&w))
     }
 
     /// Why typed text goes on into a field nobody named, or "".
@@ -675,6 +726,7 @@ impl Gate {
     }
 
     /// The rules' verdict `v` (None: no rule matched) and the risk check.
+    #[allow(clippy::too_many_arguments)]
     async fn checked(
         &self,
         cmd: &Command,
@@ -683,6 +735,7 @@ impl Gate {
         context: &str,
         plan: &Plan,
         allow_fast: bool,
+        ordinary: bool,
     ) -> Verdict {
         let (held, under, targets) = (&plan.held[..], plan.under.as_str(), &plan.targets[..]);
         if let Some(v) = v {
@@ -702,10 +755,11 @@ impl Gate {
         let (score, ms, backend) = self.risk(cmd, frame, context, under, targets).await;
         let mut floor = Gate::floor(cmd, under, targets);
         let nothing_named = targets.is_empty() && under.is_empty();
-        if floor.is_empty() && presses_focus(cmd) && command_element(cmd).is_none() && nothing_named {
+        if floor.is_empty() && !ordinary && presses_focus(cmd) && command_element(cmd).is_none() && nothing_named {
             floor = "the focused element is unknown".into();
         }
-        if floor.is_empty() && presses_return(cmd) {
+        let returns = presses_return(cmd) || (ordinary && is_text(cmd) && has_line_break(text_of(cmd)));
+        if floor.is_empty() && returns {
             // Return in a chat composer sends, whatever the score.
             let plain = self
                 .rules()
@@ -732,10 +786,11 @@ impl Gate {
         {
             floor = "the target is unknown and a direct command has no task to check it against".into();
         }
-        if floor.is_empty() && is_text(cmd) && tab_then_press(text_of(cmd)) {
+        if floor.is_empty() && !ordinary && is_text(cmd) && tab_then_press(text_of(cmd)) {
             floor = "the focused element is unknown".into();
         }
         let (action, reason) = match score {
+            Some(s) if floor.is_empty() && self.harmless(cmd, s, under, targets) => (Action::Allow, String::new()),
             None => (Action::Confirm, format!("no usable risk score: {backend}")),
             Some(s) if s >= self.cfg.threshold => (
                 Action::Confirm,
@@ -783,6 +838,7 @@ impl Gate {
         if v.action == Action::Allow
             && let Some(again) = self.rule_check(cmd, &[])
             && again.action != Action::Allow
+            && !(self.cfg.ease && self.enters_at_end(cmd, &again))
         {
             v = rescored(&v, again.action, again.reason);
         }

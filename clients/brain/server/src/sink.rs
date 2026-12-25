@@ -413,9 +413,13 @@ pub(crate) fn confirm(session: &Rc<Session>) -> Confirm {
             let data = json!({
                 "confirm_id": key, "cmd_id": s.current_cmd_id(), "summary": what, "countdown_s": CONFIRM_S,
             });
+            // Why it asks, without what is typed.
+            crate::session::log(&format!("asks before {}: {}", cmd.verb, verdict.reason));
+            s.st.borrow_mut().confirming = Some(key.clone());
             let answer = s
                 .request(&key, "confirm.request", Duration::from_secs(CONFIRM_S), data)
                 .await;
+            s.st.borrow_mut().confirming = None;
             s.label("Working");
             answer == Some(Value::Bool(true))
         })

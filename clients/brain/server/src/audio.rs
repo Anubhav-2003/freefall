@@ -26,6 +26,9 @@ pub(crate) struct Mic {
     early: Option<EarlyTranscriber>,
     /// The speech service of this recording, made at its first sound.
     stt: Option<Rc<Stt>>,
+    /// The question on screen when this recording began: a spoken yes or no
+    /// answers that one and no later one.
+    pub about: Option<String>,
     /// The transcription of the last recording.
     job: Option<JoinHandle<()>>,
 }
@@ -58,7 +61,7 @@ impl Session {
     /// One microphone frame.
     pub(crate) fn push_audio(self: &Rc<Self>, payload: &[u8]) {
         let first = {
-            let mut st = self.st.borrow_mut();
+            let st = &mut *self.st.borrow_mut();
             let mic = &mut st.mic;
             if mic.overflow {
                 return;
@@ -71,6 +74,9 @@ impl Session {
             }
             let first = mic.buf.is_empty();
             mic.buf.extend_from_slice(payload);
+            if first {
+                mic.about.clone_from(&st.confirming);
+            }
             first
         };
         if first {

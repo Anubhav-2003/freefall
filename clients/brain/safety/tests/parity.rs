@@ -111,6 +111,7 @@ fn gate(c: &Value, spec: &Value) -> (Rc<Gate>, Option<Rc<Scripted>>, Asked) {
         live: flag("live"),
         confirmations: flag("confirmations"),
         fast_path: flag("fast_path"),
+        ease: false,
         confirm,
     };
     let gate = Gate::new(cfg, decider.clone().map(|d| d as Rc<dyn Decider>), Default::default());
@@ -307,6 +308,7 @@ fn offline_level(t: &str) -> u64 {
         live: false,
         confirmations: true,
         fast_path: false,
+        ease: false,
         confirm: None,
     };
     let gate = Gate::new(cfg, None, Default::default());

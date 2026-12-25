@@ -212,6 +212,14 @@ public final class BuddyModel: ObservableObject {
         set(state: approved ? .working : .idle)
     }
 
+    /// The question was answered by voice: it goes, and nothing is sent back.
+    public func confirmAnswered(id: String, approved: Bool) {
+        guard confirm?.id == id else { return }
+        confirm = nil
+        if !approved { cancelPreview() }
+        set(state: approved ? .working : .idle)
+    }
+
     public func hoverConfirm(_ inside: Bool) {
         guard var c = confirm else { return }
         let t = Self.now

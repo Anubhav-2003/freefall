@@ -313,6 +313,7 @@ impl World {
                 live: cfg.mode != Mode::DryRun,
                 confirmations: true,
                 fast_path: true,
+                ease: false,
                 confirm: Some(Rc::new(move |c, v| {
                     asked.borrow_mut().push((c.raw.clone(), v.reason.clone()));
                     let said = (u.borrow_mut())(&c.raw);

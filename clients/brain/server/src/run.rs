@@ -373,6 +373,7 @@ impl Session {
                 live,
                 confirmations,
                 fast_path: self.cfg.risk_fast_path,
+                ease: self.cfg.ease,
                 confirm: Some(confirm(self)),
             },
             decider.clone(),

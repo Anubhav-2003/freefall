@@ -1589,6 +1589,19 @@ pub fn is_stop(text: &str) -> bool {
     stop_words(&sub(&TAGS, &clean_transcript(text), |_| " ".into())) || stop_words(&ascii)
 }
 
+/// The answer to a question, when the whole utterance is one.
+pub fn yes_or_no(text: &str) -> Option<bool> {
+    const YES: &[&str] = &[
+        "yes", "yes please", "yeah", "yep", "yup", "sure", "ok", "okay", "go ahead", "yes go ahead", "do it",
+        "yes do it", "confirm", "haan", "haan kar do", "ji haan",
+    ];
+    const NO: &[&str] = &["no", "nope", "no thanks", "don't", "do not", "don't do it", "nahi", "nahin", "mat karo"];
+    let said = text.to_lowercase().replace('\u{2019}', "'").replace([',', '.', '!'], " ");
+    let said = said.split_whitespace().collect::<Vec<_>>().join(" ");
+    let is = |list: &[&str]| list.contains(&said.as_str());
+    if is(YES) { Some(true) } else { is(NO).then_some(false) }
+}
+
 /// Quieter than this in every 30 ms window is silence: nothing is transcribed.
 pub const SILENCE_DBFS: f64 = -55.0;
 

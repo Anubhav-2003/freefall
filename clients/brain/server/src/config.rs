@@ -18,6 +18,8 @@ pub struct Config {
     /// `mutating` or `off` (dry runs only).
     pub risk_check: String,
     pub risk_fast_path: bool,
+    /// Ask only about what matters (`GateConfig::ease`).
+    pub ease: bool,
     pub confirmations: bool,
     pub app_notes: bool,
     /// Where the per-app notes live; None: none are read.
@@ -48,6 +50,7 @@ impl Config {
             risk_timeout_s: 2.5,
             risk_check: "mutating".into(),
             risk_fast_path: true,
+            ease: true,
             confirmations: true,
             app_notes: true,
             data_dir: home.map(|h| PathBuf::from(h).join(".freefall")),

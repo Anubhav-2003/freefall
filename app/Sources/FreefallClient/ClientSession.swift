@@ -1097,6 +1097,9 @@ public final class ClientSession {
                 if s.outcome == "block" || s.withdrawn == true { overlay?.model.cancelPreview() }
                 if s.outcome == "block" { overlay?.model.showError(s.reason ?? "Blocked for safety") }  // showError fits it in 40
             }
+        case EventType.confirmAnswered:
+            // The user said yes or no: the brain has the answer already.
+            if let r = try? env.payload(ConfirmReply.self) { overlay?.model.confirmAnswered(id: r.confirm_id, approved: r.approved) }
         case EventType.confirmRequest:
             guard !takeoverPending else { return }
             if let r = try? env.payload(ConfirmRequest.self) { confirm(r) }
