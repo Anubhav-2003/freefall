@@ -185,7 +185,7 @@ pub fn has_line_break(text: &str) -> bool {
 }
 
 /// rightcmd -> cmd (a right-hand modifier counts as the modifier).
-pub(crate) fn unside(k: &str) -> String {
+pub fn unside(k: &str) -> String {
     match k.strip_prefix("right") {
         Some(rest) if k != "right" => rest.to_string(),
         _ => k.to_string(),

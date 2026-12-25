@@ -49,8 +49,8 @@ lto = true
 codegen-units = 1
 strip = true
 
-# The gate parity test (clients/brain/gate/tests/parity.rs) runs the deny
-# patterns about a million times; optimize the regex engines in test builds.
+# The gate and safety parity tests run the deny patterns about a million times;
+# optimize the regex engines and the rules around them in test builds.
 [profile.dev.package.fancy-regex]
 opt-level = 3
 
@@ -58,4 +58,19 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.regex-syntax]
+opt-level = 3
+
+[profile.dev.package.aho-corasick]
+opt-level = 3
+
+[profile.dev.package.memchr]
+opt-level = 3
+
+[profile.dev.package.freefall-pycompat]
+opt-level = 3
+
+[profile.dev.package.freefall-gate]
+opt-level = 3
+
+[profile.dev.package.freefall-safety]
 opt-level = 3
