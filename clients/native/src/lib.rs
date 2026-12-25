@@ -2,6 +2,8 @@
 //! own process and the two pass protocol messages in memory. No Python, no
 //! second process, no socket.
 
+pub mod login;
+
 use std::sync::mpsc;
 use std::time::Duration;
 

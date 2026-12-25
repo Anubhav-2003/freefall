@@ -1,11 +1,17 @@
 //! `freefall --text "..."`: the client of this OS with the brain built in.
+//! `freefall login`: sign in with ChatGPT, no API key.
 //! `freefall serve`: the brain alone.
 
 use freefall_client_core::transport::{Transport, set_built_in_brain};
-use freefall_native::{BuiltIn, SERVE_USAGE, models, serve};
+use freefall_native::{BuiltIn, SERVE_USAGE, login, models, serve};
 
 fn built_in() -> Result<Box<dyn Transport>, String> {
-    Ok(Box::new(BuiltIn::start(models(|_| {})?)?))
+    let mut models = models(|_| {})?;
+    // `--yes` accepts who gets the screen unseen, so it must have been named.
+    if !std::env::args().any(|a| a == "--yes") {
+        login::use_chatgpt_plan(&mut models)?;
+    }
+    Ok(Box::new(BuiltIn::start(models)?))
 }
 
 #[cfg(target_os = "linux")]
@@ -19,6 +25,12 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         Some("--version") => println!("freefall {} (native)", env!("CARGO_PKG_VERSION")),
+        Some("login") => {
+            if let Err(e) = login::run() {
+                eprintln!("{e}");
+                std::process::exit(1);
+            }
+        }
         Some("serve") => {
             if args[1..].iter().any(|a| a == "--help" || a == "-h") {
                 println!("{SERVE_USAGE}");

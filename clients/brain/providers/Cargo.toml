@@ -10,7 +10,7 @@ publish.workspace = true
 [dependencies]
 freefall-brain-api.workspace = true
 freefall-pycompat.workspace = true
-tokio.workspace = true
+tokio = { workspace = true, features = ["process", "fs"] }
 serde.workspace = true
 serde_json.workspace = true
 regex.workspace = true
@@ -25,3 +25,7 @@ tower-service = "=0.3.3"
 toml = { version = "=1.2.3", default-features = false, features = ["parse", "serde", "std"] }
 # NFKC/NFD/NFC for the offline risk check, as Python's unicodedata.
 unicode-normalization = "=0.1.26"
+
+# Who owns the Codex CLI and whether it may run (codex_cli.rs).
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.191"

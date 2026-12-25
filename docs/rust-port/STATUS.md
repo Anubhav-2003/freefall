@@ -14,9 +14,22 @@ cd clients && cargo build --release -p freefall-native
 ./target/release/freefall --fake --text "zoom in"
 ```
 
-That uses a simulated desktop: nothing on the computer is read or touched. With
-a model key in the environment (for example `OPENROUTER_API_KEY`) or a local
-model in `~/.config/freefall/config.toml`:
+That uses a simulated desktop: nothing on the computer is read or touched.
+
+To use a ChatGPT plan instead of an API key:
+
+```bash
+./target/release/freefall login
+```
+
+It starts [GG Login](https://github.com/corridor/gg-login) (0.6.0 or later,
+needs Node.js) and opens Codex's own ChatGPT sign-in when needed. Freefall then
+plans with `gg-login:default`; without GG Login it runs the signed-in Codex
+itself (`chatgpt:default`). Both keep one locked-down Codex open: no shell, web,
+apps or MCP servers, checked before anything is sent.
+
+With that, a model key in the environment (for example `OPENROUTER_API_KEY`) or
+a local model in `~/.config/freefall/config.toml`:
 
 - `freefall --text "..."`: dry run, says what it would do. It captures the
   screen and sends it to the model.
@@ -41,6 +54,10 @@ macOS asks for Screen Recording and Accessibility the first time.
 The first start after a build or download took about 3.4 s once. A hosted
 model's own reply time, usually seconds, is on top and is the same for both.
 
+One step on a ChatGPT plan (GPT-6.1 Terra, one 1280x800 picture, seconds):
+Python 5.3-6.3, native through GG Login 5.0-6.4, native straight through Codex
+5.7-6.3.
+
 SIMD pixel kernels against the scalar twin, 2880x1800: BGRX to RGB 3.4x,
 halving 2.2x, changed area 7.7x (AVX2). NEON is written but has not run yet.
 The kernels are not wired into the capture paths yet.
@@ -59,12 +76,12 @@ kind. It has not run yet.
 
 ## Not done
 
-- No test yet against a live model, or on a real screen with real input.
+- No test yet on a real screen with real input.
 - `drive` mode (the whole desktop) is refused until it has a consent step.
 - `open "App"` works on macOS only.
 - Voice, Live mode, routines, MCP, the drawing overlay and the settings app.
 - Server settings are not read from `config.toml` (models and keys are).
-- Providers left out: realtime, gemini-live, gemini-computer-use, chatgpt.
+- Providers left out: realtime, gemini-live, gemini-computer-use.
 
 ## Safety
 

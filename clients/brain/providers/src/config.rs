@@ -36,12 +36,14 @@ const DEFAULT_BASE_URLS: &[(&str, &str)] = &[
     ("lmstudio", "http://localhost:1234/v1"),
     ("vllm", "http://localhost:8000/v1"),
     ("openai-compatible", "http://localhost:8000/v1"),
+    ("gg-login", "http://127.0.0.1:5180"),
     ("whisper-local", "http://127.0.0.1:8178/v1"),
 ];
 
 /// Settings a `./freefall.toml` may not set, among the ones read here.
 const CWD_UNTRUSTED: &[&str] = &[
     "base_urls",
+    "codex_bin",
     "keys",
     "key_envs",
     "decider",
@@ -197,6 +199,10 @@ pub struct Config {
     pub reasoning_effort: String,
     pub coordinate_space: String,
     pub max_tokens: u32,
+    /// The Codex CLI for the ChatGPT plan; "" looks in the usual folders.
+    pub codex_bin: String,
+    /// Its reasoning effort per planner turn; "" is the model's default.
+    pub codex_effort: String,
     /// `[ollama] think`: every model, or only the listed ones.
     pub ollama_think_all: bool,
     pub ollama_think_models: Vec<String>,
@@ -241,6 +247,8 @@ impl Default for Config {
             reasoning_effort: String::new(),
             coordinate_space: "auto".into(),
             max_tokens: 600,
+            codex_bin: String::new(),
+            codex_effort: "low".into(),
             ollama_think_all: false,
             ollama_think_models: Vec::new(),
             key_envs: DEFAULT_KEY_ENVS
@@ -420,6 +428,8 @@ impl Config {
                 "decider" => self.decider = string()?,
                 "reasoning_effort" => self.reasoning_effort = string()?,
                 "coordinate_space" => self.coordinate_space = string()?,
+                "codex_bin" => self.codex_bin = string()?,
+                "codex_effort" => self.codex_effort = string()?,
                 "max_tokens" => {
                     self.max_tokens = value
                         .as_integer()
@@ -492,6 +502,8 @@ impl Config {
             ("decider", &mut self.decider),
             ("reasoning_effort", &mut self.reasoning_effort),
             ("coordinate_space", &mut self.coordinate_space),
+            ("codex_bin", &mut self.codex_bin),
+            ("codex_effort", &mut self.codex_effort),
         ] {
             if let Some(v) = self.env.get(&format!("FREEFALL_{}", key.to_uppercase())) {
                 field.clone_from(v);

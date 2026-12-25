@@ -32,7 +32,7 @@ fn company(vendor: &str) -> Option<&'static str> {
     Some(match vendor {
         "openrouter" => "OpenRouter",
         "openai" | "openai-responses" | "openai-realtime" | "realtime" | "openai-decisions" | "decisions"
-        | "chatgpt" | "codex" => "OpenAI",
+        | "chatgpt" | "codex" | "gg-login" => "OpenAI",
         "anthropic" | "claude" => "Anthropic",
         "gemini" | "google" | "gemini-live" | "gemini-computer-use" => "Google",
         "deepseek" => "DeepSeek",
@@ -294,6 +294,9 @@ mod tests {
             recipient("jev:openrouter:typesafe/jev-1.14", &none).as_deref(),
             Some("OpenRouter")
         );
+        for plan in ["chatgpt:default", "gg-login:default", "gg-login:gpt-6.1-terra"] {
+            assert_eq!(recipient(plan, &none).as_deref(), Some("OpenAI"), "{plan}");
+        }
         assert_eq!(recipient("jev", &none).as_deref(), Some("TypeSafe"));
         assert_eq!(recipient("groq:whisper-large-v3", &none).as_deref(), Some("Groq"));
         assert_eq!(recipient("whisper-local", &none), None);

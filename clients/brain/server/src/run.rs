@@ -103,7 +103,8 @@ fn key_vendor(spec: &str) -> Option<String> {
     let (vendor, rest) = split_spec(spec);
     let v = match vendor.as_str() {
         "local" | "heuristic" | "none" | "fake" | "off" | "nemotron" | "ollama" | "lmstudio" | "vllm"
-        | "openai-compatible" | "whisper-local" | "chatgpt" | "codex" | "parakeet" | "canary" | "whisper" => {
+        | "openai-compatible" | "whisper-local" | "chatgpt" | "codex" | "gg-login" | "parakeet" | "canary"
+        | "whisper" => {
             return None;
         }
         "structured" => return key_vendor(&rest),

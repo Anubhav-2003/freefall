@@ -584,13 +584,7 @@ fn config_errors_and_resolution() {
         err("anthropic:m").to_string(),
         "no Anthropic API key (set ANTHROPIC_API_KEY)"
     );
-    for spec in [
-        "chatgpt:",
-        "codex",
-        "gemini-live:x",
-        "realtime:y",
-        "gemini-computer-use:z",
-    ] {
+    for spec in ["gemini-live:x", "realtime:y", "gemini-computer-use:z"] {
         assert!(matches!(err(spec), ConfigError::NotInNativeBuild(_)), "{spec}");
         assert!(spec_problem(spec).unwrap().ends_with("is not in the native build yet"));
     }
@@ -651,4 +645,120 @@ fn config_errors_and_resolution() {
         .to_string();
     assert!(e.contains("line 1") && !e.contains(KEY), "{e}");
     std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// GG Login's `/ask`: its events, cut anywhere, become command lines.
+#[test]
+fn gg_login_hands_over_lines_and_says_what_went_wrong() {
+    run(async {
+        let body = concat!(
+            r#"{"type":"text","text":"thinking"}"#,
+            "\n",
+            r#"{"type":"call","arguments":{"lines":["click 1 2\ntype \"é\""," ",7]}}"#,
+            "\n",
+            r#"{"type":"usage","input_tokens":7,"output_tokens":3}"#,
+            "\n",
+            r#"{"type":"exit","error":null}"#,
+            "\n"
+        );
+        for size in [1, 5, 1000] {
+            let (url, mut seen, _) = server(vec![Reply {
+                status: 200,
+                chunks: body.as_bytes().chunks(size).map(<[u8]>::to_vec).collect(),
+                hang: false,
+            }])
+            .await;
+            let p = get_provider("gg-login:default", &config(&url)).unwrap();
+            let mut s = p.stream(request(2));
+            let mut text = String::new();
+            while let Some(d) = s.next().await {
+                text.push_str(&d.unwrap().text);
+            }
+            assert_eq!(text, "click 1 2\ntype \"é\"\n");
+            assert_eq!(s.timing().input_tokens, Some(7));
+            let r = seen.recv().await.unwrap();
+            assert_eq!(r.path, "/ask");
+            assert!(r.headers.contains("x-gg-login-client: 1") && !r.headers.contains(KEY));
+            assert_eq!(r.body["images"][1], json!({"type": "image/jpeg", "data": B64}));
+            assert_eq!(r.body["tool"]["name"], "freefall_commands");
+            assert_eq!(r.body["effort"], "low");
+            assert!(r.body.get("model").is_none());
+            assert!(r.body["system"].as_str().unwrap().ends_with("sys \"q\""));
+        }
+        for (status, body, says) in [
+            (
+                200,
+                r#"{"type":"exit","error":"signed_out","message":"x"}"#,
+                "freefall login",
+            ),
+            (
+                200,
+                r#"{"type":"exit","error":"unsafe","message":"not locked down"}"#,
+                "not locked down",
+            ),
+            (200, r#"{"type":"text","text":"click 1 1"}"#, "stopped in the middle"),
+            (404, "{}", "Update it"),
+            (429, "{}", "busy"),
+        ] {
+            let (url, _seen, _) = server(vec![reply(status, &format!("{body}\n"))]).await;
+            let p = get_provider("gg-login:m", &config(&url)).unwrap();
+            let (text, e) = collect(p.stream(request(1))).await;
+            assert_eq!(text, "");
+            assert!(e.as_ref().unwrap().message.contains(says), "{e:?}");
+        }
+        let p = get_provider("gg-login:m", &config("http://127.0.0.1:9")).unwrap();
+        let (_, e) = collect(p.stream(request(1))).await;
+        assert!(e.unwrap().message.contains("not running"));
+        assert!(get_provider("gg-login:m", &config("https://example.com")).is_err());
+    });
+}
+
+/// The user's Codex, started by Freefall itself, against the stand-in the
+/// Python tests use.
+#[cfg(unix)]
+#[test]
+fn codex_is_locked_down_and_anything_odd_stops_the_step() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = std::env::temp_dir().join(format!("freefall-stub-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let mode = |p: &std::path::Path, m| std::fs::set_permissions(p, std::fs::Permissions::from_mode(m)).unwrap();
+    mode(&dir, 0o755);
+    let stub = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../tests/codex_stub.py");
+    run(async {
+        for (kind, want, says) in [
+            ("lines", true, ""),
+            ("text", true, ""),
+            ("shell", false, "does not allow"),
+            ("signed-out", false, "not signed in"),
+            ("no-shell-feature", false, "cannot turn off shell_tool"),
+            ("mcp-list-fails", false, "could not list"),
+            ("mcp-list-garbage", false, "could not list"),
+            ("mcp-still-on", false, "still on"),
+            ("mcp-status-unsupported", false, "could not confirm"),
+        ] {
+            let exe = dir.join(format!("codex-{kind}"));
+            let log = dir.join(format!("log-{kind}"));
+            let script = format!(
+                "#!/bin/sh\nCODEX_STUB_MODE={kind} CODEX_STUB_LOG='{}' exec python3 '{stub}' \"$@\"\n",
+                log.display()
+            );
+            std::fs::write(&exe, script).unwrap();
+            mode(&exe, 0o755);
+            let mut cfg = config("http://127.0.0.1:9");
+            cfg.set_env("HOME", dir.to_str().unwrap());
+            cfg.codex_bin = exe.to_str().unwrap().into();
+            let p = get_provider("chatgpt:default", &cfg).unwrap();
+            for _ in 0..2 {
+                let (text, e) = collect(p.stream(request(1))).await;
+                assert_eq!(e.is_none(), want, "{kind}: {e:?}");
+                assert_eq!(!text.is_empty(), want, "{kind}: {text}");
+                if let Some(e) = e {
+                    assert!(e.message.contains(says), "{kind}: {e:?}");
+                }
+            }
+            let log = std::fs::read_to_string(log).unwrap_or_default();
+            assert!(!log.contains(KEY), "{kind}");
+        }
+    });
+    let _ = std::fs::remove_dir_all(dir);
 }

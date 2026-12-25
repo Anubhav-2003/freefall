@@ -2,8 +2,10 @@
 
 mod anthropic;
 mod chat;
+mod chatgpt;
 mod fake;
 mod gemini;
+mod gg_login;
 mod responses;
 
 use std::rc::Rc;
@@ -13,6 +15,7 @@ use freefall_brain_api::{Provider, Space};
 use freefall_pycompat::re::PyRe;
 
 pub use fake::FakeProvider;
+pub use gg_login::{GgLogin, Status as GgLoginStatus};
 
 use crate::config::{Config, ConfigError, split_spec};
 
@@ -26,6 +29,7 @@ const VENDORS: &[&str] = &[
     "gemini",
     "gemini-computer-use",
     "gemini-live",
+    "gg-login",
     "google",
     "lmstudio",
     "ollama",
@@ -38,14 +42,7 @@ const VENDORS: &[&str] = &[
     "vercel",
     "vllm",
 ];
-const NOT_PORTED: &[&str] = &[
-    "openai-realtime",
-    "realtime",
-    "gemini-live",
-    "gemini-computer-use",
-    "chatgpt",
-    "codex",
-];
+const NOT_PORTED: &[&str] = &["openai-realtime", "realtime", "gemini-live", "gemini-computer-use"];
 
 fn problem(spec: &str) -> Option<ConfigError> {
     use freefall_pycompat::text::repr;
@@ -57,7 +54,7 @@ fn problem(spec: &str) -> Option<ConfigError> {
             VENDORS.join(", ")
         )));
     }
-    if model.is_empty() && !matches!(vendor.as_str(), "fake" | "chatgpt" | "codex") {
+    if model.is_empty() && !matches!(vendor.as_str(), "fake" | "chatgpt" | "codex" | "gg-login") {
         return Some(ConfigError::Invalid(format!(
             "provider spec {} needs a model, e.g. {vendor}:<model>",
             repr(spec)
@@ -85,6 +82,8 @@ pub fn get_provider(spec: &str, cfg: &Config) -> Result<Rc<dyn Provider>, Config
         "openrouter" => Rc::new(chat::Chat::openrouter(&model, cfg)?),
         "deepseek" => Rc::new(chat::Chat::deepseek(&model, cfg)?),
         "vercel" => Rc::new(chat::Chat::vercel(&model, cfg)?),
+        "chatgpt" | "codex" => Rc::new(chatgpt::ChatGpt::new(&model, cfg)),
+        "gg-login" => Rc::new(gg_login::ThroughGgLogin::new(&model, cfg)?),
         "fake" => Rc::new(FakeProvider::from_config(&model, cfg)?),
         other => Rc::new(chat::Chat::compatible(other, &model, cfg)?),
     })
