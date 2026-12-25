@@ -24,15 +24,20 @@ pub struct Config {
     pub data_dir: Option<PathBuf>,
     /// A client that is not the owner may get Drive.
     pub drive_allowed: bool,
-    /// Speech-to-text spec, only reported: the native brain transcribes none.
+    /// Speech-to-text spec (`brain/voice`); "off" refuses push to talk.
     pub stt: String,
     pub stt_language: String,
+    /// `auto`, `on` or `off`: transcribe in the pause before the release.
+    pub stt_early: String,
 }
 
 impl Config {
     pub fn new(providers: freefall_providers::Config) -> Config {
         let home = std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" });
         Config {
+            stt: providers.stt.clone(),
+            stt_language: providers.stt_language.clone(),
+            stt_early: providers.stt_early.clone(),
             providers,
             ring_size: 8,
             max_turns: 0,
@@ -47,8 +52,6 @@ impl Config {
             app_notes: true,
             data_dir: home.map(|h| PathBuf::from(h).join(".freefall")),
             drive_allowed: false,
-            stt: "off".into(),
-            stt_language: String::new(),
         }
     }
 

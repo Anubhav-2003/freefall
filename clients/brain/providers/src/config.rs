@@ -44,6 +44,8 @@ const DEFAULT_BASE_URLS: &[(&str, &str)] = &[
 const CWD_UNTRUSTED: &[&str] = &[
     "base_urls",
     "codex_bin",
+    "stt",
+    "stt_early",
     "keys",
     "key_envs",
     "decider",
@@ -121,14 +123,15 @@ pub fn is_loopback(host: &str) -> bool {
 }
 
 /// The parts of a URL `urlsplit` gives that matter here.
-pub(crate) struct UrlParts<'a> {
+pub struct UrlParts<'a> {
     pub scheme: String,
     pub netloc: &'a str,
     pub host: String,
     pub port: Option<u16>,
 }
 
-pub(crate) fn url_parts(url: &str) -> Result<UrlParts<'_>, ()> {
+#[allow(clippy::result_unit_err)] // each caller words its own error
+pub fn url_parts(url: &str) -> Result<UrlParts<'_>, ()> {
     let (scheme, rest) = match url.split_once(':') {
         Some((s, r)) if !s.is_empty() && s.chars().all(|c| c.is_ascii_alphanumeric() || "+-.".contains(c)) => {
             (s.to_ascii_lowercase(), r)
@@ -166,6 +169,23 @@ pub(crate) fn url_parts(url: &str) -> Result<UrlParts<'_>, ()> {
     })
 }
 
+/// "es", "ES", "pt-BR" -> "es", "es", "pt"; "" or "auto" -> "" (the service
+/// detects it).
+pub fn normalize_language(code: &str) -> Result<String, ConfigError> {
+    let raw = freefall_pycompat::text::strip(code).to_lowercase().replace('_', "-");
+    if matches!(raw.as_str(), "" | "auto" | "detect") {
+        return Ok(String::new());
+    }
+    let base = raw.split('-').next().unwrap_or_default();
+    if !(2..=3).contains(&base.len()) || !base.bytes().all(|b| b.is_ascii_lowercase()) {
+        return Err(invalid(format!(
+            "unknown language {}: use an ISO 639-1 code such as es, fr or pt-BR, or auto",
+            freefall_pycompat::text::repr(code)
+        )));
+    }
+    Ok(base.into())
+}
+
 /// Refuse a provider URL that would leak keys or screenshots. The error never
 /// echoes the URL, which may hold a credential.
 pub fn check_base_url(vendor: &str, url: &str, allow_cleartext: bool) -> Result<(), ConfigError> {
@@ -196,6 +216,11 @@ pub struct Config {
     pub provider: String,
     /// Safety checker spec.
     pub decider: String,
+    /// Speech-to-text spec; "off" refuses push to talk.
+    pub stt: String,
+    pub stt_language: String,
+    /// `auto`, `on` or `off`: transcribe in the pause before the release.
+    pub stt_early: String,
     pub reasoning_effort: String,
     pub coordinate_space: String,
     pub max_tokens: u32,
@@ -244,6 +269,9 @@ impl Default for Config {
         Config {
             provider: "openrouter:anthropic/claude-haiku-5.5".into(),
             decider: "openai:gpt-6-luna".into(),
+            stt: "openai:gpt-4o-mini-transcribe".into(),
+            stt_language: String::new(),
+            stt_early: "auto".into(),
             reasoning_effort: String::new(),
             coordinate_space: "auto".into(),
             max_tokens: 600,
@@ -301,16 +329,21 @@ impl Config {
             })
     }
 
-    /// The configured base URL, checked; "" when there is none.
-    pub fn base_url(&self, vendor: &str) -> Result<String, ConfigError> {
+    /// The configured base URL before any check: only for a caller with a
+    /// stricter one of its own (whisper-local: loopback only).
+    pub fn base_url_unchecked(&self, vendor: &str) -> String {
         let name = format!("FREEFALL_{}_BASE_URL", vendor.to_uppercase().replace('-', "_"));
-        let url = self
-            .env_value(&name)
+        self.env_value(&name)
             .filter(|v| !v.is_empty())
             .or_else(|| self.base_urls.get(vendor).map(String::as_str))
             .unwrap_or("")
             .trim_end_matches('/')
-            .to_string();
+            .to_string()
+    }
+
+    /// The configured base URL, checked; "" when there is none.
+    pub fn base_url(&self, vendor: &str) -> Result<String, ConfigError> {
+        let url = self.base_url_unchecked(vendor);
         if !url.is_empty() {
             let cleartext = self.env_value("FREEFALL_ALLOW_CLEARTEXT_BASE_URL") == Some("1");
             check_base_url(vendor, &url, cleartext)?;
@@ -369,6 +402,7 @@ impl Config {
             cfg.read_file(&p, path.is_some(), untrusted)?;
         }
         cfg.apply_env()?;
+        cfg.check_speech()?;
         cfg.keep_local();
         Ok(cfg)
     }
@@ -426,6 +460,9 @@ impl Config {
             match key.as_str() {
                 "provider" => self.provider = string()?,
                 "decider" => self.decider = string()?,
+                "stt" => self.stt = string()?,
+                "stt_language" => self.stt_language = string()?,
+                "stt_early" => self.stt_early = string()?,
                 "reasoning_effort" => self.reasoning_effort = string()?,
                 "coordinate_space" => self.coordinate_space = string()?,
                 "codex_bin" => self.codex_bin = string()?,
@@ -500,6 +537,9 @@ impl Config {
         for (key, field) in [
             ("provider", &mut self.provider),
             ("decider", &mut self.decider),
+            ("stt", &mut self.stt),
+            ("stt_language", &mut self.stt_language),
+            ("stt_early", &mut self.stt_early),
             ("reasoning_effort", &mut self.reasoning_effort),
             ("coordinate_space", &mut self.coordinate_space),
             ("codex_bin", &mut self.codex_bin),
@@ -520,6 +560,32 @@ impl Config {
             self.named.insert("max_tokens".into());
         }
         Ok(())
+    }
+
+    /// The speech settings, normalized as the Python brain loads them.
+    fn check_speech(&mut self) -> Result<(), ConfigError> {
+        self.stt_language = normalize_language(&self.stt_language)?;
+        let early = freefall_pycompat::text::strip(&self.stt_early).to_lowercase();
+        if !matches!(early.as_str(), "" | "auto" | "on" | "off") {
+            return Err(invalid(format!(
+                "stt_early must be auto, on or off, not {} (check FREEFALL_STT_EARLY or the config file)",
+                freefall_pycompat::text::repr(&self.stt_early)
+            )));
+        }
+        self.stt_early = if early.is_empty() { "auto".into() } else { early };
+        Ok(())
+    }
+
+    /// True when speech-to-text `spec` keeps the voice on this computer.
+    pub fn stt_is_local(&self, spec: &str) -> bool {
+        let (vendor, _) = split_spec(spec);
+        match vendor.as_str() {
+            // The last three are speech models the Python brain runs itself:
+            // refused here, so nothing is sent.
+            "fake" | "off" | "whisper-local" | "parakeet" | "canary" | "whisper" => true,
+            "openai-compatible" => url_parts(&self.base_url_unchecked(&vendor)).is_ok_and(|p| is_loopback(&p.host)),
+            _ => false,
+        }
     }
 
     /// True when `spec` keeps everything on this computer (`safety/egress.py`).
@@ -555,19 +621,28 @@ impl Config {
         }
     }
 
-    /// A planner on this computer keeps the safety check on it, unless the
-    /// user named a decider. (Speech is not part of the native brain yet.)
+    /// A planner on this computer keeps the safety check and the voice on
+    /// it, unless the user named a decider or a speech service.
     pub fn keep_local(&mut self) {
-        if !self.named.contains("decider")
-            && self.is_local(false, &self.provider)
-            && !self.is_local(true, &self.decider)
-        {
+        if !self.is_local(false, &self.provider) {
+            return;
+        }
+        let why = format!("your model {} runs on this computer", self.provider);
+        if !self.named.contains("decider") && !self.is_local(true, &self.decider) {
             self.kept_local.push(format!(
-                "your model {} runs on this computer, so the safety check uses the offline 'local' checker \
-                 instead of {} (set decider to choose a hosted one)",
-                self.provider, self.decider
+                "{why}, so the safety check uses the offline 'local' checker instead of {} \
+                 (set decider to choose a hosted one)",
+                self.decider
             ));
             self.decider = "local".into();
+        }
+        if !self.named.contains("stt") && !self.stt_is_local(&self.stt) {
+            self.kept_local.push(format!(
+                "{why}, so push to talk does not send your voice to {}: set stt to whisper-local to keep \
+                 speech on this computer, or set stt to choose a hosted one",
+                self.stt
+            ));
+            self.stt = "off".into();
         }
     }
 }

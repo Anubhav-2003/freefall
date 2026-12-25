@@ -520,7 +520,8 @@ async fn invalid_events_leave_the_session_open() {
             c.raw(message).await;
             assert_eq!(c.until("error").await["code"], "bad_event");
         }
-        c.raw(Message::media(2, 1.0, 1, vec![0; 64].into())).await;
+        // Loud enough to be speech: the test config has no speech key.
+        c.raw(Message::media(2, 1.0, 1, [0, 64].repeat(2400).into())).await;
         c.send("input.audio.end", json!({})).await;
         let error = c.until("error").await;
         assert_eq!(
