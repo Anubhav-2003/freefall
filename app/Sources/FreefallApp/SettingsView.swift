@@ -5,7 +5,7 @@ import SwiftUI
 /// Settings: 700 x 520, sidebar + grouped forms.
 struct SettingsView: View {
     enum Pane: String, CaseIterable, Identifiable {
-        case general = "General", voice = "Voice", models = "Models", safety = "Safety", shortcuts = "Shortcuts", privacy = "Privacy", about = "About"
+        case general = "General", voice = "Voice", models = "Models", safety = "Safety", shortcuts = "Shortcuts", permissions = "Permissions", privacy = "Privacy", about = "About"
         var id: String { rawValue }
         var icon: (String, Color) {
             switch self {
@@ -14,6 +14,7 @@ struct SettingsView: View {
             case .models: return ("cpu", P.sky)
             case .safety: return ("shield.fill", P.hold)
             case .shortcuts: return ("command", .gray)
+            case .permissions: return ("hand.raised.fill", P.canopy)
             case .privacy: return ("lock.fill", P.landed)
             case .about: return ("info", .gray)
             }
@@ -49,6 +50,7 @@ struct SettingsView: View {
                 case .general: general
                 case .models: models
                 case .safety: safety
+                case .permissions: PermissionsView(state: state)
                 case .privacy: privacy
                 case .shortcuts: shortcuts
                 case .voice: voice

@@ -103,6 +103,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
             self.show("disclosure")
         }
 
+        state.showPermissions = { [weak self] in
+            guard let self, self.windows["onboarding"]?.isVisible != true else { return }
+            self.show("permissions")
+        }
         state.runOnboarding = { [weak self] in self?.rerunOnboarding() }
         state.shortcutsChanged = { [weak self] in self?.registerShortcuts() }
         registerShortcuts()
@@ -442,6 +446,9 @@ enum AppWindows {
             view = AnyView(HistoryView(state: state))
             title = "History"
             style.insert(.fullSizeContentView)
+        case "permissions":
+            view = AnyView(PermissionsView(state: state, window: true))
+            title = "Permissions"
         case "disclosure":
             view = AnyView(DisclosureView(state: state, done: onboardingDone))
             title = "What Freefall sends"
@@ -544,6 +551,6 @@ if let i = argv.firstIndex(of: "--render-onboarding"), i + 1 < argv.count {
 } else {
     let delegate = AppDelegate()
     app.delegate = delegate
-    app.setActivationPolicy(.accessory)
+    app.setActivationPolicy(.regular)
     withExtendedLifetime(delegate) { app.run() }
 }

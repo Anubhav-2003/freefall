@@ -251,6 +251,8 @@ final class AppState: ObservableObject {
     }
     /// Shows the disclosure window (set by the app delegate).
     var showDisclosure: () -> Void = {}
+    /// A request needs a permission that is off: show them all, with buttons.
+    var showPermissions: () -> Void = {}
 
     @Published var autoStartBrain: Bool { didSet { defaults.set(autoStartBrain, forKey: "autoStartBrain") } }
     /// Settings > Startup: check GitHub for a signed newer release once a day.
@@ -1161,6 +1163,7 @@ final class AppState: ObservableObject {
         // Name a missing permission now, instead of sending a request no frame can follow.
         if let problem = checkReadiness(for: .typed) {
             notify(CompanionNotice(short: problem.short, full: problem.full), state: .error)
+            showPermissions()
             return  // the draft stays, so the request can be sent again once it is fixed
         }
         if let session, status == .connected, disclosureAccepted {
@@ -1477,6 +1480,7 @@ final class AppState: ObservableObject {
         // A denied microphone records silence: say so instead of showing Listening.
         if let problem = checkReadiness(for: .spoken) {
             notify(CompanionNotice(short: problem.short, full: problem.full), state: .error)
+            showPermissions()
             return
         }
         if session == nil || status != .connected { connect() }
