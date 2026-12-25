@@ -31,6 +31,47 @@ pub trait Transport {
     }
 }
 
+impl Transport for Box<dyn Transport> {
+    fn send_text(&mut self, text: String) -> Result<(), String> {
+        (**self).send_text(text)
+    }
+    fn send_binary(&mut self, bytes: Vec<u8>) -> Result<(), String> {
+        (**self).send_binary(bytes)
+    }
+    fn recv(&mut self, timeout: Duration) -> Result<Option<Incoming>, String> {
+        (**self).recv(timeout)
+    }
+    fn close_reason(&self) -> Option<String> {
+        (**self).close_reason()
+    }
+}
+
+/// The brain address of a binary that holds its own brain.
+pub const BUILT_IN: &str = "built-in";
+type Connect = fn() -> Result<Box<dyn Transport>, String>;
+static BUILT_IN_BRAIN: std::sync::OnceLock<Connect> = std::sync::OnceLock::new();
+
+/// Make the brain in this process the default one. Call once, first in main.
+pub fn set_built_in_brain(connect: Connect) {
+    let _ = BUILT_IN_BRAIN.set(connect);
+}
+
+/// Where a run without `--brain` connects.
+pub fn default_brain() -> &'static str {
+    match BUILT_IN_BRAIN.get() {
+        Some(_) => BUILT_IN,
+        None => crate::protocol::DEFAULT_BRAIN_URL,
+    }
+}
+
+/// The brain at `brain`: in this process, or over a loopback WebSocket.
+pub fn connect(brain: &str, timeout: Duration) -> Result<Box<dyn Transport>, String> {
+    match BUILT_IN_BRAIN.get() {
+        Some(built_in) if brain == BUILT_IN => built_in(),
+        _ => Ok(Box::new(WsTransport::connect(brain, timeout)?)),
+    }
+}
+
 /// Parse `ws://HOST:PORT/v1/session` and refuse anything that is not loopback.
 pub fn loopback_addr(url: &str) -> Result<SocketAddr, String> {
     let rest = url

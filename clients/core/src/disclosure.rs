@@ -132,6 +132,9 @@ pub fn recipient(spec: &str, base_url: &dyn Fn(&str) -> Option<String>) -> Optio
 /// The brain itself, when `brain_url` is not on this computer: the screen
 /// goes to that machine before any model sees it.
 pub fn brain_recipient(brain_url: &str) -> Option<String> {
+    if brain_url == crate::transport::BUILT_IN {
+        return None; // this process: nothing leaves the computer for it
+    }
     let host = host(brain_url.trim());
     (!host.is_empty() && !is_loopback(host)).then(|| format!("the brain at {host}"))
 }
@@ -327,5 +330,14 @@ mod tests {
         assert_eq!(brain_recipient("ws://127.0.0.1:8765/v1/session"), None);
         assert_eq!(brain_recipient("ws://[::1]:8765/v1/session"), None);
         assert_eq!(brain_recipient("ws://localhost:8765/v1/session"), None);
+    }
+
+    #[test]
+    fn a_built_in_brain_is_no_recipient() {
+        assert_eq!(brain_recipient(crate::transport::BUILT_IN), None);
+        assert_eq!(
+            brain_recipient("ws://10.0.0.2:1/v1/session").as_deref(),
+            Some("the brain at 10.0.0.2")
+        );
     }
 }

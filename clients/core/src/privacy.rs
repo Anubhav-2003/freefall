@@ -379,6 +379,10 @@ pub struct AxNode {
     /// `dialog` of every element under it, as on macOS: the gate reads an OK
     /// button under "Delete Report 12? This cannot be undone." as a delete.
     pub dialog: bool,
+    /// This node opens a layer on top of the app: `menu`, `popover`, `sheet`
+    /// or `dialog`. Everything under it is listed first, so the planner picks
+    /// it over a control with the same name behind it.
+    pub layer: Option<&'static str>,
     pub children: Vec<AxNode>,
 }
 
@@ -442,7 +446,8 @@ const CONTROLS: [&str; 13] = [
 ];
 const CONTENT: [&str; 2] = ["text", "image"];
 
-/// Build the numbered element table of the bound target: enabled controls,
+/// Build the numbered element table of the bound target: what sits in an open
+/// layer (`AxNode::layer`) first; within each part enabled controls,
 /// then disabled ones, then text and images, each in reading order; at most
 /// 150 (`truncated` when more). Nodes of other processes and their subtrees,
 /// everything under a password field, and nodes whose centre is outside the
@@ -450,19 +455,28 @@ const CONTENT: [&str; 2] = ["text", "image"];
 /// (`SECURE_ROLE`) and frame only, so the brain's gate can tell that a click
 /// or typing lands in one; its name and value never leave.
 pub fn element_table(roots: &[AxNode], binding: TargetBinding, frame: [u32; 2]) -> (Vec<AxElement>, bool) {
-    type Found<'a> = Vec<(u8, &'a AxNode, Option<String>)>;
+    type Found<'a> = Vec<(u8, &'a AxNode, Option<String>, Option<&'static str>)>;
     let mut found: Found = Vec::new();
     /// `dialog`: the text of the innermost dialog `n` sits in. A dialog with
     /// no text keeps the one around it: the field is never dropped.
-    fn walk<'a>(n: &'a AxNode, binding: TargetBinding, frame: [u32; 2], dialog: Option<&str>, out: &mut Found<'a>) {
+    fn walk<'a>(
+        n: &'a AxNode,
+        binding: TargetBinding,
+        frame: [u32; 2],
+        dialog: Option<&str>,
+        layer: Option<&'static str>,
+        out: &mut Found<'a>,
+    ) {
         if n.owner != Some(binding) {
             return; // the whole subtree
         }
+        let layer = n.layer.or(n.dialog.then_some("dialog")).or(layer); // the innermost
+        let above = if layer.is_none() { 3 } else { 0 };
         let (cx, cy) = (n.rect[0] + n.rect[2] / 2, n.rect[1] + n.rect[3] / 2);
         let inside = cx >= 0 && cy >= 0 && cx < frame[0] as i64 && cy < frame[1] as i64;
         if n.secure {
             if inside && n.rect[2] > 1 && n.rect[3] > 1 {
-                out.push((if n.enabled { 0 } else { 1 }, n, None));
+                out.push((above + if n.enabled { 0 } else { 1 }, n, None, layer));
             }
             return; // nothing under it
         }
@@ -474,29 +488,30 @@ pub fn element_table(roots: &[AxNode], binding: TargetBinding, frame: [u32; 2]) 
             None
         };
         if let (Some(g), true) = (group, inside) {
-            out.push((g, n, dialog.map(str::to_string)));
+            out.push((above + g, n, dialog.map(str::to_string), layer));
         }
         let own = n.dialog.then(|| dialog_text(n, binding)).filter(|t| !t.is_empty());
         let inner = own.as_deref().or(dialog);
         for c in &n.children {
-            walk(c, binding, frame, inner, out);
+            walk(c, binding, frame, inner, layer, out);
         }
     }
     for r in roots {
-        walk(r, binding, frame, None, &mut found);
+        walk(r, binding, frame, None, None, &mut found);
     }
-    found.sort_by_key(|(g, n, _)| (*g, n.rect[1], n.rect[0]));
+    found.sort_by_key(|(g, n, _, _)| (*g, n.rect[1], n.rect[0]));
     let truncated = found.len() > MAX_ELEMENTS;
     let table = found
         .into_iter()
         .take(MAX_ELEMENTS)
         .enumerate()
-        .map(|(i, (_, n, dialog))| {
+        .map(|(i, (_, n, dialog, layer))| {
             if n.secure {
                 // Role and frame only: no name, value or dialog text.
                 AxElement {
                     n: Some(i as u32 + 1),
                     role: SECURE_ROLE.to_string(),
+                    layer: layer.map(str::to_string),
                     x: n.rect[0],
                     y: n.rect[1],
                     w: n.rect[2],
@@ -514,6 +529,7 @@ pub fn element_table(roots: &[AxNode], binding: TargetBinding, frame: [u32; 2]) 
                     value: n.value.clone(),
                     enabled: (!n.enabled).then_some(false),
                     dialog,
+                    layer: layer.map(str::to_string),
                     x: n.rect[0],
                     y: n.rect[1],
                     w: n.rect[2],
@@ -915,5 +931,30 @@ mod tests {
             ),
             vec![[0.0, 0.0, 10.0, 5.0]]
         );
+    }
+
+    #[test]
+    fn an_open_menu_is_listed_first_and_named() {
+        let binding = TargetBinding { pid: 7, start_time: 1 };
+        let node = |role: &str, title: &str, y: i64| AxNode {
+            role: role.into(),
+            title: Some(title.into()),
+            enabled: true,
+            owner: Some(binding),
+            rect: [10, y, 40, 20],
+            ..Default::default()
+        };
+        let menu = AxNode {
+            layer: Some("menu"),
+            children: vec![node("menuitem", "Open", 300)],
+            ..node("group", "", 290)
+        };
+        let window = AxNode {
+            children: vec![node("button", "Open", 20), menu],
+            ..node("window", "Main", 0)
+        };
+        let (table, _) = element_table(&[window], binding, [800, 600]);
+        let got: Vec<_> = table.iter().map(|e| (e.role.as_str(), e.layer.as_deref())).collect();
+        assert_eq!(got, [("menuitem", Some("menu")), ("button", None)]);
     }
 }

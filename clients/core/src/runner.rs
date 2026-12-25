@@ -22,9 +22,9 @@ use crate::disclosure;
 use crate::fakes;
 use crate::owner;
 use crate::privacy::{CaptureScope, TargetBinding, WindowInfo, private_display};
-use crate::protocol::{BrainEvent, DEFAULT_BRAIN_URL, DisplayInfo, Mode};
+use crate::protocol::{BrainEvent, DisplayInfo, Mode};
 use crate::session::{ANOTHER_FREEFALL, Client, ClientConfig, UserMonitor};
-use crate::transport::{Transport, WsTransport};
+use crate::transport::{self, Transport};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Args {
@@ -44,7 +44,7 @@ pub struct Args {
 
 pub fn parse_args(args: &[String]) -> Result<Args, String> {
     let mut a = Args {
-        brain: DEFAULT_BRAIN_URL.into(),
+        brain: transport::default_brain().into(),
         text: None,
         mode: Mode::DryRun,
         private: None,
@@ -284,7 +284,7 @@ pub fn run_with_output(
             name: name.clone(),
         };
     }
-    let t = WsTransport::connect(&a.brain, Duration::from_secs(5))?;
+    let t = transport::connect(&a.brain, Duration::from_secs(5))?;
     let windows_probe = a.fake && a.text.is_none() && cfg.platform.as_deref() == Some("windows");
     let mut c = Client::new(cfg, t, backends);
     c.set_user_monitor(hooks.user_events);
@@ -306,7 +306,9 @@ pub fn run_with_output(
         return Ok(());
     }
     output(format!("session {} with {}", created.session, created.brain));
-    if verified {
+    if a.brain == transport::BUILT_IN {
+        output("brain: built in, no separate process".into());
+    } else if verified {
         output("brain verified: it is the brain this launch started".into());
     } else {
         output(format!("{NOT_VERIFIED} at {}", a.brain));
@@ -884,7 +886,7 @@ mod tests {
         let a = parse_args(&s(&["--fake", "--text", "hi"])).unwrap();
         assert_eq!(
             (a.mode, a.fake, a.brain.as_str()),
-            (Mode::DryRun, true, DEFAULT_BRAIN_URL)
+            (Mode::DryRun, true, crate::protocol::DEFAULT_BRAIN_URL)
         );
         assert!(parse_args(&s(&["--text", "  "])).is_err());
         assert!(parse_args(&s(&["--mode", "drive"])).is_err());

@@ -114,6 +114,7 @@ pub fn to_ax(a: &Accessible, app: TargetBinding) -> AxNode {
         focused: a.focused,
         owner: Some(app),
         rect: a.rect,
+        layer: None, // a dialog is marked by `dialog`
         dialog: !secure && (a.dialog || is_dialog_name(&a.role_name)),
         children: if secure {
             Vec::new()

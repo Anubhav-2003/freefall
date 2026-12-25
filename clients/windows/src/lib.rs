@@ -80,6 +80,14 @@ pub fn main() -> i32 {
 /// A real run, with the bundled brain started first when none listens
 /// (public #1213), before anything is shared.
 fn run_real(a: &Args, print: impl FnMut(String)) -> Result<(), String> {
+    if a.brain == freefall_client_core::transport::BUILT_IN {
+        // The brain is in this process: none to start, none to prove.
+        if a.text.is_none() {
+            let backends = fakes::backends(None).0;
+            return runner::run_with_output(CLIENT_NAME, a, backends, RunHooks::fake(), print);
+        }
+        return real(a, None, print);
+    }
     let exe = std::env::current_exe().unwrap_or_default();
     let ensured = brain::ensure(&a.brain, &exe, brain::START_WAIT)?;
     let mut started = ensured.started;

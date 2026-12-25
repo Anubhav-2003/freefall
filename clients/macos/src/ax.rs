@@ -156,6 +156,12 @@ impl<E: Element> Walk<E> {
             owner: Some(self.target),
             rect: frame_rect(a.frame, self.region, self.frame),
             dialog: !secure && is_dialog(&a.role, &a.subrole),
+            layer: match a.role.as_str() {
+                "AXMenu" => Some("menu"),
+                "AXPopover" => Some("popover"),
+                "AXSheet" => Some("sheet"),
+                _ => None, // a dialog is marked by `dialog`
+            },
             ..Default::default()
         };
         if !secure {

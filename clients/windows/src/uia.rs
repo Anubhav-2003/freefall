@@ -184,6 +184,7 @@ pub fn to_ax(e: &UiaElement, start_time: &dyn Fn(u32) -> Option<u64>) -> AxNode 
             start_time,
         }),
         rect: e.rect,
+        layer: None, // a dialog is marked by `dialog`
         dialog: !e.is_password && is_dialog(e),
         children: if e.is_password {
             Vec::new()
