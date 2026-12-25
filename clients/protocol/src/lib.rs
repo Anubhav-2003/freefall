@@ -150,6 +150,7 @@ pub fn platform_of(client_name: &str) -> Option<&'static str> {
     match base {
         "freefall-windows" => Some("windows"),
         "freefall-linux" => Some("linux"),
+        "freefall-macos" => Some("macos"),
         _ => None,
     }
 }
@@ -511,6 +512,7 @@ mod tests {
     fn platform_comes_from_the_client_binary() {
         assert_eq!(platform_of("freefall-windows/0.1"), Some("windows"));
         assert_eq!(platform_of("freefall-linux/0.1"), Some("linux"));
+        assert_eq!(platform_of("freefall-macos/0.1"), Some("macos"));
         assert_eq!(platform_of("freefall-test/0.1"), None);
         assert_eq!(platform_of("freefall-windows-evil/0.1"), None);
         assert!(PLATFORMS.contains(&"windows"));

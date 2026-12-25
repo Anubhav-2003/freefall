@@ -1,0 +1,3 @@
+# One macOS floor for Intel and Apple silicon (ScreenCaptureKit screenshots).
+[env]
+MACOSX_DEPLOYMENT_TARGET = "14.0"

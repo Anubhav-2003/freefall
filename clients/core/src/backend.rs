@@ -69,6 +69,14 @@ pub trait Input {
         mode: Mode,
         target: Option<TargetBinding>,
     ) -> Result<&'static str, String>;
+    /// Open an app or folder by name, an HTTP(S) link or a mailto draft, or
+    /// switch to an app that runs. The session has checked the sharing scope.
+    /// Returns `observed`: `via` and, when known, `open` (app, folder, url,
+    /// draft) and `opened_app` (its display name). `open_not_found` when
+    /// nothing has that name. Default: this client has no launcher.
+    fn open(&mut self, _name: &str, _mode: Mode) -> Result<serde_json::Value, String> {
+        Err("bad_command: this client cannot open apps or folders yet".into())
+    }
     /// Keys and buttons the agent holds down now (`plan::Held::names`). A
     /// backend that posts system input tracks them, leaves them out of its
     /// "user holds a modifier" check, and lets go of them in `release_all`.
