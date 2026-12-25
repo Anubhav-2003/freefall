@@ -34,63 +34,71 @@ use crate::rules::LINE_BREAKS;
 /// spaces up to the cap no longer backtracks in either engine.
 pub const BACKTRACK_LIMIT: usize = 50_000_000;
 
-fn build(pattern: &str) -> Fancy {
-    RegexBuilder::new(pattern)
-        .backtrack_limit(BACKTRACK_LIMIT)
-        .build()
-        .expect("deny pattern compiles")
+/// One of Python's patterns in two forms, each compiled when first used: the
+/// full one, and a small one with ASCII classes for ASCII text, where both
+/// say the same (`tests/parity.rs`).
+pub(crate) struct Rule {
+    pattern: &'static str,
+    flags: Flags,
+    full: OnceLock<Fancy>,
+    ascii: OnceLock<Fancy>,
 }
 
-fn deny_re() -> &'static Fancy {
-    static RE: OnceLock<Fancy> = OnceLock::new();
-    RE.get_or_init(|| {
-        let flags = Flags {
-            ignore_case: true,
-            multiline: true,
-            verbose: false,
-            dotall: false,
-        };
-        build(&translate(pypatterns::DENY_TEXT, flags))
-    })
+impl Rule {
+    pub(crate) const fn new(pattern: &'static str, flags: Flags) -> Rule {
+        Rule {
+            pattern,
+            flags,
+            full: OnceLock::new(),
+            ascii: OnceLock::new(),
+        }
+    }
+
+    /// The form that reads `text`.
+    pub(crate) fn on(&self, text: &str) -> &Fancy {
+        let ascii = text.is_ascii();
+        let cell = if ascii { &self.ascii } else { &self.full };
+        cell.get_or_init(|| {
+            RegexBuilder::new(&translate(self.pattern, Flags { ascii, ..self.flags }))
+                .backtrack_limit(BACKTRACK_LIMIT)
+                .build()
+                .expect("deny pattern compiles")
+        })
+    }
+
+    pub(crate) fn is_match(&self, text: &str) -> Result<bool, fancy_regex::Error> {
+        self.on(text).is_match(text)
+    }
 }
 
-fn windows_deny_re() -> &'static Fancy {
-    static RE: OnceLock<Fancy> = OnceLock::new();
-    RE.get_or_init(|| {
-        let flags = Flags {
-            ignore_case: true,
-            multiline: false,
-            verbose: true,
-            dotall: false,
-        };
-        build(&translate(pypatterns::WINDOWS_DENY_TEXT, flags))
-    })
+pub(crate) const fn flags(ignore_case: bool, multiline: bool, verbose: bool) -> Flags {
+    Flags {
+        ignore_case,
+        multiline,
+        verbose,
+        dotall: false,
+        ascii: false,
+    }
 }
 
-fn windows_deny_v1_re() -> &'static Fancy {
-    static RE: OnceLock<Fancy> = OnceLock::new();
-    RE.get_or_init(|| {
-        let flags = Flags {
-            ignore_case: true,
-            multiline: false,
-            verbose: true,
-            dotall: false,
-        };
-        build(&translate(pypatterns::WINDOWS_DENY_TEXT_V1, flags))
-    })
+fn deny_re() -> &'static Rule {
+    static RE: Rule = Rule::new(pypatterns::DENY_TEXT, flags(true, true, false));
+    &RE
 }
 
-fn windows_anywhere_re() -> &'static Fancy {
-    static RE: OnceLock<Fancy> = OnceLock::new();
-    RE.get_or_init(|| {
-        let flags = Flags {
-            ignore_case: true,
-            multiline: false,
-            verbose: true,
-            dotall: false,
-        };
-        build(&translate(pypatterns::WINDOWS_DENY_TEXT_ANYWHERE, flags))
-    })
+fn windows_deny_re() -> &'static Rule {
+    static RE: Rule = Rule::new(pypatterns::WINDOWS_DENY_TEXT, flags(true, false, true));
+    &RE
+}
+
+fn windows_deny_v1_re() -> &'static Rule {
+    static RE: Rule = Rule::new(pypatterns::WINDOWS_DENY_TEXT_V1, flags(true, false, true));
+    &RE
+}
+
+fn windows_anywhere_re() -> &'static Rule {
+    static RE: Rule = Rule::new(pypatterns::WINDOWS_DENY_TEXT_ANYWHERE, flags(true, false, true));
+    &RE
 }
 
 /// Python `_NOT_PROSE_BEFORE_START`: words after which start is a command.
@@ -178,7 +186,7 @@ fn marks_re() -> &'static Regex {
 /// Python `_windows_search`: `re` on the raw text and again without cmd.exe's
 /// `^` escapes; then the same without invisible marks, which can sit inside
 /// a word (`c\u{ad}all start diskpart`). An engine error is returned.
-fn windows_search_with(re: &Fancy, text: &str, strip_marks: bool) -> Result<bool, fancy_regex::Error> {
+fn windows_search_with(re: &Rule, text: &str, strip_marks: bool) -> Result<bool, fancy_regex::Error> {
     let stripped = (strip_marks && marks_re().is_match(text)).then(|| marks_re().replace_all(text, "").into_owned());
     for t in std::iter::once(text).chain(stripped.as_deref()) {
         if re.is_match(t)? {
@@ -195,80 +203,42 @@ fn windows_search_with(re: &Fancy, text: &str, strip_marks: bool) -> Result<bool
     Ok(false)
 }
 
-fn windows_extra_re(pattern: &'static str, cell: &'static OnceLock<Fancy>) -> &'static Fancy {
-    cell.get_or_init(|| {
-        let flags = Flags {
-            ignore_case: true,
-            multiline: false,
-            verbose: true,
-            dotall: false,
-        };
-        build(&translate(pattern, flags))
-    })
+fn windows_command_re() -> &'static Rule {
+    static RE: Rule = Rule::new(pypatterns::WINDOWS_DENY_COMMAND, flags(true, false, true));
+    &RE
 }
 
-fn windows_command_re() -> &'static Fancy {
-    static RE: OnceLock<Fancy> = OnceLock::new();
-    windows_extra_re(pypatterns::WINDOWS_DENY_COMMAND, &RE)
-}
-
-fn windows_launch_re() -> &'static Fancy {
-    static RE: OnceLock<Fancy> = OnceLock::new();
-    windows_extra_re(pypatterns::WINDOWS_DENY_LAUNCH, &RE)
-}
-
-/// A Python pattern compiled with `re.I` only (`WIN_COMMAND_WORD`, `WIN_SHELL_WORD`).
-fn ignore_case_re(pattern: &'static str, cell: &'static OnceLock<Fancy>) -> &'static Fancy {
-    cell.get_or_init(|| {
-        let flags = Flags {
-            ignore_case: true,
-            multiline: false,
-            verbose: false,
-            dotall: false,
-        };
-        build(&translate(pattern, flags))
-    })
+fn windows_launch_re() -> &'static Rule {
+    static RE: Rule = Rule::new(pypatterns::WINDOWS_DENY_LAUNCH, flags(true, false, true));
+    &RE
 }
 
 /// Python `WIN_COMMAND_WORD`: a command word or an encoded-command switch;
 /// without one, neither `WINDOWS_DENY_COMMAND` nor `WINDOWS_DENY_LAUNCH` can match.
-fn windows_command_word_re() -> &'static Fancy {
-    static RE: OnceLock<Fancy> = OnceLock::new();
-    ignore_case_re(pypatterns::WIN_COMMAND_WORD, &RE)
+fn windows_command_word_re() -> &'static Rule {
+    static RE: Rule = Rule::new(pypatterns::WIN_COMMAND_WORD, flags(true, false, false));
+    &RE
 }
 
 /// Python `WIN_SHELL_WORD`: without one, `WINDOWS_DENY_LAUNCH` cannot match.
-fn windows_shell_word_re() -> &'static Fancy {
-    static RE: OnceLock<Fancy> = OnceLock::new();
-    ignore_case_re(pypatterns::WIN_SHELL_WORD, &RE)
+fn windows_shell_word_re() -> &'static Rule {
+    static RE: Rule = Rule::new(pypatterns::WIN_SHELL_WORD, flags(true, false, false));
+    &RE
 }
 
-/// A Python pattern compiled without flags (`_WIN_SPLIT_VAR`, `_PS_BUILT_CALL`, `_PS_STRING`).
-fn plain_re(pattern: &'static str, cell: &'static OnceLock<Fancy>) -> &'static Fancy {
-    cell.get_or_init(|| {
-        let flags = Flags {
-            ignore_case: false,
-            multiline: false,
-            verbose: false,
-            dotall: false,
-        };
-        build(&translate(pattern, flags))
-    })
+fn split_var_re() -> &'static Rule {
+    static RE: Rule = Rule::new(pypatterns::WIN_SPLIT_VAR, flags(false, false, false));
+    &RE
 }
 
-fn split_var_re() -> &'static Fancy {
-    static RE: OnceLock<Fancy> = OnceLock::new();
-    plain_re(pypatterns::WIN_SPLIT_VAR, &RE)
+fn ps_built_call_re() -> &'static Rule {
+    static RE: Rule = Rule::new(pypatterns::PS_BUILT_CALL, flags(false, false, false));
+    &RE
 }
 
-fn ps_built_call_re() -> &'static Fancy {
-    static RE: OnceLock<Fancy> = OnceLock::new();
-    plain_re(pypatterns::PS_BUILT_CALL, &RE)
-}
-
-fn ps_string_re() -> &'static Fancy {
-    static RE: OnceLock<Fancy> = OnceLock::new();
-    plain_re(pypatterns::PS_STRING, &RE)
+fn ps_string_re() -> &'static Rule {
+    static RE: Rule = Rule::new(pypatterns::PS_STRING, flags(false, false, false));
+    &RE
 }
 
 /// Python `_PS_BUILT_CALL.sub(_ps_built_name, text)`: `& ('Remove'+'-Item')`
@@ -276,13 +246,13 @@ fn ps_string_re() -> &'static Fancy {
 fn join_built_calls(text: &str) -> Result<String, fancy_regex::Error> {
     let mut out = String::with_capacity(text.len());
     let mut last = 0;
-    for caps in ps_built_call_re().captures_iter(text) {
+    for caps in ps_built_call_re().on(text).captures_iter(text) {
         let caps = caps?;
         let whole = caps.get(0).expect("group 0");
         out.push_str(&text[last..whole.start()]);
         out.push_str("& ");
         let inner = caps.get(1).map_or("", |m| m.as_str());
-        for piece in ps_string_re().captures_iter(inner) {
+        for piece in ps_string_re().on(inner).captures_iter(inner) {
             let piece = piece?;
             out.push_str(piece.get(1).or_else(|| piece.get(2)).map_or("", |m| m.as_str()));
         }
@@ -326,13 +296,13 @@ pub fn normalize_windows_for_deny(text: &str, expand: bool) -> Result<String, fa
     } else {
         out.into_owned()
     };
-    let out = n.quoted.replace_all(&out, |c: &Captures| {
+    let out = n.quoted.on(&out).replace_all(&out, |c: &Captures| {
         c.get(1).or_else(|| c.get(2)).map_or("", |m| m.as_str()).to_string()
     });
     let out = n.cmd_quote_caret.replace_all(&out, "${1}");
     let out = drop_escapes(&out);
     if expand {
-        Ok(split_var_re().try_replacen(&out, 0, "")?.into_owned())
+        Ok(split_var_re().on(&out).try_replacen(&out, 0, "")?.into_owned())
     } else {
         Ok(out)
     }
@@ -375,7 +345,7 @@ fn windows_extra_search(text: &str) -> Result<bool, fancy_regex::Error> {
 fn windows_caret_reading(text: &str) -> String {
     let n = normalizer();
     let out = n.escape_line.replace_all(text, " ");
-    let out = n.quoted.replace_all(&out, |c: &Captures| {
+    let out = n.quoted.on(&out).replace_all(&out, |c: &Captures| {
         c.get(1).or_else(|| c.get(2)).map_or("", |m| m.as_str()).to_string()
     });
     let out = n.cmd_quote_caret.replace_all(&out, "${1}");
@@ -405,17 +375,9 @@ pub fn windows_deny_v1(text: &str) -> bool {
     windows_search_with(windows_deny_v1_re(), text, false).unwrap_or(true)
 }
 
-fn windows_ask_re() -> &'static Fancy {
-    static RE: OnceLock<Fancy> = OnceLock::new();
-    RE.get_or_init(|| {
-        let flags = Flags {
-            ignore_case: true,
-            multiline: false,
-            verbose: false,
-            dotall: false,
-        };
-        build(&translate(pypatterns::WINDOWS_ASK_TEXT, flags))
-    })
+fn windows_ask_re() -> &'static Rule {
+    static RE: Rule = Rule::new(pypatterns::WINDOWS_ASK_TEXT, flags(true, false, false));
+    &RE
 }
 
 /// Python `windows_asks(text)`: a change to Microsoft Defender's protection
@@ -492,13 +454,39 @@ fn drop_carets(text: &str) -> String {
     out
 }
 
+/// A pattern over Python's `\w`, with the small ASCII class for ASCII text.
+struct Words {
+    pattern: fn(&str) -> String,
+    full: OnceLock<Regex>,
+    ascii: OnceLock<Regex>,
+}
+
+impl Words {
+    fn new(pattern: fn(&str) -> String) -> Words {
+        Words {
+            pattern,
+            full: OnceLock::new(),
+            ascii: OnceLock::new(),
+        }
+    }
+
+    fn on(&self, text: &str) -> &Regex {
+        let (cell, word) = if text.is_ascii() {
+            (&self.ascii, "0-9A-Z_a-z")
+        } else {
+            (&self.full, WORD)
+        };
+        cell.get_or_init(|| Regex::new(&(self.pattern)(word)).expect("word pattern compiles"))
+    }
+}
+
 struct Normalizer {
-    ansi_c_v1: Regex,
+    ansi_c_v1: Words,
     ansi_c_v1_escape: Regex,
     ifs: Regex,
     continuation: Regex,
-    ansi_c_keep: Regex,
-    quoted: Regex,
+    ansi_c_keep: Words,
+    quoted: Words,
     cmd_quote_caret: Regex,
     escape: Regex,
     escape_v1: Regex,
@@ -511,21 +499,18 @@ fn normalizer() -> &'static Normalizer {
     static N: OnceLock<Normalizer> = OnceLock::new();
     N.get_or_init(|| Normalizer {
         // Python _ANSI_C_V1 and _ANSI_C_V1_ESCAPE (main's reading before #340).
-        ansi_c_v1: Regex::new(&format!(
-            r"\$'((?:[{WORD}./\-]|\\x[0-9a-fA-F]{{1,2}}|\\[0-7]{{1,3}})*)'"
-        ))
-        .unwrap(),
+        ansi_c_v1: Words::new(|w| format!(r"\$'((?:[{w}./\-]|\\x[0-9a-fA-F]{{1,2}}|\\[0-7]{{1,3}})*)'")),
         ansi_c_v1_escape: Regex::new(r"\\x([0-9a-fA-F]{1,2})|\\([0-7]{1,3})").unwrap(),
         ifs: Regex::new(r"\$\{IFS\}|\$IFS").unwrap(),
         continuation: Regex::new(r"\\\r?\n").unwrap(),
         // Python: _ANSI_C_KEEP.fullmatch(ch) with [\w./-].
-        ansi_c_keep: Regex::new(&format!(r"\A[{WORD}./\-]\z")).unwrap(),
+        ansi_c_keep: Words::new(|w| format!(r"\A[{w}./\-]\z")),
         // Python: (/[cCkK]\s*+")\^ (cmd /c "^del x": cmd strips the quotes,
         // then reads the ^ as an escape).
         cmd_quote_caret: Regex::new(&format!(r#"(/[cCkK][{SPACE}]*")\^"#)).unwrap(),
         // Python: (['"])([\w./-]*)\1. The class has no quote, so the
         // backreference is the same as one alternative per quote.
-        quoted: Regex::new(&format!(r#"'([{WORD}./\-]*)'|"([{WORD}./\-]*)""#)).unwrap(),
+        quoted: Words::new(|w| format!(r#"'([{w}./\-]*)'|"([{w}./\-]*)""#)),
         // Python: \\(?=[A-Za-z0-9./-]). The kept character is never a
         // backslash, so consuming it finds the same matches.
         escape: Regex::new(r"\\([A-Za-z0-9./\-])").unwrap(),
@@ -619,7 +604,7 @@ fn ansi_c_escape(body: &[char], i: usize) -> (Escape, usize) {
 /// Python `_ansi_c_char`: a decoded escape is kept only when it is a word
 /// character, ".", "/" or "-", and is "_" otherwise; code 0 is NUL, and bash
 /// drops a `\U` escape at 0x80000000 or above.
-fn ansi_c_char(code: u32, keep: &Regex) -> String {
+fn ansi_c_char(code: u32, keep: &Words) -> String {
     if code == 0 {
         return "\0".into();
     }
@@ -627,14 +612,14 @@ fn ansi_c_char(code: u32, keep: &Regex) -> String {
         return String::new();
     }
     match char::from_u32(code).map(String::from) {
-        Some(ch) if keep.is_match(&ch) => ch,
+        Some(ch) if keep.on(&ch).is_match(&ch) => ch,
         _ => "_".into(),
     }
 }
 
 /// Python `_ansi_c_body`: escapes decoded and, with `cut`, nothing from a
 /// NUL on; without `cut` a NUL reads as "_".
-fn ansi_c_body(body: &[char], cut: bool, keep: &Regex) -> String {
+fn ansi_c_body(body: &[char], cut: bool, keep: &Words) -> String {
     let mut out = String::new();
     let mut i = 0;
     while i < body.len() {
@@ -862,7 +847,7 @@ fn arithmetic(pairs: &[usize], i: usize, limit: usize) -> bool {
 /// or `` `...` ``), arithmetic, `"..."`, `${...}` and a here-document body.
 /// With `legacy`, `case` and `esac` count wherever a word starts and `$((`
 /// and `((` are always arithmetic, as #340 read them.
-fn bash_reading(t: &[char], cut: bool, keep: &Regex, legacy: bool) -> String {
+fn bash_reading(t: &[char], cut: bool, keep: &Words, legacy: bool) -> String {
     let n = t.len();
     let mut out = String::with_capacity(n);
     let mut stack = vec![ctx(Kind::Cmd, ' ', n, n)];
@@ -1102,6 +1087,7 @@ fn bash_reading(t: &[char], cut: bool, keep: &Regex, legacy: bool) -> String {
 pub fn ansi_c_strings_v1(text: &str) -> String {
     let n = normalizer();
     n.ansi_c_v1
+        .on(text)
         .replace_all(text, |c: &Captures| {
             let body = n
                 .ansi_c_v1_escape
@@ -1111,7 +1097,7 @@ pub fn ansi_c_strings_v1(text: &str) -> String {
                         None => u32::from_str_radix(&e[2], 8),
                     };
                     match code.ok().and_then(char::from_u32).map(String::from) {
-                        Some(ch) if ch == "\0" || n.ansi_c_keep.is_match(&ch) => ch,
+                        Some(ch) if ch == "\0" || n.ansi_c_keep.on(&ch).is_match(&ch) => ch,
                         _ => "_".to_string(),
                     }
                 })
@@ -1240,7 +1226,7 @@ pub fn normalize_for_deny(text: &str) -> String {
     }
     let mut done: Vec<String> = vec![];
     for r in readings {
-        let r = n.quoted.replace_all(&r, |c: &Captures| {
+        let r = n.quoted.on(&r).replace_all(&r, |c: &Captures| {
             c.get(1).or_else(|| c.get(2)).map_or("", |m| m.as_str()).to_string()
         });
         // The shell drops a backslash before a letter, digit, - . or /: s\udo
@@ -1261,7 +1247,7 @@ pub fn normalize_for_deny_v1(text: &str) -> String {
     let out = n.ifs.replace_all(text, " ");
     let out = n.continuation.replace_all(&out, " ");
     let out = ansi_c_strings_v1(&out);
-    let out = n.quoted.replace_all(&out, |c: &Captures| {
+    let out = n.quoted.on(&out).replace_all(&out, |c: &Captures| {
         c.get(1).or_else(|| c.get(2)).map_or("", |m| m.as_str()).to_string()
     });
     n.escape_v1.replace_all(&out, "${1}").into_owned()

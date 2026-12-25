@@ -11,11 +11,13 @@ use crate::unicode::{alpha_script, casefold, is_mn, nfc, nfd, nfkc};
 /// text no engine limit can cover asks. Only a task text gets near it.
 pub(crate) const MAX_SEARCH: usize = 50_000;
 
-/// A Python pattern, compiled twice. The translation of `\b` into
-/// look-around makes every search backtrack (about 50 times slower), and on
-/// text where Rust's word characters are Python's the engine's own word
-/// edges say the same.
+/// A Python pattern in three forms, each compiled when first used. The
+/// translation of `\b` into look-around makes every search backtrack (about
+/// 50 times slower), and on text where Rust's word characters are Python's
+/// the engine's own word edges say the same. ASCII text, nearly every name on
+/// a screen, needs only the small ASCII classes.
 pub(crate) struct Pattern {
+    ascii: PyRe,
     exact: PyRe,
     fast: Option<PyRe>,
 }
@@ -37,6 +39,7 @@ impl Pattern {
             ..Flags::default()
         };
         Pattern {
+            ascii: PyRe::new(p.0, Flags { ascii: true, ..flags }),
             exact: PyRe::new(p.0, flags),
             // No pattern of the gate has `\b` inside a class or a `\\b`.
             fast: p
@@ -47,6 +50,9 @@ impl Pattern {
     }
 
     fn on(&self, text: &str) -> &PyRe {
+        if text.is_ascii() {
+            return &self.ascii;
+        }
         match &self.fast {
             Some(fast) if plain_words(text) => fast,
             _ => &self.exact,
@@ -189,6 +195,35 @@ pub(crate) fn risk_level(text: &str, levels: u32) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The ASCII form says what the full one says, on every ASCII pair around
+    /// a word and for every pattern feature the ASCII mode changes.
+    #[test]
+    fn the_ascii_form_equals_the_full_one() {
+        for p in [
+            r"\bpay\b|\ba\b",
+            r"^\w+\s\d",
+            r"[\w.-]+@[^\w\s]",
+            r"\S\s+[a-z]i",
+            r"\W\D",
+        ] {
+            for fold in [false, true] {
+                let pattern = Pattern::new((p, fold));
+                for a in 0..128u8 {
+                    for b in 0..128u8 {
+                        let (a, b) = (char::from(a), char::from(b));
+                        for text in [format!("{a}pay{b}"), format!("{a}{b}1"), format!("i{a}{b}I@#")] {
+                            assert_eq!(
+                                pattern.ascii.search(&text).map(|c| c.get(0).unwrap().range()),
+                                pattern.exact.search(&text).map(|c| c.get(0).unwrap().range()),
+                                "{p} {fold} {text:?}"
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
 
     /// Where the fast pattern is used, its word edges are Python's.
     #[test]

@@ -13,56 +13,38 @@
 //! Started from public PRs #1033 (1433223xiao: this module's structure and
 //! tests) and #1027 (WILLYYDS: the timing test at the cap).
 
-use std::sync::OnceLock;
-
-use fancy_regex::{Regex as Fancy, RegexBuilder};
-
-use freefall_pycompat::pattern::{Flags, translate};
 use freefall_pycompat::text::is_space;
 
-use crate::deny::{BACKTRACK_LIMIT, normalize_for_deny};
+use crate::deny::{Rule, flags, normalize_for_deny};
 use crate::pypatterns;
 use crate::rules::{Action, LINE_BREAKS};
 
-fn build(pattern: &str, ignore_case: bool, verbose: bool) -> Fancy {
-    let flags = Flags {
-        ignore_case,
-        multiline: false,
-        verbose,
-        dotall: false,
-    };
-    RegexBuilder::new(&translate(pattern, flags))
-        .backtrack_limit(BACKTRACK_LIMIT)
-        .build()
-        .expect("agent pattern compiles")
-}
-
 struct Patterns {
-    agent: Fancy,
-    checks_off: Fancy,
-    quoted: Fancy,
-    command_end: Fancy,
-    continuation: Fancy,
-    crlf_continuation: Fancy,
+    agent: Rule,
+    checks_off: Rule,
+    quoted: Rule,
+    command_end: Rule,
+    continuation: Rule,
+    crlf_continuation: Rule,
 }
 
 fn patterns() -> &'static Patterns {
-    static P: OnceLock<Patterns> = OnceLock::new();
-    P.get_or_init(|| Patterns {
-        agent: build(pypatterns::FREEFALL_AGENT, true, true),
-        checks_off: build(pypatterns::CHECKS_OFF, true, false),
-        quoted: build(pypatterns::QUOTED, false, false),
-        command_end: build(pypatterns::COMMAND_END, false, false),
-        continuation: build(pypatterns::CONTINUATION, false, false),
-        crlf_continuation: build(r"\\\r\n", false, false),
-    })
+    static P: Patterns = Patterns {
+        agent: Rule::new(pypatterns::FREEFALL_AGENT, flags(true, false, true)),
+        checks_off: Rule::new(pypatterns::CHECKS_OFF, flags(true, false, false)),
+        quoted: Rule::new(pypatterns::QUOTED, flags(false, false, false)),
+        command_end: Rule::new(pypatterns::COMMAND_END, flags(false, false, false)),
+        continuation: Rule::new(pypatterns::CONTINUATION, flags(false, false, false)),
+        crlf_continuation: Rule::new(r"\\\r\n", flags(false, false, false)),
+    };
+    &P
 }
 
 /// Python `re.sub(pattern, "", text)`; an error is the backtrack limit.
-fn remove(re: &Fancy, text: &str) -> Result<String, fancy_regex::Error> {
+fn remove(re: &Rule, text: &str) -> Result<String, fancy_regex::Error> {
     let mut out = String::with_capacity(text.len());
     let mut last = 0;
-    for m in re.find_iter(text) {
+    for m in re.on(text).find_iter(text) {
         let m = m?;
         out.push_str(&text[last..m.start()]);
         last = m.end();
@@ -85,7 +67,7 @@ pub fn join_continuations(text: &str) -> Option<String> {
 fn mask_quoted(text: &str) -> Result<String, fancy_regex::Error> {
     let mut out = String::with_capacity(text.len());
     let mut last = 0;
-    for m in patterns().quoted.find_iter(text) {
+    for m in patterns().quoted.on(text).find_iter(text) {
         let m = m?;
         out.push_str(&text[last..m.start()]);
         out.extend(m.as_str().chars().map(|c| {
@@ -144,10 +126,11 @@ pub fn agent_search(text: &str) -> Result<Option<Action>, fancy_regex::Error> {
     let texts: &[&str] = if norm == raw { &[&raw] } else { &[&raw, &norm] };
     for &t in texts {
         let masked = mask_quoted(t)?;
-        for m in p.agent.find_iter(t) {
+        for m in p.agent.on(t).find_iter(t) {
             let m = m?;
             let end = p
                 .command_end
+                .on(&masked)
                 .find_from_pos(&masked, m.end())?
                 .map_or(t.len(), |e| e.start());
             if at_command_position(t, m.start()) && p.checks_off.is_match(&t[m.end()..end])? {

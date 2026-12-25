@@ -241,8 +241,13 @@ fn category(text: &str, masks: &[&Pattern]) -> &'static str {
     }
     let forms: &[&str] = if split == text { &[text] } else { &[text, &split] };
     for t in forms {
-        for mut r in readings(t) {
-            r = NOT_ALWAYS.sub(&r, " ");
+        let all = readings(t);
+        for (i, r) in all.iter().enumerate() {
+            // The same reading again says the same.
+            if all[..i].contains(r) {
+                continue;
+            }
+            let mut r = NOT_ALWAYS.sub(r, " ");
             for m in masks {
                 r = m.sub(&r, " ");
             }

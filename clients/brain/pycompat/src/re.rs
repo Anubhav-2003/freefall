@@ -5,6 +5,8 @@
 //! An engine error (the backtrack limit) reads as "no match". The brain's
 //! parsers only ever use that to leave a line unparsed, which never runs it.
 
+use std::sync::OnceLock;
+
 use fancy_regex::{Captures, Regex, RegexBuilder};
 
 use crate::pattern::{Flags, translate};
@@ -12,10 +14,14 @@ use crate::pattern::{Flags, translate};
 /// Steps per search before fancy-regex gives up (its default is 1 million).
 pub const BACKTRACK_LIMIT: usize = 50_000_000;
 
+/// Each of the three forms is compiled when it is first used: most patterns
+/// only ever need one.
 pub struct PyRe {
-    search: Regex,
-    at_start: Regex,
-    full: Regex,
+    pattern: String,
+    flags: Flags,
+    search: OnceLock<Regex>,
+    at_start: OnceLock<Regex>,
+    full: OnceLock<Regex>,
 }
 
 fn build(p: &str) -> Regex {
@@ -28,10 +34,26 @@ fn build(p: &str) -> Regex {
 impl PyRe {
     pub fn new(pattern: &str, flags: Flags) -> PyRe {
         PyRe {
-            search: build(&translate(pattern, flags)),
-            at_start: build(&translate(&format!(r"\A(?:{pattern})"), flags)),
-            full: build(&translate(&format!(r"\A(?:{pattern})\Z"), flags)),
+            pattern: pattern.into(),
+            flags,
+            search: OnceLock::new(),
+            at_start: OnceLock::new(),
+            full: OnceLock::new(),
         }
+    }
+
+    fn searcher(&self) -> &Regex {
+        self.search.get_or_init(|| build(&translate(&self.pattern, self.flags)))
+    }
+
+    fn starter(&self) -> &Regex {
+        self.at_start
+            .get_or_init(|| build(&translate(&format!(r"\A(?:{})", self.pattern), self.flags)))
+    }
+
+    fn fuller(&self) -> &Regex {
+        self.full
+            .get_or_init(|| build(&translate(&format!(r"\A(?:{})\Z", self.pattern), self.flags)))
     }
 
     /// `re.compile(pattern)` without flags.
@@ -41,21 +63,21 @@ impl PyRe {
 
     /// `pattern.search(text)`.
     pub fn search<'t>(&self, text: &'t str) -> Option<Captures<'t, str>> {
-        self.search.captures(text).ok().flatten()
+        self.searcher().captures(text).ok().flatten()
     }
 
     pub fn is_search(&self, text: &str) -> bool {
-        self.search(text).is_some()
+        self.searcher().is_match(text).unwrap_or(false)
     }
 
     /// `pattern.match(text)`: anchored at the start.
     pub fn match_<'t>(&self, text: &'t str) -> Option<Captures<'t, str>> {
-        self.at_start.captures(text).ok().flatten()
+        self.starter().captures(text).ok().flatten()
     }
 
     /// `pattern.fullmatch(text)`.
     pub fn fullmatch<'t>(&self, text: &'t str) -> Option<Captures<'t, str>> {
-        self.full.captures(text).ok().flatten()
+        self.fuller().captures(text).ok().flatten()
     }
 
     pub fn is_full(&self, text: &str) -> bool {
@@ -70,7 +92,7 @@ impl PyRe {
         let mut pos = 0;
         let mut n = 0;
         while pos <= text.len() && (count == 0 || n < count) {
-            let Some(c) = self.search.captures_from_pos(text, pos).ok().flatten() else {
+            let Some(c) = self.searcher().captures_from_pos(text, pos).ok().flatten() else {
                 break;
             };
             let m = c.get(0).unwrap();
@@ -97,7 +119,7 @@ impl PyRe {
         let mut out = vec![];
         let mut last = 0;
         let mut pos = 0;
-        while let Some(m) = self.search.find_from_pos(text, pos).ok().flatten() {
+        while let Some(m) = self.searcher().find_from_pos(text, pos).ok().flatten() {
             assert!(m.end() > m.start(), "split pattern matched the empty string");
             out.push(&text[last..m.start()]);
             last = m.end();

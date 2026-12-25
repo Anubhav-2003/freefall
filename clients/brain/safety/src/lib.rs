@@ -101,6 +101,22 @@ pub struct Plan {
     pub blind: String,
 }
 
+/// Compile the patterns the first checks need, about 30 ms of work. Only
+/// speed: a pattern not compiled here is compiled when it is first used.
+pub fn warm() {
+    let el = serde_json::json!({"role": "AXButton", "title": "Delete account"});
+    let rules = Rules::new(Platform::host());
+    std::hint::black_box((
+        rules.text_rules("echo hello"),
+        risky("echo hello"),
+        sensitive("echo hello"),
+        fast_name_ok("echo hello"),
+        always_ask_category("echo hello"),
+        always_ask_target(&el, &[], "echo hello", false),
+        element_describe(&el),
+    ));
+}
+
 pub struct Gate {
     pub cfg: GateConfig,
     pub decider: Option<Rc<dyn Decider>>,

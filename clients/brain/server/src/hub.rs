@@ -4,8 +4,8 @@
 use std::cell::{Cell, RefCell};
 use std::collections::HashSet;
 use std::rc::Rc;
-use std::sync::LazyLock;
 use std::sync::atomic::{AtomicI64, Ordering};
+use std::sync::{LazyLock, Once};
 use std::time::Duration;
 
 use freefall_client_core::owner::{self, Role};
@@ -63,6 +63,14 @@ impl Hub {
     /// `owner_token`: from [`take_owner_token`]; with one, the brain serves
     /// only the app that proves it.
     pub fn new(cfg: Config, owner_token: Option<String>) -> Rc<Hub> {
+        // Off the session's thread, so the first command does not wait for it.
+        static WARM: Once = Once::new();
+        WARM.call_once(|| {
+            // A failed start only means the first checks compile them.
+            let _ = std::thread::Builder::new()
+                .name("freefall-warm".into())
+                .spawn(freefall_safety::warm);
+        });
         let block = HUB_TASK_BLOCKS.fetch_add(1, Ordering::Relaxed);
         Rc::new(Hub {
             cfg: Rc::new(cfg),

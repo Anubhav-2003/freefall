@@ -39,18 +39,32 @@ pub struct Flags {
     pub verbose: bool,
     /// re.S: `.` matches a line feed too.
     pub dotall: bool,
+    /// For ASCII text only, where it gives the same answers: `\w`, `\s`,
+    /// `\d`, `\b` and Python's extra `i`s without their other scripts, a
+    /// fraction of the size and time.
+    pub ascii: bool,
 }
 
-fn word() -> String {
-    format!("(?-i:[{WORD}])")
+/// The ASCII part of Python's `\w`, `\s` and `\d`.
+const ASCII_WORD: &str = "0-9A-Z_a-z";
+const ASCII_SPACE: &str = "\x09-\x0D\x1C-\x20";
+const ASCII_DIGIT: &str = "0-9";
+
+impl Flags {
+    fn word(self) -> &'static str {
+        if self.ascii { ASCII_WORD } else { WORD }
+    }
+    fn space(self) -> &'static str {
+        if self.ascii { ASCII_SPACE } else { SPACE }
+    }
+    fn digit(self) -> &'static str {
+        if self.ascii { ASCII_DIGIT } else { DIGIT }
+    }
 }
 
-fn space() -> String {
-    format!("(?-i:[{SPACE}])")
-}
-
-fn digit() -> String {
-    format!("(?-i:[{DIGIT}])")
+/// One of a class, never case-folded.
+fn one_of(class: &str) -> String {
+    format!("(?-i:[{class}])")
 }
 
 /// `\S`, `\W`, `\D` outside a class: the complement of Python's class.
@@ -58,8 +72,13 @@ fn not_in(class: &str) -> String {
     format!("(?-i:[^{class}])")
 }
 
-fn boundary() -> String {
-    let w = word();
+fn boundary(flags: Flags) -> String {
+    if flags.ascii {
+        // The engine's own word edges, the same on ASCII text; look-around
+        // would make every search backtrack.
+        return r"(?:\<|\>)".into();
+    }
+    let w = one_of(WORD);
     format!("(?:(?<={w})(?!{w})|(?<!{w})(?={w}))")
 }
 
@@ -102,15 +121,15 @@ pub fn translate(src: &str, flags: Flags) -> String {
             '\\' => {
                 let n = *chars.get(i + 1).expect("pattern ends in a backslash");
                 match n {
-                    'w' => out.push_str(&word()),
-                    's' => out.push_str(&space()),
-                    'b' => out.push_str(&boundary()),
-                    'd' => out.push_str(&digit()),
+                    'w' => out.push_str(&one_of(flags.word())),
+                    's' => out.push_str(&one_of(flags.space())),
+                    'b' => out.push_str(&boundary(flags)),
+                    'd' => out.push_str(&one_of(flags.digit())),
                     'A' => out.push_str("\\A"),
                     'Z' => out.push_str("\\z"),
-                    'S' => out.push_str(&not_in(SPACE)),
-                    'W' => out.push_str(&not_in(WORD)),
-                    'D' => out.push_str(&not_in(DIGIT)),
+                    'S' => out.push_str(&not_in(flags.space())),
+                    'W' => out.push_str(&not_in(flags.word())),
+                    'D' => out.push_str(&not_in(flags.digit())),
                     'B' | 'g' | 'N' => panic!("pattern.rs does not translate \\{n} yet"),
                     d if d.is_ascii_digit() => panic!("backreference \\{d}: rewrite it without one"),
                     _ => {
@@ -146,7 +165,7 @@ pub fn translate(src: &str, flags: Flags) -> String {
                 out.push_str("(?=\\n?\\z)");
                 i += 1;
             }
-            'i' | 'I' if flags.ignore_case => {
+            'i' | 'I' if flags.ignore_case && !flags.ascii => {
                 out.push_str(FOLD_I);
                 i += 1;
             }
@@ -179,15 +198,15 @@ fn class(chars: &[char], start: usize, flags: Flags) -> (String, usize) {
             let n = *chars.get(j + 1).expect("class ends in a backslash");
             match n {
                 'w' => {
-                    body.push_str(WORD);
+                    body.push_str(flags.word());
                     python_classes = true;
                 }
                 's' => {
-                    body.push_str(SPACE);
+                    body.push_str(flags.space());
                     python_classes = true;
                 }
                 'd' => {
-                    body.push_str(DIGIT);
+                    body.push_str(flags.digit());
                     python_classes = true;
                 }
                 'D' | 'W' | 'S' | 'b' => panic!("pattern.rs does not translate \\{n} in a class yet"),
@@ -211,7 +230,7 @@ fn class(chars: &[char], start: usize, flags: Flags) -> (String, usize) {
     // "a-z" too), and put the extra letters first: appended after a trailing
     // `-` (as in [\w./-]) they would turn it into a range.
     let src: String = chars[start..j].iter().collect();
-    if flags.ignore_case && src.contains("a-z") {
+    if flags.ignore_case && !flags.ascii && src.contains("a-z") {
         body.insert_str(0, FOLD_AZ_EXTRA);
     }
     let neg = if negated { "^" } else { "" };
@@ -241,6 +260,7 @@ mod tests {
             multiline: true,
             verbose: false,
             dotall: false,
+            ascii: false,
         };
         let t = translate(r"(?:a|(?<!\|)b)\$", f);
         assert_eq!(t, r"(?im)(?:a|(?<!\|)b)\$");
