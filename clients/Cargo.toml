@@ -7,7 +7,7 @@
 [workspace]
 resolver = "3"
 members = ["protocol", "core", "windows", "linux", "brain/pycompat", "brain/gate", "brain/lines",
-  "pixel", "macos", "native", "brain/api", "brain/providers", "brain/safety", "brain/engine", "brain/server"]
+  "pixel", "macos", "native", "brain/api", "brain/providers", "brain/safety", "brain/engine", "brain/live", "brain/server"]
 
 [workspace.package]
 version = "0.3.1"
@@ -29,6 +29,7 @@ freefall-providers = { path = "brain/providers" }
 freefall-safety = { path = "brain/safety" }
 freefall-engine = { path = "brain/engine" }
 freefall-server = { path = "brain/server" }
+freefall-live = { path = "brain/live" }
 # The native brain: one current-thread runtime, rustls with ring (all six targets).
 tokio = { version = "=1.55.0", default-features = false, features = ["rt", "macros", "sync", "time", "net", "io-util"] }
 serde = { version = "=1.0.230", features = ["derive"] }

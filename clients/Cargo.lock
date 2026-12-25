@@ -611,6 +611,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "freefall-live"
+version = "0.3.1"
+dependencies = [
+ "base64",
+ "freefall-brain-api",
+ "freefall-engine",
+ "freefall-lines",
+ "freefall-providers",
+ "futures-util",
+ "hyper-util",
+ "jpeg-encoder",
+ "serde_json",
+ "tokio",
+ "tokio-rustls",
+ "tokio-tungstenite",
+ "webpki-roots",
+ "zune-jpeg",
+]
+
+[[package]]
 name = "freefall-macos"
 version = "0.3.1"
 dependencies = [
@@ -706,6 +726,7 @@ dependencies = [
  "freefall-engine",
  "freefall-gate",
  "freefall-lines",
+ "freefall-live",
  "freefall-protocol",
  "freefall-providers",
  "freefall-pycompat",

@@ -1,0 +1,25 @@
+[package]
+name = "freefall-live"
+description = "Live mode: one always-on realtime session (voice and screen) that acts through tool calls"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+freefall-brain-api.workspace = true
+freefall-engine.workspace = true
+freefall-lines.workspace = true
+freefall-providers.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+# All locked already through the providers and the server.
+tokio-tungstenite = { version = "=0.30.0", default-features = false, features = ["handshake"] }
+futures-util = { version = "=0.3.34", default-features = false, features = ["sink", "std"] }
+tokio-rustls = { version = "=0.26.6", default-features = false, features = ["ring", "tls12"] }
+webpki-roots = "=1.0.12"
+hyper-util = { version = "=0.1.22", default-features = false, features = ["client-proxy"] }
+base64 = "=0.23.1"
+zune-jpeg = "=0.5.19"
+jpeg-encoder = "=0.6.1"

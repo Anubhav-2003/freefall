@@ -79,9 +79,10 @@ kind. It has not run yet.
 - No test yet on a real screen with real input.
 - `drive` mode (the whole desktop) is refused until it has a consent step.
 - `open "App"` works on macOS only.
-- Voice, Live mode, routines, MCP, the drawing overlay and the settings app.
+- Voice, routines, MCP, the drawing overlay and the settings app.
 - Server settings are not read from `config.toml` (models and keys are).
-- Providers left out: realtime, gemini-live, gemini-computer-use.
+- Providers left out of the planner: realtime, gemini-live, gemini-computer-use.
+- Live mode is in (`brain/live`: OpenAI Realtime, Gemini Live, duplex, `fake:`), tested only against scripted servers. Not ported: Qwen, the native computer-use grounder (the same model is asked for a `click X Y` line), SOCKS proxies.
 
 ## Safety
 
