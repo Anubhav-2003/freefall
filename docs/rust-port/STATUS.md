@@ -1,0 +1,74 @@
+# Freefall native: status
+
+One program, `freefall`, with the client and the brain in the same process. It
+speaks the same v1 protocol as the Python brain, so either side can still be
+swapped for the original.
+
+## Run it
+
+```bash
+cd clients && cargo build --release -p freefall-native
+```
+
+```bash
+./target/release/freefall --fake --text "zoom in"
+```
+
+That uses a simulated desktop: nothing on the computer is read or touched. With
+a model key in the environment (for example `OPENROUTER_API_KEY`) or a local
+model in `~/.config/freefall/config.toml`:
+
+- `freefall --text "..."`: dry run, says what it would do. It captures the
+  screen and sends it to the model.
+- `freefall --mode guide --text "..."`: answers about the screen, never acts.
+- `freefall --mode background --private "App" --text "..."`: acts inside that
+  one app only; the model sees only that app.
+- `freefall serve`: the brain alone, for the existing clients.
+
+macOS asks for Screen Recording and Accessibility the first time.
+
+## Measured on an Intel MacBook (x86_64, macOS 26.5)
+
+`clients/scripts/bench/`, same socket protocol, scripted model (no network):
+
+| | Python brain | Native brain |
+|---|---|---|
+| Start to first reply | 580-670 ms | 14-24 ms |
+| Resident memory | 47-61 MB | 11-12 MB |
+| Request to first action (median) | 1.5-1.8 ms | 0.6 ms |
+| Installed size | 51 MB of Python packages, plus Python | 8.8 MB, one file |
+
+The first start after a build or download took about 3.4 s once. A hosted
+model's own reply time, usually seconds, is on top and is the same for both.
+
+SIMD pixel kernels against the scalar twin, 2880x1800: BGRX to RGB 3.4x,
+halving 2.2x, changed area 7.7x (AVX2). NEON is written but has not run yet.
+The kernels are not wired into the capture paths yet.
+
+## Platforms
+
+| Target | State |
+|---|---|
+| macOS Intel | built, tested, benchmarked |
+| macOS Apple Silicon | built (7.9 MB); not run |
+| Linux x64, ARM64 | type-checked and linted; not linked or run |
+| Windows x64, ARM64 | type-checked and linted; not linked or run |
+
+`.github/workflows/native.yml` builds and tests all six on real machines of each
+kind. It has not run yet.
+
+## Not done
+
+- No test yet against a live model, or on a real screen with real input.
+- `drive` mode (the whole desktop) is refused until it has a consent step.
+- `open "App"` works on macOS only.
+- Voice, Live mode, routines, MCP, the drawing overlay and the settings app.
+- Server settings are not read from `config.toml` (models and keys are).
+- Providers left out: realtime, gemini-live, gemini-computer-use, chatgpt.
+
+## Safety
+
+The deny rules, always-ask targets and risk checks are the Python ones, compared
+case by case with Python's answers (`brain/gate/tests`, `brain/safety/tests`).
+An engine error denies, an unanswered confirmation is a no, and a hosted safety
+checker is used only when it is named.
