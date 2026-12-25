@@ -142,6 +142,7 @@ extension OnboardingView {
     @ViewBuilder var agentStep: some View {
         VStack(alignment: .leading, spacing: 16) {
             firstLookSection
+            if state.nativeBuild { ggLoginSection }
             signedInSection
             manualSection
             if state.provider == "Demo" {
@@ -157,6 +158,17 @@ extension OnboardingView {
         }
         // Ask each agent CLI whether it is signed in, once, when this page shows.
         .onAppear { if state.agentAccounts.isEmpty && !isStatic { state.checkAgentAccounts() } }
+    }
+
+    // MARK: GG Login
+
+    var ggLoginSection: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("ChatGPT plan, no API key").font(.system(.headline)).foregroundStyle(OB.ink)
+                .obLabel("ChatGPT plan, no API key").accessibilityAddTraits(.isHeader)
+            GGLoginRow(state: state)
+            Text(dataLine(GGLogin.providerName)).font(.system(.callout, weight: .semibold)).foregroundStyle(OB.ink)
+        }
     }
 
     // MARK: Signed in on this Mac
@@ -192,7 +204,7 @@ extension OnboardingView {
                 .background(RoundedRectangle(cornerRadius: 14).fill(OB.card))
                 .overlay(RoundedRectangle(cornerRadius: 14).stroke(OB.line, lineWidth: 1))
             }
-            if !checkingAccounts, [.signedOut, .apiKeyOnly].contains(state.agentAccounts[.codex]) || state.chatgptSigningIn != .idle {
+            if !state.nativeBuild, !checkingAccounts, [.signedOut, .apiKeyOnly].contains(state.agentAccounts[.codex]) || state.chatgptSigningIn != .idle {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Codex is on this Mac but not signed in with ChatGPT. Sign in to use your ChatGPT plan, with no API key.")
                         .font(.callout).foregroundStyle(OB.ink2).fixedSize(horizontal: false, vertical: true)

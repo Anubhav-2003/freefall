@@ -2,6 +2,9 @@
 # Build Freefall.app and FixtureApp.app into app/build/.
 #
 #   scripts/bundle.sh                  release build, ad-hoc signature
+#   FREEFALL_NATIVE_BIN=/path/to/freefall scripts/bundle.sh
+#                                      put the native brain in the app (make app-native)
+#   FREEFALL_SWIFT_SCRATCH=DIR         where swift build keeps its files
 #   FREEFALL_CONFIG=debug scripts/bundle.sh debug build (faster, smaller disk use)
 #   FREEFALL_SIGN_ID="Developer ID Application: Name (TEAMID)" scripts/bundle.sh
 #                                      Developer ID signature with hardened runtime
@@ -98,11 +101,19 @@ sign() {
   if [ -n "$SIGN_KC" ]; then codesign --keychain "$SIGN_KC" "$@"; else codesign "$@"; fi
 }
 
+NATIVE_BIN="${FREEFALL_NATIVE_BIN:-}"
+if [ -n "$NATIVE_BIN" ] && ! lipo "$NATIVE_BIN" -verify_arch "$(uname -m)"; then
+  echo "error: $NATIVE_BIN is missing or not built for $(uname -m)" >&2; exit 2
+fi
+swift_build() {
+  swift build -c "$CONFIG" ${FREEFALL_SWIFT_SCRATCH:+--scratch-path "$FREEFALL_SWIFT_SCRATCH"} "$@"
+}
+
 echo "==> swift build -c $CONFIG (FreefallApp, FixtureApp, freefall-client)"
-swift build -c "$CONFIG" --product FreefallApp
-swift build -c "$CONFIG" --product FixtureApp
-swift build -c "$CONFIG" --product freefall-client
-BIN="$(swift build -c "$CONFIG" --show-bin-path)"
+swift_build --product FreefallApp
+swift_build --product FixtureApp
+swift_build --product freefall-client
+BIN="$(swift_build --show-bin-path)"
 
 make_app() {
   name="$1"; exe="$2"; plist="$3"; ents="$4"; icon="${5:-}"
@@ -120,6 +131,15 @@ make_app() {
     cp ../src/freefall/model_picks.json "$app/Contents/Resources/model_picks.json"
   fi
   printf 'APPL????' > "$app/Contents/PkgInfo"
+  if [ "$name" = Freefall ] && [ -n "$NATIVE_BIN" ]; then
+    # Signed before the app, which seals it. Where BrainLaunch.nativeBrain looks.
+    cp "$NATIVE_BIN" "$app/Contents/MacOS/freefall-brain"
+    if [ -n "$SIGN_ID" ]; then
+      sign --force --options runtime "$TIMESTAMP" --sign "$SIGN_ID" "$app/Contents/MacOS/freefall-brain"
+    else
+      codesign --force --options runtime --sign - "$app/Contents/MacOS/freefall-brain"
+    fi
+  fi
   if [ -n "$SIGN_ID" ]; then
     sign --force --options runtime "$TIMESTAMP" --entitlements "$ents" --sign "$SIGN_ID" "$app"
   else

@@ -51,6 +51,8 @@ public enum BrainLaunch {
                  defaultModel: "gemini-3.1-flash-lite", keyHint: "aistudio.google.com/apikey"),
         Provider(name: "DeepSeek", vendor: "deepseek", keyAccount: "DEEPSEEK_API_KEY",
                  defaultModel: "deepseek-flash", keyHint: "platform.deepseek.com/api_keys"),
+        Provider(name: GGLogin.providerName, vendor: "gg-login", keyAccount: nil,
+                 defaultModel: "default", keyHint: "Uses your ChatGPT plan through GG Login, no API key"),
         Provider(name: "Local", vendor: "ollama", keyAccount: nil,
                  defaultModel: "qwen3-vl:4b-instruct", keyHint: "Runs on this Mac with Ollama, no key needed"),
         Provider(name: ChatGPTPlan.providerName, vendor: "chatgpt", keyAccount: nil,
@@ -328,6 +330,8 @@ public enum BrainLaunch {
         public var arguments: [String]
         /// True for the brain shipped inside Freefall.app (the DMG build).
         public var bundled = false
+        /// True for the native `freefall` binary: no Python.
+        public var native = false
     }
 
     /// The brain shipped inside Freefall.app by scripts/build_dmg.sh: a
@@ -342,6 +346,18 @@ public enum BrainLaunch {
     /// the path), -B never writes bytecode into the signed bundle (it ships
     /// compiled), -u keeps the log unbuffered (-I ignores PYTHONUNBUFFERED).
     public static let bundledFlags = ["-I", "-B", "-u"]
+
+    /// The native brain `make app-native` puts in the bundle. A bundle that
+    /// has it never runs a Python brain and never updates itself (an update
+    /// would replace it with the Python app).
+    public static func nativeBrain(bundlePath: String) -> String {
+        bundlePath + "/Contents/MacOS/freefall-brain"
+    }
+
+    public static func isNativeBuild(bundlePath: String = Bundle.main.bundlePath,
+                                     exists: (String) -> Bool = { FileManager.default.fileExists(atPath: $0) }) -> Bool {
+        exists(nativeBrain(bundlePath: bundlePath))
+    }
 
     public enum LaunchError: Error, Equatable {
         case notInstalled
@@ -411,7 +427,7 @@ public enum BrainLaunch {
     public static func command(install: Install?, bundlePath: String, uvCandidates: [String],
                                host: String, port: Int, providerSpec: String, extraArguments: [String] = [],
                                exists: (String) -> Bool) throws -> Command {
-        let serve = ["-m", "freefall.cli", "serve", "--host", host, "--port", String(port), "--app-provider", providerSpec]
+        let serve = module + ["serve", "--host", host, "--port", String(port), "--app-provider", providerSpec]
             + extraArguments
         return try pythonCommand(serve, install: install, bundlePath: bundlePath, uvCandidates: uvCandidates,
                                  exists: exists)
@@ -421,8 +437,16 @@ public enum BrainLaunch {
     /// same Python as the brain: the one bundled in the app first.
     public static func tool(install: Install?, bundlePath: String, uvCandidates: [String], arguments: [String],
                             exists: (String) -> Bool) throws -> Command {
-        try pythonCommand(["-m", "freefall.cli"] + arguments, install: install, bundlePath: bundlePath,
+        try pythonCommand(module + arguments, install: install, bundlePath: bundlePath,
                           uvCandidates: uvCandidates, exists: exists)
+    }
+
+    /// How the Python brain is named on a command line; the native one is run
+    /// with what follows.
+    static let module = ["-m", "freefall.cli"]
+
+    static func nativeArguments(_ arguments: [String]) -> [String] {
+        arguments.starts(with: module) ? Array(arguments.dropFirst(module.count)) : arguments
     }
 
     /// The same interpreter search for any `python ARGS` (the updater runs
@@ -430,6 +454,10 @@ public enum BrainLaunch {
     public static func pythonCommand(_ pythonArguments: [String], install: Install?, bundlePath: String,
                                      uvCandidates: [String], exists: (String) -> Bool) throws -> Command {
         let cli = pythonArguments
+        let native = nativeBrain(bundlePath: bundlePath)
+        if exists(native) {
+            return Command(executable: native, arguments: nativeArguments(cli), bundled: true, native: true)
+        }
         let bundled = bundledPython(bundlePath: bundlePath)
         if exists(bundled) {
             return Command(executable: bundled, arguments: bundledFlags + cli, bundled: true)

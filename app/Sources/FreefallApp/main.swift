@@ -67,15 +67,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         try? FileManager.default.createDirectory(at: UpdateController.profile, withIntermediateDirectories: true)
         SecureFieldMask.manualStateFile = UpdateController.profile.appendingPathComponent("manual-accessibility.json")
         SecureFieldMask.restoreAfterCrash()
-        let u = UpdateController(state: state)
-        u.changed = { [weak self] in self?.refreshUpdateItem() }
+        // The native build never updates itself: a release is the Python app.
+        let u = state.nativeBuild ? nil : UpdateController(state: state)
+        u?.changed = { [weak self] in self?.refreshUpdateItem() }
         state.openUpdate = { [weak self, weak u] in
             self?.popover.performClose(nil)
             u?.menuAction()
         }
         updates = u
+        updateItem.isHidden = u == nil
         installMenu()
-        u.start()
+        u?.start()
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         item.button?.image = StatusIcon.image(running: false)
         item.button?.target = self

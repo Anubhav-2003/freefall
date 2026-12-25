@@ -12,6 +12,7 @@ private func freshState(suite: String = "ai.freefall.app.first-model-tests") -> 
     store.removePersistentDomain(forName: suite)
     let s = AppState(store: store)
     s.keyIsSaved = { _ in false }
+    s.checkGGLogin = { done in done() }
     s.checkCodexSignIn = { done in done() }  // no `codex` process in tests
     s.listOllamaModels = { done in done([]) }  // no network in tests
     s.applyBrainSettings = {}
@@ -148,6 +149,7 @@ private func freshState(suite: String = "ai.freefall.app.first-model-tests") -> 
 @MainActor private func nextLaunch(_ store: UserDefaults) -> AppState {
     let s = AppState(store: store)
     s.keyIsSaved = { _ in false }
+    s.checkGGLogin = { done in done() }
     s.checkCodexSignIn = { done in done() }
     s.listOllamaModels = { done in done([]) }
     s.applyBrainSettings = {}

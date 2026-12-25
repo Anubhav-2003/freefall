@@ -2,14 +2,17 @@
 //! own process and the two pass protocol messages in memory. No Python, no
 //! second process, no socket.
 
+pub mod commands;
 pub mod login;
 
+use std::net::{IpAddr, SocketAddr};
 use std::sync::mpsc;
 use std::time::Duration;
 
 use freefall_client_core::transport::{Incoming, Transport};
-use freefall_providers::Config as Models;
+use freefall_providers::{Config as Models, normalize_language, split_spec};
 use freefall_server::{Config, Hub, Message};
+use tokio::net::TcpListener;
 use tokio::runtime::{Builder, Runtime};
 use tokio::sync::mpsc as aio;
 use tokio::task::LocalSet;
@@ -107,40 +110,181 @@ impl Transport for BuiltIn {
     }
 }
 
-/// `freefall serve`: the brain alone, for the clients that connect to one.
-/// `owner_token`: with one, only the app that holds it gets a session.
-pub fn serve(args: &[String], owner_token: Option<String>) -> Result<(), String> {
-    let (mut port, mut provider, mut decider) = (8765u16, None, None);
+/// What `freefall serve` was asked for. The Mac app passes the Python brain's
+/// flags (`BrainLaunch.command` and `Voice.serveArguments`).
+struct ServeArgs {
+    address: SocketAddr,
+    provider: Option<String>,
+    app_provider: Option<String>,
+    decider: Option<String>,
+    stt: Option<String>,
+    stt_language: Option<String>,
+}
+
+fn serve_args(args: &[String]) -> Result<ServeArgs, String> {
+    let mut out = ServeArgs {
+        address: SocketAddr::from(([127, 0, 0, 1], 8765)),
+        provider: None,
+        app_provider: None,
+        decider: None,
+        stt: None,
+        stt_language: None,
+    };
     let mut it = args.iter();
     while let Some(flag) = it.next() {
         let mut value = || it.next().cloned().ok_or(format!("{flag} needs a value"));
         match flag.as_str() {
-            "--port" => port = value()?.parse().map_err(|_| "--port must be a number up to 65535")?,
-            "--provider" => provider = Some(value()?),
-            "--decider" => decider = Some(value()?),
+            "--port" => {
+                let port = value()?.parse().map_err(|_| "--port must be a number up to 65535")?;
+                out.address.set_port(port);
+            }
+            "--host" => {
+                let host = value()?;
+                let ip: Option<IpAddr> = match host.as_str() {
+                    "localhost" => Some(out.address.ip()),
+                    _ => host.parse().ok(),
+                };
+                let ip = ip.filter(IpAddr::is_loopback).ok_or(format!(
+                    "--host {host}: this brain listens on this computer only (127.0.0.1 or ::1)"
+                ))?;
+                out.address.set_ip(ip);
+            }
+            "--provider" => out.provider = Some(value()?),
+            "--app-provider" => out.app_provider = Some(value()?),
+            "--decider" => out.decider = Some(value()?),
+            "--stt" => out.stt = Some(value()?),
+            "--stt-language" => {
+                out.stt_language = Some(normalize_language(&value()?).map_err(|e| e.to_string())?);
+            }
+            // Always so here: see `only_named_hosted`.
+            "--only-named-hosted" => {}
             other => return Err(format!("unknown argument {other}\n{SERVE_USAGE}")),
         }
     }
-    let models = models(|m| {
-        if let Some(p) = provider {
-            m.provider = p;
+    Ok(out)
+}
+
+/// Who receives the screen for `spec`: equal for two specs only when they
+/// reach the same company (`config._service`).
+fn service(spec: &str) -> Vec<String> {
+    let (vendor, rest) = split_spec(spec);
+    let wrapper = match vendor.as_str() {
+        "structured" => Some("structured"),
+        "jev" | "typesafe" => Some("jev"),
+        _ => None,
+    };
+    if let Some(wrapper) = wrapper {
+        let mut out = vec![wrapper.to_string()];
+        if rest.contains(':') {
+            out.extend(service(&rest));
         }
-        if let Some(d) = decider {
+        return out;
+    }
+    if matches!(vendor.as_str(), "openrouter" | "vercel") {
+        let company = rest.split('/').next().unwrap_or("").trim().to_lowercase();
+        return vec![vendor, company];
+    }
+    vec![vendor]
+}
+
+/// The app's model against the one the user wrote (`config._app_provider`):
+/// the user's wins on the service the app chose; on another service the app's
+/// stays, because the app told the user which company gets the screen.
+fn app_provider(m: &mut Models, app: String) -> Option<String> {
+    let named = m.named.contains("provider");
+    if named && service(&m.provider) == service(&app) {
+        return (m.provider != app).then(|| {
+            format!(
+                "planner {} from your config file or environment, not the app's {app}",
+                m.provider
+            )
+        });
+    }
+    let note = (named && m.provider != app).then(|| {
+        format!(
+            "your config file or environment names planner {}, but the app chose {app} on another service, \
+             so the app's choice is used (change it in Settings > Models)",
+            m.provider
+        )
+    });
+    m.provider = app;
+    m.named.insert("provider".into());
+    note
+}
+
+/// The app keeps the brain's stdin open. When the app goes away, even by a
+/// crash, stdin closes and this resolves; without the app it never does.
+async fn app_gone(with_app: bool) {
+    if !with_app {
+        return std::future::pending().await;
+    }
+    let (closed, gone) = tokio::sync::oneshot::channel::<()>();
+    std::thread::spawn(move || {
+        let _ = std::io::copy(&mut std::io::stdin().lock(), &mut std::io::sink());
+        let _ = closed.send(());
+    });
+    let _ = gone.await;
+}
+
+/// `freefall serve`: the brain alone, for the clients that connect to one.
+/// `owner_token`: with one, only the app that holds it gets a session.
+pub fn serve(args: &[String], owner_token: Option<String>) -> Result<(), String> {
+    let args = serve_args(args)?;
+    let mut note = None;
+    let models = models(|m| {
+        if let Some(p) = args.provider {
+            m.named.insert("provider".into());
+            m.provider = p;
+        } else if let Some(p) = args.app_provider {
+            note = app_provider(m, p);
+        }
+        if let Some(stt) = args.stt {
+            m.named.insert("stt".into());
+            m.stt = stt;
+        }
+        if let Some(language) = args.stt_language {
+            m.stt_language = language;
+        }
+        if let Some(d) = args.decider {
             m.named.insert("decider".into());
             m.decider = d;
         }
     })?;
+    if let Some(note) = note {
+        eprintln!("note: {note}");
+    }
+    let config = Config::new(models.clone());
+    let with_app = std::env::var("FREEFALL_EXIT_WITH_APP").is_ok_and(|v| v == "1");
+    let address = args.address;
     let rt = runtime()?;
     LocalSet::new().block_on(&rt, async move {
-        let hub = Hub::new(Config::new(models), owner_token);
-        eprintln!("Freefall brain on ws://127.0.0.1:{port}/v1/session (Ctrl+C stops it)");
-        freefall_server::serve(([127, 0, 0, 1], port).into(), hub)
-            .await
-            .map_err(|e| format!("cannot listen on port {port}: {e}"))
+        let cannot = |e: std::io::Error| format!("cannot listen on port {}: {e}", address.port());
+        let listener = TcpListener::bind(address).await.map_err(cannot)?;
+        eprintln!(
+            "Freefall brain on ws://{address}/v1/session (provider={} decider={})",
+            models.provider, models.decider
+        );
+        let gg_login = with_app && split_spec(&models.provider).0 == "gg-login";
+        if gg_login {
+            tokio::task::spawn_local(async move {
+                if let Err(e) = login::ensure_running(&models).await {
+                    eprintln!("{e}");
+                }
+            });
+        }
+        let hub = Hub::new(config, owner_token);
+        tokio::select! {
+            served = freefall_server::serve_listener(listener, hub) => served.map_err(cannot),
+            () = app_gone(with_app) => {
+                eprintln!("The app closed, so the brain stops.");
+                Ok(())
+            }
+        }
     })
 }
 
-pub const SERVE_USAGE: &str = "usage: freefall serve [--port N] [--provider VENDOR:MODEL] [--decider SPEC]";
+pub const SERVE_USAGE: &str = "usage: freefall serve [--host ADDRESS] [--port N] [--provider VENDOR:MODEL] \
+    [--app-provider VENDOR:MODEL] [--decider SPEC] [--stt SPEC] [--stt-language CODE] [--only-named-hosted]";
 
 #[cfg(test)]
 mod tests {
@@ -169,8 +313,34 @@ mod tests {
         assert!(
             serve(&s(&["--host", "0.0.0.0"]), None)
                 .unwrap_err()
+                .contains("this computer only")
+        );
+        assert!(
+            serve(&s(&["--pointer", "dexter"]), None)
+                .unwrap_err()
                 .contains("unknown argument")
         );
+    }
+
+    #[test]
+    fn the_apps_model_never_changes_who_gets_the_screen() {
+        let named = |spec: &str| {
+            let mut m = Models::default();
+            m.provider = spec.into();
+            m.named.insert("provider".into());
+            m
+        };
+        let mut m = named("ollama:mine");
+        app_provider(&mut m, "ollama:theirs".into());
+        assert_eq!(m.provider, "ollama:mine");
+        for (user, app) in [
+            ("openai:gpt", "gg-login:default"),
+            ("openrouter:google/a", "openrouter:openai/b"),
+        ] {
+            let mut m = named(user);
+            assert!(app_provider(&mut m, app.into()).is_some());
+            assert_eq!(m.provider, app);
+        }
     }
 
     /// A whole dry run in memory: the scripted model, the client's fake

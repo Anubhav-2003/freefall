@@ -191,6 +191,20 @@ fn child_env(path: &Path, env: &BTreeMap<String, String>, home: &Path) -> BTreeM
     out
 }
 
+/// A program such as `npx` in the usual and PATH folders, under the same
+/// trust rule as `codex`, and the PATH to run it with. An app opened from
+/// Finder has only the system folders on its own PATH.
+pub fn find_tool(name: &str, env: &BTreeMap<String, String>) -> Option<(PathBuf, String)> {
+    let home = PathBuf::from(env.get("HOME")?);
+    let found = usual_dirs(&home)
+        .into_iter()
+        .chain(path_dirs(env))
+        .filter(|d| safe_owner(d))
+        .find_map(|d| trusted_executable(&d.join(name)))?;
+    let path = child_env(&found, env, &home).remove("PATH")?;
+    Some((found, path))
+}
+
 /// The user's Codex CLI, or why there is none. An explicit `codex_bin` is the
 /// only path tried when it is set.
 pub fn find_codex(cfg: &Config) -> Result<Codex, String> {
