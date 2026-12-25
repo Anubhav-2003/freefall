@@ -49,6 +49,9 @@ const CWD_UNTRUSTED: &[&str] = &[
     "keys",
     "key_envs",
     "decider",
+    "live_provider",
+    "grounder",
+    "allowed_providers",
     "provider",
     "reasoning_effort",
 ];
@@ -221,6 +224,13 @@ pub struct Config {
     pub stt_language: String,
     /// `auto`, `on` or `off`: transcribe in the pause before the release.
     pub stt_early: String,
+    /// The Live mode model, its end of speech silence, and the model that
+    /// finds a described target on the screen ("" = accessibility only).
+    pub live_provider: String,
+    pub live_silence_ms: u32,
+    pub grounder: String,
+    /// Specs a client other than the app may pick besides the configured ones.
+    pub allowed_providers: Vec<String>,
     pub reasoning_effort: String,
     pub coordinate_space: String,
     pub max_tokens: u32,
@@ -272,6 +282,10 @@ impl Default for Config {
             stt: "openai:gpt-4o-mini-transcribe".into(),
             stt_language: String::new(),
             stt_early: "auto".into(),
+            live_provider: "gemini-live:gemini-live-1".into(),
+            live_silence_ms: 300,
+            grounder: "gemini-computer-use:gemini-3.5-flash-lite".into(),
+            allowed_providers: Vec::new(),
             reasoning_effort: String::new(),
             coordinate_space: "auto".into(),
             max_tokens: 600,
@@ -467,6 +481,20 @@ impl Config {
                 "coordinate_space" => self.coordinate_space = string()?,
                 "codex_bin" => self.codex_bin = string()?,
                 "codex_effort" => self.codex_effort = string()?,
+                "live_provider" => self.live_provider = string()?,
+                "grounder" => self.grounder = string()?,
+                "live_silence_ms" => {
+                    self.live_silence_ms = value
+                        .as_integer()
+                        .and_then(|n| u32::try_from(n).ok())
+                        .ok_or("config 'live_silence_ms' must be an integer")?;
+                }
+                "allowed_providers" => {
+                    self.allowed_providers = value
+                        .as_array()
+                        .and_then(|a| a.iter().map(|x| x.as_str().map(str::to_string)).collect())
+                        .ok_or("config 'allowed_providers' must be a list of strings")?;
+                }
                 "max_tokens" => {
                     self.max_tokens = value
                         .as_integer()
@@ -544,11 +572,29 @@ impl Config {
             ("coordinate_space", &mut self.coordinate_space),
             ("codex_bin", &mut self.codex_bin),
             ("codex_effort", &mut self.codex_effort),
+            ("live_provider", &mut self.live_provider),
+            ("grounder", &mut self.grounder),
         ] {
             if let Some(v) = self.env.get(&format!("FREEFALL_{}", key.to_uppercase())) {
                 field.clone_from(v);
                 self.named.insert(key.into());
             }
+        }
+        if let Some(v) = self.env.get("FREEFALL_ALLOWED_PROVIDERS") {
+            self.allowed_providers = v
+                .split(',')
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+                .map(String::from)
+                .collect();
+            self.named.insert("allowed_providers".into());
+        }
+        if let Some(v) = self.env.get("FREEFALL_LIVE_SILENCE_MS") {
+            self.live_silence_ms = v
+                .trim()
+                .parse()
+                .map_err(|_| invalid("FREEFALL_LIVE_SILENCE_MS must be an integer"))?;
+            self.named.insert("live_silence_ms".into());
         }
         if let Some(v) = self.env.get("FREEFALL_MAX_TOKENS") {
             self.max_tokens = v.trim().parse().map_err(|_| {

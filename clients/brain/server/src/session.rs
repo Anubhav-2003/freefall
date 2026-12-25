@@ -96,6 +96,7 @@ pub(crate) struct State {
     /// The newest gate: it knows what is held.
     pub gate: Option<Rc<Gate>>,
     warming: Option<JoinHandle<()>>,
+    pub live: crate::live::LiveState,
 }
 
 pub(crate) struct Session {
@@ -114,6 +115,7 @@ pub(crate) struct Session {
     pub pending: RefCell<HashMap<String, oneshot::Sender<Value>>>,
     out: RefCell<Option<UnboundedSender<Message>>>,
     events: Cell<u64>,
+    media: Cell<u32>,
     event_prefix: u64,
     /// Changes when a task's job ends, however it ends.
     pub done: watch::Sender<()>,
@@ -133,6 +135,10 @@ pub(crate) struct Guard(Rc<Session>);
 
 impl Drop for Guard {
     fn drop(&mut self) {
+        let live = self.0.st.borrow_mut().live.agent.take();
+        if let Some(agent) = live {
+            agent.abort();
+        }
         let jobs = {
             let mut st = self.0.st.borrow_mut();
             st.closing = true;
@@ -228,6 +234,7 @@ impl Session {
             pending: RefCell::default(),
             out: RefCell::new(Some(out)),
             events: Cell::new(0),
+            media: Cell::new(0),
             event_prefix: random_u64(),
             done: watch::Sender::new(()),
             cfg,
@@ -256,6 +263,20 @@ impl Session {
         });
         // A client that went away is noticed by the receiving side.
         let _ = out.send(Message::Text(envelope.to_string()));
+    }
+
+    /// A message as it is (the live agent's voice).
+    pub fn send(&self, message: Message) {
+        if let Some(out) = self.out.borrow().as_ref() {
+            let _ = out.send(message);
+        }
+    }
+
+    /// The sequence number of the next media frame to the client.
+    pub fn next_media(&self) -> u32 {
+        let n = self.media.get().wrapping_add(1);
+        self.media.set(n);
+        n
     }
 
     pub fn error(&self, code: &str, message: &str) {
@@ -441,6 +462,16 @@ impl Session {
         if !ts.is_finite() || ts < 0.0 {
             return Err(Failure::Bad);
         }
+        // With Live on the microphone streams to it.
+        if kind == 2
+            && let Some(agent) = self.live_agent()
+        {
+            if payload.len() % 2 != 0 {
+                return Err(Failure::Bad);
+            }
+            agent.feed_audio(payload);
+            return Ok(());
+        }
         if kind == 2 {
             if payload.len() % 2 != 0 {
                 self.drop_audio();
@@ -566,7 +597,12 @@ impl Session {
                     self.resolve(id, Value::Bool(approved == &Value::Bool(true)));
                 }
             }
-            "computer.input.nack" => self.stop(true).await,
+            "computer.input.nack" => {
+                self.stop(true).await;
+                if d.get("scope").and_then(Value::as_str) == Some("escape") {
+                    self.live_stop(true, None).await; // Esc twice ends Live too
+                }
+            }
             "memory.set" => {
                 let text = text_field(&d, "text")?;
                 if text.chars().count() > MAX_MEMORY_CHARS {
@@ -583,18 +619,8 @@ impl Session {
             }
             "answer.insert" => self.insert_answer(d.get("text"))?,
             "draw.event" => self.draw_event(&d)?,
-            "live.start" => {
-                let spec = match d.get("provider") {
-                    None | Some(Value::Null) => "",
-                    Some(v) => v.as_str().ok_or(Failure::Bad)?,
-                };
-                self.emit(
-                    "live.state",
-                    json!({"on": false, "provider": spec.chars().take(256).collect::<String>(),
-                           "error": "Live mode is not in the native build yet"}),
-                );
-            }
-            "live.stop" => {}
+            "live.start" => self.live_start(&d).await?,
+            "live.stop" => self.live_stop(true, None).await,
             "ax.result" => self.resolve(text_field(&d, "query_id")?, Value::Object(d.clone())),
             "ax.elements" => {
                 if self.st.borrow().target_app.is_none() {
@@ -750,7 +776,7 @@ impl Session {
         }
     }
 
-    fn describe(&self, id: i64) -> Option<Value> {
+    pub fn describe(&self, id: i64) -> Option<Value> {
         let task = self.tasks.get(id)?;
         let st = self.st.borrow();
         Some(json!({
@@ -869,6 +895,7 @@ impl Session {
     }
 
     pub async fn stop(self: &Rc<Self>, notify: bool) {
+        let tools = self.live_cancel();
         let (running, list_job, job) = {
             let mut st = self.st.borrow_mut();
             st.stopping = true;
@@ -910,6 +937,7 @@ impl Session {
             self.st.borrow_mut().stopped.insert(id);
             self.tasks.done(id);
         }
+        Session::live_wait(tools).await;
         self.st.borrow_mut().stopping = false;
         if notify {
             self.label("Paused");
@@ -929,6 +957,7 @@ impl Session {
             job.abort();
         }
         self.stop(false).await;
+        self.live_stop(false, None).await;
     }
 }
 

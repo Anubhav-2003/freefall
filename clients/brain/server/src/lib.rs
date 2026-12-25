@@ -11,6 +11,7 @@ mod config;
 mod hub;
 mod imaging;
 mod instant;
+mod live;
 mod run;
 mod session;
 mod sink;

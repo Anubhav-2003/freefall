@@ -15,6 +15,7 @@ freefall-voice.workspace = true
 freefall-safety.workspace = true
 freefall-gate.workspace = true
 freefall-lines.workspace = true
+freefall-live.workspace = true
 freefall-protocol.workspace = true
 tokio.workspace = true
 serde.workspace = true

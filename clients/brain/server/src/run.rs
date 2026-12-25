@@ -218,7 +218,7 @@ fn failure_note(result: &RunResult, message: &str, secrets: &freefall_providers:
 }
 
 impl Session {
-    fn platform(&self) -> Platform {
+    pub fn platform(&self) -> Platform {
         self.st.borrow().platform.unwrap_or_else(Platform::host)
     }
 
@@ -280,7 +280,10 @@ impl Session {
     }
 
     pub fn idle(&self) -> Result<(), Failure> {
-        (!self.job_busy() && !self.listing()).then_some(()).ok_or(Failure::Bad)
+        let acting = self.st.borrow().live.acting;
+        (!self.job_busy() && !self.listing() && !acting)
+            .then_some(())
+            .ok_or(Failure::Bad)
     }
 
     /// The app input goes to: the target, else the one reported in front.
@@ -446,6 +449,11 @@ impl Session {
             );
         }
         Ok(Brain { engine, events, mode })
+    }
+
+    /// An engine for lines the caller wrote: it calls no planner.
+    pub fn direct_engine(self: &Rc<Self>) -> Result<Rc<Engine>, Failure> {
+        Ok(self.brain(false, Some(Rc::new(NoModel)))?.engine)
     }
 
     /// A request typed or said by the user (`user`), or a History replay.
@@ -829,7 +837,10 @@ impl Session {
 
     fn spawn_list(self: &Rc<Self>) {
         let session = self.clone();
-        let job = tokio::task::spawn_local(async move { session.run_list().await });
+        let job = tokio::task::spawn_local(async move {
+            let _ending = session.ending();
+            session.clone().run_list().await;
+        });
         self.st.borrow_mut().list_job = Some(job);
     }
 
