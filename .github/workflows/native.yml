@@ -40,6 +40,7 @@ jobs:
       - name: Test
         run: cargo test --locked --target ${{ matrix.target }} -p freefall-pixel -p freefall-brain-api -p freefall-providers -p freefall-safety -p freefall-engine -p freefall-server -p freefall-client-core -p freefall-native
       - name: Build
+        if: ${{ !cancelled() }}
         run: cargo build --locked --release --target ${{ matrix.target }} -p freefall-native
       - name: Pixel benchmark
         run: cargo run --locked --release --target ${{ matrix.target }} -p freefall-pixel --example bench
