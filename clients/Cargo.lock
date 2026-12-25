@@ -637,11 +637,13 @@ name = "freefall-native"
 version = "0.3.1"
 dependencies = [
  "freefall-client-core",
+ "freefall-engine",
  "freefall-linux",
  "freefall-macos",
  "freefall-providers",
  "freefall-server",
  "freefall-windows",
+ "serde_json",
  "tokio",
 ]
 

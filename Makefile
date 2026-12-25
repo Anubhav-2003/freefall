@@ -2,13 +2,14 @@
 PY := .venv/bin/python
 CLI := $(PY) -m freefall.cli
 
-.PHONY: app app-debug app-stable app-adhoc forget-signing brain-only open brain doctor demo dmg dmg-check test test-python test-swift clean help
+.PHONY: app app-debug app-stable app-adhoc app-native forget-signing brain-only open brain doctor demo dmg dmg-check test test-python test-swift clean help
 
 help:
 	@echo "make app         Python brain + Freefall.app in one go (scripts/install.sh), signed with a"
 	@echo "                 stable identity so rebuilds keep macOS permissions (the build says which)"
 	@echo "make app-debug   same, with a faster debug build of the app"
 	@echo "make app-adhoc   same as make app, ad-hoc signed (permissions drop on each rebuild)"
+	@echo "make app-native    Freefall.app with the Rust brain and no Python, ad-hoc signed, for this Mac"
 	@echo "make forget-signing  delete the local signing identity make app created (its own keychain)"
 	@echo "make open        open app/build/Freefall.app"
 	@echo "make doctor      check permissions, keys and models, with fixes in plain words"
@@ -37,6 +38,12 @@ app-stable: app
 
 app-adhoc:
 	FREEFALL_SIGNING=adhoc scripts/install.sh
+
+# The native brain (clients/native) inside the app. No Python is used or bundled.
+NATIVE_TARGET := $(if $(CARGO_TARGET_DIR),$(CARGO_TARGET_DIR),$(CURDIR)/clients/target)
+app-native:
+	cargo build --locked --release --manifest-path clients/Cargo.toml -p freefall-native
+	FREEFALL_SIGNING=adhoc FREEFALL_NATIVE_BIN="$(NATIVE_TARGET)/release/freefall" app/scripts/bundle.sh
 
 # Removes only what app/scripts/local-identity.sh made. macOS then asks for
 # the permissions again after the next build.

@@ -34,13 +34,17 @@ public enum ModelChoice {
     }
 
     /// The offer for the selected provider, nil when it can already work.
-    /// A Codex CLI signed in with ChatGPT comes first (no key to paste), then
+    /// GG Login or a Codex CLI signed in with ChatGPT comes first (no key to paste), then
     /// a provider whose key is already saved, then Settings.
-    public static func offer(provider name: String, chatgpt: ChatGPTPlan.SignIn,
+    public static func offer(provider name: String, chatgpt: ChatGPTPlan.SignIn, ggLogin: Bool = false,
                              keySaved: (String) -> Bool) -> Offer? {
         guard needsRealModel(provider: name, keySaved: keySaved) else { return nil }
         let p = BrainLaunch.provider(named: name)
         let why = p.scripted ? demoNotice : "\(p.name) needs a key before it can work."
+        if ggLogin {
+            return Offer(provider: GGLogin.providerName, title: "Use my ChatGPT plan",
+                         note: why + " You are signed in to ChatGPT through GG Login, so Freefall can use that plan with no API key.")
+        }
         if chatgpt.usable {
             return Offer(provider: ChatGPTPlan.providerName, title: "Use my ChatGPT plan",
                          note: why + " You are signed in to ChatGPT in the Codex CLI, so Freefall can use that plan with no API key.")
@@ -92,7 +96,8 @@ public enum ModelChoice {
     /// The model a new user starts on (same rule as first_model.pick):
     /// 1. Providers with a key whose benchmark best overall passed every
     ///    safety check, cheapest per task first.
-    /// 2. The ChatGPT plan, when the Codex CLI is signed in with ChatGPT.
+    /// 2. The ChatGPT plan: GG Login when it is signed in with ChatGPT, else
+    ///    the Codex CLI when that is (as `freefall login` picks).
     /// 3. Any other provider with a key, in the Settings order, unless its
     ///    model failed a safety check in the benchmark (a Gemini key alone
     ///    never makes Gemini 3.1 Flash Lite the default).
@@ -101,7 +106,7 @@ public enum ModelChoice {
     /// The disclosure names the chosen provider's company before anything is
     /// sent (AppState.connect waits for that consent).
     public static func firstWorking(keySaved: (String) -> Bool, chatgpt: ChatGPTPlan.SignIn,
-                                    ollamaModels: [String], picks: ModelPicks = .shared) -> (provider: String, model: String) {
+                                    ggLogin: Bool = false, ollamaModels: [String], picks: ModelPicks = .shared) -> (provider: String, model: String) {
         let keyed = keyedProviders
         let measured = picks.measuredSafeOrder(vendors: keyed.map(\.vendor))
         for vendor in measured {
@@ -109,6 +114,7 @@ public enum ModelChoice {
                 return (p.name, preselectedModel(provider: p.name, picks: picks))
             }
         }
+        if ggLogin { return (GGLogin.providerName, BrainLaunch.provider(named: GGLogin.providerName).defaultModel) }
         if chatgpt.usable { return (ChatGPTPlan.providerName, BrainLaunch.provider(named: ChatGPTPlan.providerName).defaultModel) }
         for p in keyed where !measured.contains(p.vendor) {
             let model = preselectedModel(provider: p.name, picks: picks)
@@ -122,7 +128,7 @@ public enum ModelChoice {
     /// checks (Codex sign-in, Ollama's list) answer: anything below the ChatGPT plan.
     public static func mayImprove(provider name: String, picks: ModelPicks = .shared) -> Bool {
         let vendor = BrainLaunch.provider(named: name).vendor
-        if name == ChatGPTPlan.providerName { return false }
+        if name == ChatGPTPlan.providerName || name == GGLogin.providerName { return false }
         return !picks.measuredSafeOrder(vendors: keyedProviders.map(\.vendor)).contains(vendor)
     }
 

@@ -23,18 +23,19 @@ extension AppState {
         let fromKeys = ModelChoice.firstWorking(keySaved: keyIsSaved, chatgpt: .unchecked, ollamaModels: [])
         applyFirstModel(fromKeys)
         guard ModelChoice.mayImprove(provider: provider) else { done(); return }
-        // Both checks call back on the main queue; the pick runs after the second.
-        var remaining = 2
+        // The checks call back on the main queue; the pick runs after the last.
+        var remaining = 3
         var pulled: [String] = []
         let finish = { [weak self] in
             remaining -= 1
             guard remaining == 0, let self else { return }
             if self.providerPickedForMe {  // the user may have chosen meanwhile
                 self.applyFirstModel(ModelChoice.firstWorking(keySaved: self.keyIsSaved, chatgpt: self.chatgptSignIn,
-                                                              ollamaModels: pulled))
+                                                              ggLogin: self.ggLoginSignedIn, ollamaModels: pulled))
             }
             done()
         }
+        checkGGLogin { finish() }
         checkCodexSignIn { finish() }
         listOllamaModels { models in
             pulled = models

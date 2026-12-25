@@ -421,6 +421,16 @@ final class AppState: ObservableObject {
     }
     /// "Sign in with ChatGPT": where `codex login` stands.
     @Published var chatgptSigningIn: ChatGPTPlan.SignInProgress = .idle
+    /// The bundle carries the native brain (`make app-native`).
+    var nativeBuild = BrainLaunch.isNativeBuild()
+    /// GG Login's sign-in, and what its button last said.
+    @Published var ggLoginSignedIn = false
+    @Published var ggLoginSigningIn: GGLogin.SignIn = .idle
+    var cancelGGLoginSignIn: (() -> Void)?
+    /// GG Login's health check into `ggLoginSignedIn`; replaced in tests.
+    lazy var checkGGLogin: (@escaping () -> Void) -> Void = { [unowned self] done in
+        self.readGGLogin(then: done)
+    }
     var cancelChatGPTSignIn: (() -> Void)?
     /// Runs `codex login`; replaced in tests (no process, no browser). Calls
     /// `page` with a sign-in link it printed and `done(exit code, timed out)`

@@ -5,7 +5,7 @@
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
-use freefall_providers::codex_cli::{SignIn, find_codex};
+use freefall_providers::codex_cli::{SignIn, find_codex, find_tool};
 use freefall_providers::{Config, GgLogin, GgLoginStatus, split_spec};
 
 use crate::{models, runtime};
@@ -20,7 +20,7 @@ pub fn run() -> Result<(), String> {
         let gg = GgLogin::new(&cfg).map_err(|e| e.to_string())?;
         let mut status = match gg.status().await {
             Some(s) => s,
-            None => start(&gg).await?,
+            None => start(&gg, &cfg).await?,
         };
         if !status.can_ask {
             return Err(format!(
@@ -55,8 +55,25 @@ pub fn run() -> Result<(), String> {
     })
 }
 
+/// Start GG Login unless it already runs: the brain an app started plans with
+/// it after a restart of the computer too.
+pub(crate) async fn ensure_running(cfg: &Config) -> Result<(), String> {
+    let gg = GgLogin::new(cfg).map_err(|e| e.to_string())?;
+    if gg.status().await.is_none() {
+        start(&gg, cfg).await?;
+    }
+    Ok(())
+}
+
+/// GG Login gets no key: it needs none, and it outlives Freefall.
+fn is_secret(name: &str) -> bool {
+    let name = name.to_ascii_uppercase();
+    name.ends_with("_API_KEY") || name.starts_with("FREEFALL_")
+}
+
 /// Start GG Login in the background and wait until it answers.
-async fn start(gg: &GgLogin) -> Result<GgLoginStatus, String> {
+async fn start(gg: &GgLogin, cfg: &Config) -> Result<GgLoginStatus, String> {
+    let no_node = || format!("GG Login needs Node.js 18 or later (nodejs.org). With it installed, run: {START}");
     println!("Starting GG Login ({START})...");
     let mut words = START.split(' ');
     let program = words.next().unwrap_or("npx");
@@ -65,8 +82,14 @@ async fn start(gg: &GgLogin) -> Result<GgLoginStatus, String> {
         c.args(["/C", program]);
         c
     } else {
-        Command::new(program)
+        let (path, dirs) = find_tool(program, &cfg.env).ok_or_else(no_node)?;
+        let mut c = Command::new(path);
+        c.env("PATH", dirs);
+        c
     };
+    for name in cfg.env.keys().filter(|k| is_secret(k)) {
+        command.env_remove(name);
+    }
     command
         .args(words)
         .stdin(Stdio::null())
@@ -75,9 +98,7 @@ async fn start(gg: &GgLogin) -> Result<GgLoginStatus, String> {
     // It outlives this command, and Ctrl+C in this terminal.
     #[cfg(unix)]
     std::os::unix::process::CommandExt::process_group(&mut command, 0);
-    let mut child = command
-        .spawn()
-        .map_err(|_| format!("GG Login needs Node.js 18 or later (nodejs.org). With it installed, run: {START}"))?;
+    let mut child = command.spawn().map_err(|_| no_node())?;
     let until = Instant::now() + Duration::from_secs(90);
     while Instant::now() < until {
         if let Some(status) = gg.status().await {
