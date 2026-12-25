@@ -173,6 +173,9 @@ final class AppState: ObservableObject {
         set { defaults.set(newValue, forKey: "providerPickedForMe") }
     }
     var pickingFirstModel = false
+    /// What the ChatGPT plan offers (`loadPlanModels`).
+    @Published var planModels: [PlanModel] = []
+    @Published var loadingPlanModels = false
     @Published var driveConsent: Bool { didSet { defaults.set(driveConsent, forKey: "driveConsent"); if !driveConsent && mode == .drive { mode = .background } } }
     /// Ask before sending, deleting, paying or entering credentials (default
     /// on). Off: Freefall asks only before quitting an app or closing a window

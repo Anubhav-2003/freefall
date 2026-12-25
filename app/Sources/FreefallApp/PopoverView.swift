@@ -44,6 +44,16 @@ struct PopoverView: View {
             if let note = state.updateNote {
                 updateNotice(note).padding(.horizontal, 14).padding(.top, 6)
             }
+            HStack(spacing: 6) {
+                Text("Model").font(T.callout).foregroundStyle(P.ink3)
+                if state.onChatGPTPlan {
+                    PlanModelMenu(state: state)
+                } else {
+                    Button(state.modelTitle) { openSettings() }.buttonStyle(LinkButton())
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 14).padding(.top, 10)
             mode.padding(.horizontal, 14).padding(.top, 10).padding(.bottom, 12)
             if maximumHeight != nil {
                 // Its natural height until the screen runs out; then only the

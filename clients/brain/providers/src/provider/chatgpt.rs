@@ -375,6 +375,69 @@ impl Drop for Unproven {
     }
 }
 
+/// An empty thread opened ahead of the step that will use it: a new thread
+/// takes seconds to connect, and each step has one of its own.
+struct Spare {
+    client: Arc<Client>,
+    /// What it was opened with: a step takes only a thread just like its own.
+    thread: Value,
+    id: String,
+    opened: Instant,
+}
+
+static SPARES: Mutex<Vec<Spare>> = Mutex::new(Vec::new());
+const SPARE_LIFE: Duration = Duration::from_secs(600);
+
+fn take_spare(client: &Arc<Client>, thread: &Value) -> Option<String> {
+    let mut spares = lock(&SPARES);
+    spares.retain(|s| s.opened.elapsed() < SPARE_LIFE && !s.client.is_closed());
+    let at = spares
+        .iter()
+        .position(|s| Arc::ptr_eq(&s.client, client) && s.thread == *thread)?;
+    Some(spares.swap_remove(at).id)
+}
+
+async fn open_thread(client: &Client, thread: &Value) -> Result<String, ProviderError> {
+    let started = client.request("thread/start", thread.clone(), 60).await?;
+    match started["thread"]["id"].as_str() {
+        Some(id) if !id.is_empty() => Ok(id.into()),
+        _ => fail("Codex thread/start returned no thread id"),
+    }
+}
+
+/// Have one spare like `thread`. A failure is left for the step to report.
+async fn keep_spare(client: Arc<Client>, thread: Value) {
+    let like = |s: &Spare| Arc::ptr_eq(&s.client, &client) && s.thread == thread;
+    if lock(&SPARES).iter().any(like) {
+        return;
+    }
+    if let Ok(id) = open_thread(&client, &thread).await {
+        let mut spares = lock(&SPARES);
+        // The prompt has a few forms (with and without the element table).
+        if spares.len() >= 4 {
+            spares.remove(0);
+        }
+        spares.push(Spare {
+            client,
+            thread,
+            id,
+            opened: Instant::now(),
+        });
+    }
+}
+
+/// A model a ChatGPT plan offers.
+pub struct PlanModel {
+    pub id: String,
+    pub name: String,
+    pub about: String,
+}
+
+/// The models of the signed-in ChatGPT plan that can see a screen.
+pub async fn plan_models(cfg: &Config) -> Result<Vec<PlanModel>, ProviderError> {
+    ChatGpt::new("default", cfg).list().await
+}
+
 #[derive(Clone)]
 pub(super) struct ChatGpt {
     name: String,
@@ -398,6 +461,30 @@ impl ChatGpt {
             workdir: home.join(".freefall/chatgpt-workdir"),
             limit: TURN_LIMIT,
         }
+    }
+
+    /// The plan's models that see images, as (id, name, what it is for).
+    async fn list(&self) -> Result<Vec<PlanModel>, ProviderError> {
+        let client = self.client().await?;
+        let list = client.request("model/list", json!({}), 15).await?;
+        let of = |m: &Value, k: &str| m[k].as_str().unwrap_or("").to_string();
+        let sees = |m: &&Value| {
+            m["hidden"] != true
+                && m["inputModalities"]
+                    .as_array()
+                    .is_some_and(|k| k.iter().any(|k| k == "image"))
+        };
+        Ok(list["data"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(sees)
+            .map(|m| PlanModel {
+                id: of(m, "id"),
+                name: of(m, "displayName"),
+                about: of(m, "description"),
+            })
+            .collect())
     }
 
     async fn client(&self) -> Result<Arc<Client>, ProviderError> {
@@ -441,11 +528,10 @@ impl ChatGpt {
         if !self.model.is_empty() {
             thread["model"] = self.model.as_str().into();
         }
-        let started = client.request("thread/start", thread, 60).await?;
-        let id = started["thread"]["id"].as_str().unwrap_or("").to_string();
-        if id.is_empty() {
-            return fail("Codex thread/start returned no thread id");
-        }
+        let id = match take_spare(&client, &thread) {
+            Some(id) => id,
+            None => open_thread(&client, &thread).await?,
+        };
         let (tx, mut queue) = mpsc::unbounded_channel();
         lock(&client.threads).insert(id.clone(), tx);
         let mut turn = Turn {
@@ -468,6 +554,8 @@ impl ChatGpt {
         };
         turn.id = reply["turn"]["id"].as_str().map(str::to_string);
         sink.mark(|t| t.headers_at = Some(Instant::now()));
+        // The next step's thread connects while this one is answered.
+        tokio::spawn(keep_spare(client.clone(), thread));
         let mut seen: HashSet<String> = HashSet::new();
         let mut text = String::new();
         let mut any = false;

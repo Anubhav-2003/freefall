@@ -14,7 +14,7 @@ use std::sync::LazyLock;
 use freefall_brain_api::{Provider, Space};
 use freefall_pycompat::re::PyRe;
 
-pub use chatgpt::ChatGptSpeech;
+pub use chatgpt::{ChatGptSpeech, PlanModel, plan_models};
 pub use fake::FakeProvider;
 pub use gg_login::{GgLogin, Status as GgLoginStatus};
 

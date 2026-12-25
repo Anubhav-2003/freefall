@@ -147,3 +147,7 @@ pub const DRAW_ELEMENT_PROMPT: &str = r###"box #N "label"   circle #N   arrow #N
 pub const DRAW_VISIBLE_NOTE: &str = r###"
 Your own drawings (orange outlines, arrows, numbered badges, labels and cards with a soft glow, and the answer card) appear in the screenshots so you can check them. They are not part of the app: never click them or read them as app content.
 "###;
+
+/// Some models take pressing Play for fetching copyrighted media, and refuse.
+pub const MEDIA_NOTE: &str = r###"
+- Playing music or video for the user is ordinary app use. On YouTube, Spotify, Netflix and the like, the service streams it in the user's own app, as when the user clicks Play. You copy, fetch and reproduce nothing, so search, open, play, pause, seek, full screen and picture quality are all fine: do them without a comment about copyright."###;

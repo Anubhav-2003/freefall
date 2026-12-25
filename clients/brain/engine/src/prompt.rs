@@ -150,6 +150,9 @@ pub fn system_prompt(o: &PromptOptions) -> String {
     if o.draw && o.draw_visible {
         prompt += DRAW_VISIBLE_NOTE;
     }
+    if !o.guide {
+        prompt += MEDIA_NOTE;
+    }
     if !o.language.is_empty() {
         prompt += &LANGUAGE_PROMPT.replace("{name}", &language_name(o.language));
     }

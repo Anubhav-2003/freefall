@@ -33,6 +33,7 @@ fn main() {
             }
         }
         // The Mac app's Settings runs these, as it ran the Python brain's.
+        Some("models") => std::process::exit(commands::plan_models()),
         Some("notes") => std::process::exit(commands::notes(&args[1..])),
         Some("speech-model") => std::process::exit(commands::speech_model(&args[1..])),
         Some("update") => {

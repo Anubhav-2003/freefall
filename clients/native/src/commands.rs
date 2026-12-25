@@ -104,3 +104,24 @@ mod tests {
         let _ = std::fs::remove_dir_all(dir);
     }
 }
+
+/// `freefall models`: what the signed-in ChatGPT plan offers, as JSON.
+pub fn plan_models() -> i32 {
+    let found = crate::models(|_| {}).and_then(|cfg| {
+        crate::runtime()?.block_on(async { freefall_providers::plan_models(&cfg).await.map_err(|e| e.message) })
+    });
+    match found {
+        Ok(models) => {
+            let list: Vec<_> = models
+                .iter()
+                .map(|m| serde_json::json!({"id": m.id, "name": m.name, "about": m.about}))
+                .collect();
+            println!("{}", serde_json::Value::from(list));
+            0
+        }
+        Err(e) => {
+            eprintln!("{e}");
+            1
+        }
+    }
+}

@@ -25,3 +25,4 @@ pub use http::Http;
 pub use provider::{
     ChatGptSpeech, FakeProvider, GgLogin, GgLoginStatus, coordinate_space, get_provider, model_space, spec_problem,
 };
+pub use provider::{PlanModel, plan_models};

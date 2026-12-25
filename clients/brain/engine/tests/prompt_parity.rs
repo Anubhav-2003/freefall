@@ -50,6 +50,8 @@ fn system_prompts_match_python() {
             draw: flag(c, "draw"),
             draw_visible: flag(c, "draw_visible"),
         });
+        // The one passage Python's prompt does not have.
+        let prompt = prompt.replace(freefall_engine::prompt_text::MEDIA_NOTE, "");
         assert_eq!(prompt.chars().count() as u64, c["len"].as_u64().unwrap(), "{c}");
         assert_eq!(fnv(&prompt), text(c, "hash"), "{c}");
     }

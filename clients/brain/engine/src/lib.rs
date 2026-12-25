@@ -17,7 +17,7 @@ mod first_press;
 mod frames;
 mod guard;
 pub mod prompt;
-mod prompt_text;
+pub mod prompt_text;
 mod refusal;
 mod repeat;
 mod run;
