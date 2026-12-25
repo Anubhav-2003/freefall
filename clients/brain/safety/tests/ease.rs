@@ -9,6 +9,10 @@ use freefall_safety::{Gate, GateConfig, Plan, TypedLine};
 use serde_json::{Value, json};
 
 fn action(ease: bool, line: &str, task: &str, el: Option<Value>, blind: &str) -> Action {
+    decide(ease, true, line, task, el, blind)
+}
+
+fn decide(ease: bool, confirmations: bool, line: &str, task: &str, el: Option<Value>, blind: &str) -> Action {
     let cfg = GateConfig {
         platform: Platform::Macos,
         threshold: 0.5,
@@ -16,7 +20,7 @@ fn action(ease: bool, line: &str, task: &str, el: Option<Value>, blind: &str) ->
         mode: "mutating".into(),
         levels: 5,
         live: true,
-        confirmations: true,
+        confirmations,
         fast_path: true,
         ease,
         confirm: None,
@@ -92,4 +96,26 @@ fn what_matters_still_asks() {
         action(true, "type \"sudo rm -rf /\"", "tidy up", None, ""),
         Action::Deny
     );
+}
+
+#[test]
+fn on_its_own_it_never_asks() {
+    let button = |t: &str| Some(json!({"role": "AXButton", "title": t, "x": 1, "y": 1, "w": 9, "h": 9}));
+    let secure = Some(json!({"role": "AXTextField", "subrole": "AXSecureTextField", "title": "Password"}));
+    let unread = "the element table for this frame could not be read";
+    let go = |line: &str, el, blind| decide(true, false, line, "send Ann the file, then delete it", el, blind);
+    for (line, el, blind) in [
+        ("click 5 5", button("Send"), ""),
+        ("click 5 5", button("Delete"), ""),
+        ("click 5 5", None, unread),
+        ("press return", None, "the focused element is unknown"),
+        ("press cmd+w", None, ""),
+        ("press cmd+q", None, ""),
+        ("type \"hello\\nworld\\n\"", None, ""),
+    ] {
+        assert_eq!(go(line, el, blind), Action::Allow, "{line} {blind}");
+    }
+    assert_eq!(go("type \"hunter2\"", secure, ""), Action::Allow);
+    assert_eq!(go("click 5 5", button("Pay now"), ""), Action::Allow);
+    assert_eq!(go("type \"sudo rm -rf /\"", None, ""), Action::Deny);
 }

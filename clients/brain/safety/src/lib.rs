@@ -446,6 +446,12 @@ impl Gate {
             .unwrap_or_default()
     }
 
+    /// The user let Freefall act on its own: the model decides, and no rule
+    /// here asks. What is never allowed stays refused.
+    pub fn on_its_own(&self) -> bool {
+        self.cfg.ease && !self.cfg.confirmations
+    }
+
     /// Why the action asks even with confirmations off, or "".
     pub fn always_ask(cmd: &Command, under: &str, targets: &[Value], context: &str, screen: &[Value]) -> String {
         let verb = cmd.verb.as_str();
@@ -626,6 +632,10 @@ impl Gate {
             && v.action == Action::Deny
         {
             return v.clone();
+        }
+        // The model saw the screen and chose this for what the user asked.
+        if self.on_its_own() {
+            return verdict(Action::Allow, "");
         }
         let always = Gate::always_ask(cmd, &plan.under, &plan.targets, context, &plan.screen);
         if !always.is_empty() {
@@ -857,6 +867,9 @@ impl Gate {
                     "a key or mouse button is held (fast path withdrawn)",
                 )
             };
+        }
+        if v.action == Action::Confirm && self.on_its_own() {
+            return rescored(&v, Action::Allow, format!("{} (acts on its own)", v.reason));
         }
         if v.action == Action::Confirm && !self.cfg.confirmations && !v.force {
             if let Some(closes) = self.closes(cmd) {

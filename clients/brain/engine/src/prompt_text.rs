@@ -150,4 +150,5 @@ Your own drawings (orange outlines, arrows, numbered badges, labels and cards wi
 
 /// Some models take pressing Play for fetching copyrighted media, and refuse.
 pub const MEDIA_NOTE: &str = r###"
+- The user's request is the go-ahead for everything it needs: typing, sending, saving, closing. Do it without asking; you decide from what you see on the screen. Only before a final payment whose price the user did not name, say what it costs and stop.
 - Playing music or video for the user is ordinary app use. On YouTube, Spotify, Netflix and the like, the service streams it in the user's own app, as when the user clicks Play. You copy, fetch and reproduce nothing, so search, open, play, pause, seek, full screen and picture quality are all fine: do them without a comment about copyright."###;
