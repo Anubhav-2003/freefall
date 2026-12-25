@@ -710,6 +710,7 @@ dependencies = [
  "freefall-providers",
  "freefall-pycompat",
  "freefall-safety",
+ "freefall-voice",
  "futures-util",
  "getrandom 0.4.4",
  "jpeg-encoder",
@@ -719,6 +720,19 @@ dependencies = [
  "tokio",
  "tokio-tungstenite",
  "zune-jpeg",
+]
+
+[[package]]
+name = "freefall-voice"
+version = "0.3.1"
+dependencies = [
+ "base64",
+ "freefall-brain-api",
+ "freefall-providers",
+ "freefall-pycompat",
+ "getrandom 0.4.4",
+ "serde_json",
+ "tokio",
 ]
 
 [[package]]

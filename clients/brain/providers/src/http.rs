@@ -116,11 +116,13 @@ pub(crate) fn client(cfg: &Config) -> Client {
         .clone()
 }
 
-/// What every request of one adapter shares.
+/// What every request of one adapter shares. Public for speech-to-text
+/// (`brain/voice`), which posts with the same client, proxy rules and
+/// redaction.
 #[derive(Clone)]
-pub(crate) struct Http {
-    pub client: Client,
-    pub secrets: Arc<Secrets>,
+pub struct Http {
+    pub(crate) client: Client,
+    pub(crate) secrets: Arc<Secrets>,
 }
 
 fn host_of(url: &str) -> String {
@@ -318,7 +320,7 @@ impl Http {
     }
 
     /// POST and hand out the SSE `data:` lines of a successful reply.
-    pub async fn sse(
+    pub(crate) async fn sse(
         &self,
         url: &str,
         headers: &[(&'static str, String)],

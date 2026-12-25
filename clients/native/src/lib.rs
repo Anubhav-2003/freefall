@@ -33,12 +33,16 @@ pub fn models(change: impl FnOnce(&mut Models)) -> Result<Models, String> {
     Ok(models)
 }
 
-/// The safety check sees the screen. It uses a hosted model only when the
-/// user named one, never because a key or a default happens to allow it
-/// (`serve --only-named-hosted` of the Python brain).
+/// The safety check sees the screen and speech-to-text hears the user. Each
+/// uses a hosted service only when the user named one, never because a key or
+/// a default happens to allow it (`serve --only-named-hosted` of the Python
+/// brain).
 fn only_named_hosted(m: &mut Models) {
     if !m.named.contains("decider") && !m.is_local(true, &m.decider) {
         m.decider = "local".into();
+    }
+    if !m.named.contains("stt") && !m.stt_is_local(&m.stt) {
+        m.stt = "off".into();
     }
 }
 
@@ -148,6 +152,7 @@ mod tests {
         assert_ne!(m.decider, "local", "the default is hosted");
         only_named_hosted(&mut m);
         assert_eq!(m.decider, "local");
+        assert_eq!(m.stt, "off");
 
         let mut m = Models::default();
         m.named.insert("decider".into());

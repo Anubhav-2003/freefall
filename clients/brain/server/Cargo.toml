@@ -11,6 +11,7 @@ publish.workspace = true
 freefall-brain-api.workspace = true
 freefall-engine.workspace = true
 freefall-providers.workspace = true
+freefall-voice.workspace = true
 freefall-safety.workspace = true
 freefall-gate.workspace = true
 freefall-lines.workspace = true

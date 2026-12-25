@@ -22,7 +22,6 @@ use crate::config::Config;
 use crate::run::{Failure, List};
 use crate::{HEADER, Message, imaging, utterance};
 
-const MAX_TALK_S: usize = 120;
 const MAX_MEMORY_CHARS: usize = 2000;
 const MAX_TYPE_CHARS: usize = 2000;
 const MODES: [&str; 4] = ["dry-run", "background", "drive", "guide"];
@@ -65,8 +64,7 @@ pub(crate) struct State {
     pub fresh_after: Option<f64>,
     /// Kind, size and dimensions of the last JPEG, for exact heartbeats.
     validated: Option<(Arc<[u8]>, u32, u32)>,
-    audio: usize,
-    audio_overflow: bool,
+    pub mic: crate::audio::Mic,
     pub label: String,
     pub memory: String,
     /// (time, mode, request, result, from_user)
@@ -142,6 +140,7 @@ impl Drop for Guard {
             st.planning = None;
             st.last_planned = None;
             st.list = None;
+            st.mic.stop();
             [st.job.take(), st.list_job.take(), st.warming.take()]
         };
         for job in jobs.into_iter().flatten() {
@@ -161,7 +160,7 @@ impl Drop for Waiting<'_> {
     }
 }
 
-fn point(v: Option<&Value>) -> Option<(f64, f64)> {
+pub(crate) fn point(v: Option<&Value>) -> Option<(f64, f64)> {
     let v = v?.as_object()?;
     let (x, y) = (v.get("x")?.as_f64()?, v.get("y")?.as_f64()?);
     (x.is_finite() && y.is_finite()).then_some((x, y))
@@ -447,23 +446,7 @@ impl Session {
                 self.drop_audio();
                 return Err(Failure::Bad);
             }
-            let first = {
-                let mut st = self.st.borrow_mut();
-                if st.audio_overflow {
-                    return Ok(());
-                }
-                if st.audio + payload.len() > 24_000 * 2 * MAX_TALK_S {
-                    st.audio = 0;
-                    st.audio_overflow = true;
-                    return Ok(());
-                }
-                let first = st.audio == 0;
-                st.audio += payload.len();
-                first
-            };
-            if first {
-                self.start_warming();
-            }
+            self.push_audio(&payload);
             return Ok(());
         }
         let newest = self.ring.newest();
@@ -510,53 +493,9 @@ impl Session {
         Ok(())
     }
 
-    pub fn drop_audio(&self) {
-        self.st.borrow_mut().audio = 0;
-    }
-
-    fn audio_end(&self, d: &Map<String, Value>) {
-        let (overflow, audio) = {
-            let mut st = self.st.borrow_mut();
-            let taken = (st.audio_overflow, st.audio);
-            st.audio_overflow = false;
-            st.audio = 0;
-            taken
-        };
-        if overflow {
-            self.audio_error(
-                &format!("Over {MAX_TALK_S} s. Say it in parts."),
-                &format!(
-                    "That push to talk ran past {MAX_TALK_S} s, the most Freefall transcribes at a time. Nothing was \
-                     sent. Say it in shorter parts, or type it."
-                ),
-                false,
-            );
-        } else if audio == 0 {
-            self.error("audio_empty", "No audio: hold the talk keys");
-        } else {
-            self.st.borrow_mut().request_pointer = point(d.get("pointer"));
-            // No speech-to-text in the native brain: as Python with it off.
-            // The app may transcribe on device and send the words.
-            self.audio_error(
-                "Pick a speech model in Settings > Voice.",
-                "push to talk is off: pick a speech model on this computer, or set stt",
-                true,
-            );
-        }
-    }
-
-    fn audio_error(&self, short: &str, detail: &str, fallback: bool) {
-        log(&format!("push to talk: {short} {detail}"));
-        let mut data = json!({"code": "audio", "message": short});
-        if fallback {
-            data["speech_fallback"] = true.into();
-        }
-        self.emit("error", data);
-    }
-
     /// A transcript the app made on device: a stop word stops, anything else
     /// is the user's task.
-    async fn heard(self: &Rc<Self>, text: &str) {
+    pub(crate) async fn heard(self: &Rc<Self>, text: &str) {
         let text = utterance::clean_transcript(text);
         if text.is_empty() {
             return self.error("audio", "No speech heard");
@@ -573,7 +512,7 @@ impl Session {
 
     /// Open the model server's connection while nothing waits on it. Only
     /// once the client went on past session.created.
-    fn start_warming(self: &Rc<Self>) {
+    pub(crate) fn start_warming(self: &Rc<Self>) {
         let providers = &self.cfg.providers;
         if self.require_key(&providers.provider).is_err()
             || self.st.borrow().warming.as_ref().is_some_and(|j| !j.is_finished())
@@ -933,8 +872,7 @@ impl Session {
         let (running, list_job, job) = {
             let mut st = self.st.borrow_mut();
             st.stopping = true;
-            st.audio = 0;
-            st.audio_overflow = false;
+            st.mic.stop();
             st.fresh_after = Some(self.clock.now());
             (st.running.clone(), st.list_job.take(), st.job.take())
         };

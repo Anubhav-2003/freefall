@@ -1543,7 +1543,8 @@ fn words(s: &str) -> String {
 }
 
 /// The spoken words only; "" when the transcript holds nothing but noise tags.
-pub(crate) fn clean_transcript(text: &str) -> String {
+/// The spoken words only; "" when there is nothing but noise tags.
+pub fn clean_transcript(text: &str) -> String {
     if !spoken(&sub(&TAGS, text, |_| " ".into())) {
         return String::new();
     }
@@ -1581,8 +1582,18 @@ fn stop_words(cleaned: &str) -> bool {
     known(s) || ((2..=3).contains(&parts.len()) && parts.iter().all(|p| *p == parts[0]) && known(parts[0]))
 }
 
-pub(crate) fn is_stop(text: &str) -> bool {
+/// The whole utterance is a stop word.
+pub fn is_stop(text: &str) -> bool {
     let ascii = sub(&ASCII_TAGS, text, |_| " ".into());
     let ascii = if spoken(&ascii) { words(&ascii) } else { String::new() };
     stop_words(&sub(&TAGS, &clean_transcript(text), |_| " ".into())) || stop_words(&ascii)
+}
+
+/// Quieter than this in every 30 ms window is silence: nothing is transcribed.
+pub const SILENCE_DBFS: f64 = -55.0;
+
+/// False for a recording without a single loud enough moment.
+pub fn heard_speech(pcm: &[u8], rate: u32) -> bool {
+    let step = ((rate as usize * 30 / 1000) * 2).max(2);
+    pcm.chunks(step).any(|w| crate::audio::rms_dbfs(w) > SILENCE_DBFS)
 }

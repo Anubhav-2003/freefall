@@ -6,6 +6,7 @@
 //! [`Hub::session`] runs one session over a pair of channels, so a client in
 //! the same process needs no socket; [`serve`] is the WebSocket adapter.
 
+mod audio;
 mod config;
 mod hub;
 mod imaging;
@@ -15,13 +16,12 @@ mod session;
 mod sink;
 #[rustfmt::skip]
 mod tlds;
-#[rustfmt::skip]
-mod utterance;
 mod ws;
 
 use std::sync::Arc;
 
 pub use config::Config;
+use freefall_voice::utterance;
 pub use hub::{Hub, OWNER_TOKEN_ENV, Refused, take_owner_token};
 pub use ws::{serve, serve_listener};
 
