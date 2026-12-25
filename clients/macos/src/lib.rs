@@ -23,6 +23,7 @@ pub mod geom;
 pub mod input;
 pub mod keys;
 pub mod monitor;
+pub mod open;
 pub mod pixels;
 pub mod secure;
 pub mod target;
@@ -37,9 +38,12 @@ use freefall_client_core::privacy::TargetBinding;
 use freefall_client_core::protocol::Mode;
 use freefall_client_core::runner::{self, Args, FAKE_TARGET, RunHooks};
 use freefall_client_core::session::UserMonitor;
+use freefall_linux::monitor::ChannelMonitor as StopMonitor;
+use freefall_linux::stopfile;
 
 use crate::geom::{DEFAULT_MAX_EDGE, FrameCap};
 use crate::monitor::ChannelMonitor;
+use std::path::PathBuf;
 
 pub const CLIENT_NAME: &str = concat!(
     "freefall-macos/",
@@ -57,6 +61,8 @@ pub const ACCESSIBILITY_PERMISSION: &str = "Accessibility permission is missing 
 /// The macOS client's own flag, after the shared ones in `--help`.
 pub const MAX_WIDTH_USAGE: &str =
     "       [--max-width N]  scale screenshots down to at most N px wide (default: long edge 1280)";
+/// `freefall-macos stop`, after the flags in `--help`.
+pub const STOP_USAGE: &str = "freefall-macos stop     stop the running client (or kill -USR1 <pid>)";
 /// Smallest and largest `--max-width`.
 pub const MAX_WIDTH_RANGE: std::ops::RangeInclusive<u32> = 320..=7680;
 
@@ -90,15 +96,16 @@ pub fn take_max_width(args: Vec<String>) -> Result<(Vec<String>, Option<u32>), S
 }
 
 /// Shown before the first frame: what is shared, with whom, and how to stop.
-pub fn disclosure(a: &Args, esc_twice: bool) -> String {
+pub fn disclosure(a: &Args, esc_twice: bool, stop_file: bool) -> String {
     let what = match &a.private {
         Some(name) => format!("only the windows of {name} (Private mode)"),
         None => "your full screen (display 1)".into(),
     };
-    let stop = if esc_twice {
-        "To stop everything, press Esc twice."
-    } else {
-        "Nothing can stop the agent except closing this terminal."
+    let stop = match (esc_twice, stop_file) {
+        (true, true) => "To stop everything, press Esc twice or run `freefall-macos stop`.",
+        (true, false) => "To stop everything, press Esc twice.",
+        (false, true) => "To stop everything, run `freefall-macos stop`.",
+        (false, false) => "Nothing can stop the agent except closing this terminal.",
     };
     format!(
         "Freefall is sharing {what} with the brain at {} until this run ends. {stop}",
@@ -116,40 +123,96 @@ pub struct Real {
     pub monitor_error: Option<String>,
 }
 
-/// Acting modes need a way for the user to stop the agent.
-pub fn require_monitor(mode: Mode, monitor: Option<ChannelMonitor>) -> Result<ChannelMonitor, String> {
-    match monitor {
-        Some(m) => Ok(m),
-        None if mode.posts_nothing() => Ok(ChannelMonitor::idle()),
-        None => Err(format!(
-            "{} mode needs a way to stop the agent (Esc twice), and none is available",
+/// The stops that started: the event tap and the stop file (with SIGUSR1).
+#[derive(Default)]
+pub struct Stops {
+    pub tap: Option<ChannelMonitor>,
+    pub file: Option<StopMonitor>,
+}
+
+impl Stops {
+    /// Watch the stop file and SIGUSR1; why not, when it can not be done.
+    pub fn watch_file(&mut self, path: Option<PathBuf>, signal: bool) -> Result<(), String> {
+        let path = path.ok_or("no home folder for the stop file")?;
+        let (monitor, tx) = StopMonitor::new();
+        stopfile::watch(path, signal, tx)?;
+        self.file = Some(monitor);
+        Ok(())
+    }
+
+    /// Acting modes need a way for the user to stop the agent.
+    pub fn require(&self, mode: Mode) -> Result<(), String> {
+        if mode.posts_nothing() || self.tap.is_some() || self.file.is_some() {
+            return Ok(());
+        }
+        Err(format!(
+            "{} mode needs a way to stop the agent (Esc twice or `freefall-macos stop`), and none is available",
             mode.as_str()
-        )),
+        ))
     }
 }
 
 /// The core's `UserMonitor`.
-pub fn user_monitor(mut monitor: ChannelMonitor) -> UserMonitor {
-    Box::new(move || monitor.drain())
+pub fn user_monitor(mut stops: Stops) -> UserMonitor {
+    Box::new(move || {
+        let mut out = stops.tap.as_mut().map_or_else(Vec::new, ChannelMonitor::drain);
+        out.extend(stops.file.as_mut().map_or_else(Vec::new, StopMonitor::drain));
+        out
+    })
+}
+
+/// `freefall-macos stop`: ask the running client to stop.
+pub fn stop_command(args: &[String], path: Option<PathBuf>, out: &mut dyn FnMut(String)) -> i32 {
+    if !args.is_empty() {
+        out(format!("usage: {STOP_USAGE}"));
+        return 2;
+    }
+    let done = path
+        .ok_or("no home folder for the stop file".to_string())
+        .and_then(|p| stopfile::request_stop(&p));
+    match done {
+        Ok(()) => {
+            out("stop requested".into());
+            0
+        }
+        Err(e) => {
+            out(e);
+            1
+        }
+    }
 }
 
 /// Run against the brain with the real macOS backends.
 pub fn run_real(a: &Args, cap: FrameCap, mut output: impl FnMut(String)) -> Result<(), String> {
     let real = real_backends(a.mode, a.private.as_deref(), cap)?;
-    let esc = real.monitor.is_some();
-    output(match &real.monitor_error {
-        None => "stop: press Esc twice".into(),
-        Some(why) => format!("stop: no way to stop the agent is active: {why}"),
-    });
-    let monitor = require_monitor(a.mode, real.monitor).map_err(|why| match real.monitor_error {
+    let mut stops = Stops {
+        tap: real.monitor,
+        file: None,
+    };
+    if let Err(why) = stops.watch_file(stopfile::default_path(), true) {
+        output(format!("stop: `freefall-macos stop` is not active: {why}"));
+    }
+    let (esc, file) = (stops.tap.is_some(), stops.file.is_some());
+    if esc {
+        output("stop: press Esc twice".into());
+    } else if let Some(why) = &real.monitor_error {
+        output(format!("stop: Esc twice is not active: {why}"));
+    }
+    if file {
+        output(format!(
+            "stop: or run `freefall-macos stop`, or kill -USR1 {}",
+            std::process::id()
+        ));
+    }
+    stops.require(a.mode).map_err(|why| match real.monitor_error {
         Some(cause) => format!("{why}: {cause}"),
         None => why,
     })?;
     let hooks = RunHooks {
         // Unused without --private (full screen binds nothing).
         target: real.target.unwrap_or(FAKE_TARGET),
-        user_events: user_monitor(monitor),
-        consent: Some(Gate::terminal(a.yes).sharing(disclosure(a, esc))),
+        user_events: user_monitor(stops),
+        consent: Some(Gate::terminal(a.yes).sharing(disclosure(a, esc, file))),
         owner_token: None,
     };
     runner::run_with_output(CLIENT_NAME, a, real.backends, hooks, output)
@@ -158,6 +221,9 @@ pub fn run_real(a: &Args, cap: FrameCap, mut output: impl FnMut(String)) -> Resu
 /// The binary: `--fake` runs the fake backends; otherwise the real macOS ones.
 pub fn main() -> i32 {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().map(String::as_str) == Some("stop") {
+        return stop_command(&args[1..], stopfile::default_path(), &mut |line| println!("{line}"));
+    }
     let (args, max_width) = match take_max_width(args) {
         Ok(split) => split,
         Err(e) => {
@@ -169,7 +235,7 @@ pub fn main() -> i32 {
     let a = match runner::parse_args(&args) {
         Ok(a) => a,
         Err(e) if e == runner::USAGE => {
-            println!("{e}\n{MAX_WIDTH_USAGE}");
+            println!("{e}\n{MAX_WIDTH_USAGE}\n{STOP_USAGE}");
             return 0;
         }
         Err(e) => {
@@ -265,7 +331,7 @@ mod build {
             if !CGPreflightPostEventAccess() {
                 return Err(ACCESSIBILITY_PERMISSION.into());
             }
-            Box::new(input::MacInput::new(mac::cg::CgSink::new()?))
+            Box::new(input::MacInput::new(mac::cg::CgSink::new(target)?))
         };
         // Accessibility (checked above) also allows a listen-only tap.
         let (monitor, monitor_error) = match mac::tap::start() {
@@ -310,13 +376,30 @@ mod tests {
             assert!(take_max_width(s(bad)).is_err(), "{bad:?}");
         }
         let full = runner::parse_args(&s(&["--fake"])).unwrap();
-        assert!(disclosure(&full, true).contains("full screen"));
-        assert!(disclosure(&full, false).contains("closing this terminal"));
-        // The protocol sends no platform for this name yet, which the brain reads as macOS.
-        assert!(matches!(platform_of(CLIENT_NAME), None | Some("macos")));
-        assert!(require_monitor(Mode::DryRun, None).is_ok());
-        assert!(require_monitor(Mode::Background, None).is_err());
-        assert!(user_monitor(require_monitor(Mode::Guide, None).unwrap())().is_empty());
+        assert!(disclosure(&full, true, true).contains("full screen"));
+        assert!(disclosure(&full, false, false).contains("closing this terminal"));
+        assert_eq!(platform_of(CLIENT_NAME), Some("macos"));
+        assert!(Stops::default().require(Mode::DryRun).is_ok());
+        assert!(Stops::default().require(Mode::Background).is_err());
+        assert!(user_monitor(Stops::default())().is_empty());
+    }
+
+    #[test]
+    fn the_stop_command_reaches_the_run() {
+        let dir = std::env::temp_dir().join(format!("freefall-macos-stop-{}", std::process::id()));
+        let path = dir.join(".freefall").join(stopfile::FILE);
+        let mut stops = Stops::default();
+        stops.watch_file(Some(path.clone()), false).unwrap();
+        assert!(stops.require(Mode::Drive).is_ok());
+        let mut drain = user_monitor(stops);
+        assert_eq!(stop_command(&[], Some(path), &mut |_| {}), 0);
+        let end = std::time::Instant::now() + std::time::Duration::from_secs(5);
+        while drain().is_empty() {
+            assert!(std::time::Instant::now() < end, "no stop arrived");
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+        assert_eq!(stop_command(&s(&["x"]), None, &mut |_| {}), 2);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
@@ -327,7 +410,7 @@ mod tests {
         let created = r#"{"type":"session.created","id":"e","session":"s_1","ts":1.0,"data":{"session":"s_1","brain":"freefall/0.3"}}"#;
         brain.send_text(created.into()).unwrap();
         let mut c = Client::new(ClientConfig::new(CLIENT_NAME), end, fakes::backends(None).0);
-        c.set_user_monitor(user_monitor(ChannelMonitor::idle()));
+        c.set_user_monitor(user_monitor(Stops::default()));
         c.start(std::time::Duration::from_secs(1)).unwrap();
         assert!(c.capture_once().unwrap());
     }

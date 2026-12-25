@@ -30,10 +30,11 @@ use objc2_screen_capture_kit::{
     SCWindow,
 };
 
-use super::axsys::AxRef;
+use super::axsys::{AxApps, AxRef};
 use super::cg::{IsSecureEventInputEnabled, LAST_POST, mach_absolute_time};
 use super::{MacProbe, bundle_id, display_ids, display_infos, process_path, scale, window_list};
 use crate::ax::Element;
+use crate::ax::Source;
 use crate::geom::{self, FrameCap};
 use crate::pixels;
 use crate::secure::{self, Scan};
@@ -434,6 +435,9 @@ type ScanSlot = Arc<Mutex<(Option<(u32, Instant, Scan)>, bool)>>;
 struct SecureMask {
     scans: ScanSlot,
     previous: Vec<[f64; 4]>,
+    pages: secure::Pages<AxRef>,
+    /// Turns AXManualAccessibility on for probed apps; set back on drop.
+    apps: AxApps,
 }
 
 fn scan_app(pid: u32) -> Scan {
@@ -488,8 +492,13 @@ impl SecureMask {
                 None => return Ok(Vec::new()),
             },
         };
-        let app = AxRef::application(pid);
-        let mut out = secure::focused_fields(&app)?;
+        let app = self.apps.application(pid);
+        let mut out = secure::focused_fields(&app, &mut self.pages).inspect_err(|why| {
+            if *why == secure::HOLD_HIDDEN {
+                // Ask again for its web content, whatever the app is.
+                app.set_bool("AXManualAccessibility", true);
+            }
+        })?;
         let mut cache = self.scans.lock().unwrap_or_else(|p| p.into_inner());
         match &cache.0 {
             Some((p, at, scan)) if *p == pid => {
@@ -561,6 +570,24 @@ impl MacCapture {
         })
     }
 
+    /// Private mode: once every window of the shared app has moved to
+    /// another display, that display becomes display 1.
+    fn follow(&mut self) {
+        let (Some(t), Some(&current)) = (self.private, self.order.first()) else {
+            return;
+        };
+        let windows: Vec<[f64; 4]> = window_list(true)
+            .into_iter()
+            .filter(|w| w.pid == t.pid && w.layer == 0)
+            .map(|w| w.rect)
+            .collect();
+        let displays: Vec<(u32, [f64; 4])> = display_ids().into_iter().map(|id| (id, super::bounds(id))).collect();
+        if let Some(to) = geom::moved_display(current, &displays, &windows) {
+            eprintln!("capture: the shared app moved to another display");
+            self.order.sort_by_key(|id| *id != to);
+        }
+    }
+
     fn real_id(&self, display: u32) -> Option<u32> {
         self.order.get((display as usize).checked_sub(1)?).copied()
     }
@@ -592,6 +619,7 @@ impl MacCapture {
 
 impl Capture for MacCapture {
     fn refresh(&mut self) {
+        self.follow();
         let now = display_ids();
         self.order.retain(|id| now.contains(id));
         for id in now {

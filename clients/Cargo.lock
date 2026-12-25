@@ -582,6 +582,7 @@ dependencies = [
  "block2",
  "dispatch2",
  "freefall-client-core",
+ "freefall-linux",
  "freefall-pixel",
  "jpeg-encoder",
  "objc2",
@@ -593,6 +594,7 @@ dependencies = [
  "objc2-core-video",
  "objc2-foundation",
  "objc2-screen-capture-kit",
+ "serde_json",
 ]
 
 [[package]]

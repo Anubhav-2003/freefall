@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 
 use freefall_client_core::lines::Button;
 use freefall_client_core::privacy::{ProcessProbe, TargetBinding};
+use freefall_client_core::protocol::Mode;
 use freefall_client_core::safety::EVENT_TAG;
 use objc2_core_foundation::{CFData, CFRetained, CGPoint};
 use objc2_core_graphics::{
@@ -102,17 +103,28 @@ fn current_layout() -> HashMap<String, Stroke> {
     table
 }
 
+/// Note that the agent just acted.
+pub fn mark_posted() {
+    // SAFETY: no arguments.
+    let now = unsafe { mach_absolute_time() };
+    if let Ok(mut last) = LAST_POST.lock() {
+        *last = Some((now, Instant::now()));
+    }
+}
+
 pub struct CgSink {
     source: CFRetained<CGEventSource>,
+    /// Private mode's app: the only one `open` may open.
+    shared: Option<TargetBinding>,
 }
 
 impl CgSink {
-    pub fn new() -> Result<CgSink, String> {
+    pub fn new(shared: Option<TargetBinding>) -> Result<CgSink, String> {
         let source = CGEventSource::new(CGEventSourceStateID::Private).ok_or("cannot create a CGEvent source")?;
         CGEventSource::set_user_data(Some(&source), EVENT_TAG);
         // Let our events through right after real user input.
         CGEventSource::set_local_events_suppression_interval(Some(&source), 0.0);
-        Ok(CgSink { source })
+        Ok(CgSink { source, shared })
     }
 
     fn deliver(&self, event: &CGEvent, flags: u64, route: Route) {
@@ -122,11 +134,7 @@ impl CgSink {
             Route::Hid => CGEvent::post(CGEventTapLocation::HIDEventTap, Some(event)),
             Route::Pid(pid) => CGEvent::post_to_pid(pid as i32, Some(event)),
         }
-        // SAFETY: no arguments.
-        let now = unsafe { mach_absolute_time() };
-        if let Ok(mut last) = LAST_POST.lock() {
-            *last = Some((now, Instant::now()));
-        }
+        mark_posted();
     }
 
     fn here(&self) -> CGPoint {
@@ -253,6 +261,18 @@ impl Sink for CgSink {
 
     fn process_alive(&mut self, target: TargetBinding) -> bool {
         MacProbe.start_time(target.pid) == Some(target.start_time)
+    }
+
+    fn bring_forward(&mut self, pid: u32) {
+        super::bring_forward(pid);
+    }
+
+    fn window_under(&mut self, pid: u32, x: f64, y: f64) -> Option<u32> {
+        geom::window_for(&super::window_list(true), pid, x, y)
+    }
+
+    fn open(&mut self, name: &str, mode: Mode) -> Result<serde_json::Value, String> {
+        super::open::open(name, mode, self.shared)
     }
 
     fn is_front(&mut self, pid: u32) -> bool {

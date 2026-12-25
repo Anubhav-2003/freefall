@@ -122,6 +122,34 @@ pub fn window_for(front_to_back: &[Win], pid: u32, x: f64, y: f64) -> Option<u32
         .map(|w| w.id)
 }
 
+/// The display the shared app moved to (the Swift client's `movedDisplay`):
+/// only when every normal window has left `current` and all of them fit on
+/// one other display. A hidden, straddling or split app is not a move.
+pub fn moved_display(current: u32, displays: &[(u32, [f64; 4])], windows: &[[f64; 4]]) -> Option<u32> {
+    let windows: Vec<&[f64; 4]> = windows.iter().filter(|w| w[2] >= 8.0 && w[3] >= 8.0).collect();
+    if windows.is_empty() {
+        return None;
+    }
+    let mut to = None;
+    for &(id, [x, y, w, h]) in displays {
+        if id == current
+            && windows
+                .iter()
+                .any(|r| r[0] < x + w && r[0] + r[2] > x && r[1] < y + h && r[1] + r[3] > y)
+        {
+            return None;
+        }
+        if windows
+            .iter()
+            .all(|r| r[0] >= x && r[1] >= y && r[0] + r[2] <= x + w && r[1] + r[3] <= y + h)
+            && to.replace(id).is_some()
+        {
+            return None;
+        }
+    }
+    to.filter(|id| *id != current)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -181,5 +209,16 @@ mod tests {
         assert!(!point_on_target(&list, 20, 500.0, 60.0));
         assert_eq!(window_for(&list, 20, 500.0, 0.0), Some(2));
         assert_eq!(window_for(&list, 30, 0.0, 0.0), None);
+    }
+
+    #[test]
+    fn the_shared_app_moves_only_as_a_whole() {
+        let d = [(1, [0.0, 0.0, 100.0, 100.0]), (2, [100.0, 0.0, 100.0, 100.0])];
+        let (here, there) = ([10.0, 10.0, 20.0, 20.0], [110.0, 10.0, 20.0, 20.0]);
+        assert_eq!(moved_display(1, &d, &[there]), Some(2));
+        assert_eq!(moved_display(1, &d, &[there, here]), None);
+        assert_eq!(moved_display(1, &d, &[[90.0, 0.0, 20.0, 20.0]]), None, "straddles");
+        assert_eq!(moved_display(1, &d, &[]), None);
+        assert_eq!(moved_display(2, &d, &[there]), None);
     }
 }

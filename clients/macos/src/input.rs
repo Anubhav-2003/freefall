@@ -63,10 +63,24 @@ pub trait Sink {
     fn is_front(&mut self, pid: u32) -> bool;
     /// Whether the window on top at this point is the target's.
     fn point_on_target(&mut self, pid: u32, x: f64, y: f64) -> bool;
+    /// Ask the OS to put the app in front.
+    fn bring_forward(&mut self, pid: u32);
+    /// The app's window under a point.
+    fn window_under(&mut self, pid: u32, x: f64, y: f64) -> Option<u32>;
+    /// `Input::open`.
+    fn open(&mut self, _name: &str, _mode: Mode) -> Result<serde_json::Value, String> {
+        Err("bad_command: this client cannot open apps or folders yet".into())
+    }
 }
 
 pub const USER_MODIFIER: &str = "bad_command: the user holds a modifier key";
 const DRAG_STEPS: u32 = 8;
+const KEYS_OFF_TARGET: &str = "target_not_front: the shared app is not in front; keys would reach another app";
+const PRESS_OFF_TARGET: &str = "target_not_front: the shared app did not come to the front; nothing was clicked";
+const TARGET_CHANGED: &str =
+    "target_changed: the shared app left the front while typing; stopped and released held keys";
+/// Times 20 ms: how long an app may take to come forward.
+const FRONT_TRIES: u32 = 25;
 
 pub struct MacInput<S: Sink> {
     pub sink: S,
@@ -192,6 +206,9 @@ impl<S: Sink> MacInput<S> {
                     let rest: Vec<&String> = self.held.keys().iter().filter(|k| *k != key).collect();
                     keys::flags_for(&rest)
                 };
+                if down {
+                    self.still_front(pointer_route, key_route)?;
+                }
                 let op = Op::Key {
                     code: stroke.code,
                     down,
@@ -205,18 +222,75 @@ impl<S: Sink> MacInput<S> {
             }
             PlannedEvent::Unicode { text } => {
                 for chunk in keys::unicode_chunks(text) {
-                    if let Route::Pid(pid) = key_route
-                        && pointer_route == Route::Hid
-                        && !self.sink.is_front(pid)
-                    {
-                        return Err("target_changed: the shared app left the front while typing".into());
-                    }
+                    self.still_front(pointer_route, key_route)?;
                     self.sink.post(&Op::Text(chunk), flags, key_route)?;
                 }
             }
             PlannedEvent::Sleep { ms } => self.sink.post(&Op::Sleep(*ms), flags, pointer_route)?,
         }
         self.held.apply(event);
+        Ok(())
+    }
+
+    /// Private Drive: nothing more is typed once the app has left the front.
+    fn still_front(&mut self, pointer_route: Route, key_route: Route) -> Result<(), String> {
+        match key_route {
+            Route::Pid(pid) if pointer_route == Route::Hid && !self.sink.is_front(pid) => Err(TARGET_CHANGED.into()),
+            _ => Ok(()),
+        }
+    }
+
+    /// True once the app is in front, asking for it if it is not.
+    fn comes_to_front(&mut self, pid: u32) -> Result<bool, String> {
+        if self.sink.is_front(pid) {
+            return Ok(true);
+        }
+        self.sink.bring_forward(pid);
+        for _ in 0..FRONT_TRIES {
+            if self.sink.is_front(pid) {
+                return Ok(true);
+            }
+            self.sink.post(&Op::Sleep(20), 0, Route::Hid)?;
+        }
+        Ok(false)
+    }
+
+    /// Private Drive, before anything is posted: every press and scroll is on
+    /// the shared app's window, and the app is in front (brought there once).
+    fn front_for(&mut self, events: &[PlannedEvent], pid: u32) -> Result<(), String> {
+        let (mut at, mut press) = (self.pointer, None);
+        for e in events {
+            match e {
+                PlannedEvent::MouseMove { x, y } => at = Some((*x, *y)),
+                PlannedEvent::MouseDown { .. } | PlannedEvent::Scroll { .. } => {
+                    let on = at.filter(|&(x, y)| self.sink.point_on_target(pid, x, y));
+                    let Some(point) = on else {
+                        return Err("off_target_window".into());
+                    };
+                    if matches!(e, PlannedEvent::MouseDown { .. }) {
+                        press.get_or_insert(point);
+                    }
+                }
+                _ => {}
+            }
+        }
+        // Many apps drop the click that only brings them forward.
+        if let Some((x, y)) = press
+            && !self.sink.is_front(pid)
+        {
+            let window = self.sink.window_under(pid, x, y);
+            if !self.comes_to_front(pid)? {
+                return Err(PRESS_OFF_TARGET.into());
+            }
+            if self.sink.window_under(pid, x, y) != window || !self.sink.point_on_target(pid, x, y) {
+                return Err("stale_target".into());
+            }
+        }
+        let types = |e: &PlannedEvent| matches!(e, PlannedEvent::KeyDown { .. } | PlannedEvent::Unicode { .. });
+        if events.iter().any(types) && !self.comes_to_front(pid)? {
+            let _ = self.release_all(); // keys an earlier `hold` left down
+            return Err(KEYS_OFF_TARGET.into());
+        }
         Ok(())
     }
 
@@ -270,26 +344,7 @@ impl<S: Sink> Input for MacInput<S> {
         if mode == Mode::Drive
             && let Some(t) = target
         {
-            let mut at = self.pointer;
-            for e in events {
-                match e {
-                    PlannedEvent::MouseMove { x, y } => at = Some((*x, *y)),
-                    PlannedEvent::MouseDown { .. } | PlannedEvent::Scroll { .. } => {
-                        if !at.is_some_and(|(x, y)| self.sink.point_on_target(t.pid, x, y)) {
-                            return Err("off_target_window".into());
-                        }
-                    }
-                    PlannedEvent::KeyDown { .. } | PlannedEvent::Unicode { .. }
-                        if !events.iter().any(|e| matches!(e, PlannedEvent::MouseDown { .. }))
-                            && !self.sink.is_front(t.pid) =>
-                    {
-                        return Err(
-                            "target_not_front: the shared app is not in front; keys would reach another app".into(),
-                        );
-                    }
-                    _ => {}
-                }
-            }
+            self.front_for(events, t.pid)?;
         }
         (self.last_route, self.key_route) = (route, keys_route);
         let mut clicks = 0;
@@ -300,6 +355,10 @@ impl<S: Sink> Input for MacInput<S> {
             }
         }
         Ok(via)
+    }
+
+    fn open(&mut self, name: &str, mode: Mode) -> Result<serde_json::Value, String> {
+        self.sink.open(name, mode)
     }
 
     fn held(&self) -> Vec<String> {
@@ -327,6 +386,7 @@ mod tests {
         user: u64,
         front: bool,
         fail_on_text: bool,
+        comes_forward: bool,
     }
 
     impl Sink for Fake {
@@ -351,6 +411,12 @@ mod tests {
         }
         fn point_on_target(&mut self, _pid: u32, x: f64, _y: f64) -> bool {
             x < 100.0
+        }
+        fn bring_forward(&mut self, _pid: u32) {
+            self.front |= self.comes_forward;
+        }
+        fn window_under(&mut self, _pid: u32, _x: f64, _y: f64) -> Option<u32> {
+            Some(1)
         }
     }
 
@@ -468,7 +534,7 @@ mod tests {
                 .unwrap_err()
                 .starts_with("target_not_front")
         );
-        assert!(i.sink.sent.is_empty());
+        assert!(i.sink.sent.iter().all(|s| matches!(s.0, Op::Sleep(_))));
     }
 
     #[test]
@@ -481,5 +547,25 @@ mod tests {
         assert_eq!(i.post(&ev, Mode::Drive, None), Err("boom".into()));
         assert!(i.held().is_empty());
         assert!(matches!(i.sink.sent.last().unwrap().0, Op::Key { down: false, .. }));
+    }
+
+    #[test]
+    fn private_drive_brings_the_shared_app_forward_or_refuses() {
+        let click = [
+            PlannedEvent::MouseMove { x: 1.0, y: 1.0 },
+            PlannedEvent::MouseDown { button: Button::Left },
+            PlannedEvent::MouseUp { button: Button::Left },
+        ];
+        let typed = [PlannedEvent::Unicode { text: "a".into() }];
+        let mut i = MacInput::new(Fake::default());
+        assert_eq!(i.post(&click, Mode::Drive, Some(APP)), Err(PRESS_OFF_TARGET.into()));
+        assert_eq!(i.post(&typed, Mode::Drive, Some(APP)), Err(KEYS_OFF_TARGET.into()));
+        assert!(
+            i.sink.sent.iter().all(|s| matches!(s.0, Op::Sleep(_))),
+            "nothing was posted"
+        );
+        i.sink.comes_forward = true;
+        assert_eq!(i.post(&click, Mode::Drive, Some(APP)), Ok("hid-events"));
+        assert_eq!(i.post(&typed, Mode::Drive, Some(APP)), Ok("hid-events"));
     }
 }

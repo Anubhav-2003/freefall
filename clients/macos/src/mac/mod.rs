@@ -3,6 +3,7 @@
 pub mod axsys;
 pub mod capture;
 pub mod cg;
+pub mod open;
 pub mod tap;
 
 use std::collections::HashMap;
@@ -120,6 +121,15 @@ pub fn window_list(on_screen: bool) -> Vec<Win> {
             })
         })
         .collect()
+}
+
+/// Ask macOS to bring a process to the front. Both ways: `activate` may be
+/// declined from a process that is not active itself.
+pub fn bring_forward(pid: u32) {
+    if let Some(app) = running_app(pid) {
+        app.activateWithOptions(objc2_app_kit::NSApplicationActivationOptions(0));
+    }
+    axsys::AxRef::application(pid).set_bool("AXFrontmost", true);
 }
 
 /// Active displays, main first. The session's display ids are 1-based places

@@ -10,6 +10,9 @@ publish.workspace = true
 [dependencies]
 freefall-client-core.workspace = true
 freefall-pixel.workspace = true
+# For the stop file (`freefall-macos stop`), the same code as the Linux client.
+freefall-linux = { path = "../linux" }
+serde_json.workspace = true
 jpeg-encoder = { version = "=0.6.1", features = ["simd"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]

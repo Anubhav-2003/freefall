@@ -7,10 +7,18 @@ use std::ptr::NonNull;
 use objc2_application_services::{AXCopyMultipleAttributeOptions, AXError, AXUIElement, AXValue, AXValueType};
 use objc2_core_foundation::{CFArray, CFBoolean, CFNumber, CFRetained, CFString, CFType, CGPoint, CGSize};
 
+use objc2::rc::Retained;
+use objc2_foundation::{NSDictionary, NSNumber, NSObject, NSString};
+
 use crate::ax::{Attrs, Element, Read, Source};
+use crate::secure::{Probe, SEARCH_LIMIT};
 
 /// Seconds one AX message may take, so a hung app cannot stall the client.
 const TIMEOUT: f32 = 0.25;
+
+unsafe extern "C" {
+    fn CFGetTypeID(object: *const c_void) -> usize;
+}
 
 /// Set the timeout for every AX message of this process.
 pub fn set_global_timeout() {
@@ -67,6 +75,49 @@ impl AxRef {
         }
     }
 
+    /// Menu, popover, sheet, dialog, then everything else.
+    fn layer(&self) -> u8 {
+        let text = |a| {
+            self.copy(a)
+                .ok()
+                .and_then(|v| v.downcast::<CFString>().ok())
+                .map(|s| s.to_string())
+                .unwrap_or_default()
+        };
+        match (text("AXRole").as_str(), text("AXSubrole").as_str()) {
+            ("AXMenu", _) => 0,
+            ("AXPopover", _) => 1,
+            ("AXSheet", _) => 2,
+            ("AXDialog", _)
+            | (_, "AXDialog" | "AXSystemDialog" | "AXApplicationDialog" | "AXApplicationAlertDialog") => 3,
+            _ => 4,
+        }
+    }
+
+    fn string_read(&self, attr: &'static str) -> Read<String> {
+        match self.copy(attr) {
+            Ok(v) => v
+                .downcast::<CFString>()
+                .map_or(Read::Failed, |s| Read::Value(s.to_string())),
+            Err(AXError::NoValue | AXError::AttributeUnsupported) => Read::Absent,
+            Err(_) => Read::Failed,
+        }
+    }
+
+    fn parameterized(&self, attr: &'static str, parameter: &CFType) -> Result<CFRetained<CFType>, AXError> {
+        let mut value: *const CFType = std::ptr::null();
+        // SAFETY: a valid element, name and parameter; `value` gets +1 on success.
+        let err = unsafe {
+            self.0
+                .copy_parameterized_attribute_value(&name(attr), parameter, NonNull::from(&mut value))
+        };
+        match NonNull::new(value.cast_mut()) {
+            // SAFETY: the copy rule gives us the ownership.
+            Some(v) if err == AXError::Success => Ok(unsafe { CFRetained::from_raw(v) }),
+            _ => Err(err),
+        }
+    }
+
     fn elements(&self, attr: &'static str) -> Vec<AxRef> {
         self.copy(attr)
             .ok()
@@ -115,6 +166,104 @@ fn ax_value<T: Default>(v: &CFType, kind: AXValueType) -> Option<T> {
     // SAFETY: `out` has the C layout `kind` names; a mismatch returns false.
     let ok = unsafe { v.value(kind, NonNull::from(&mut out).cast::<c_void>()) };
     ok.then_some(out)
+}
+
+#[link(name = "ApplicationServices", kind = "framework")]
+unsafe extern "C" {
+    fn AXTextMarkerRangeGetTypeID() -> usize;
+    fn AXTextMarkerRangeCopyStartMarker(range: *const c_void) -> *const c_void;
+}
+
+impl Probe for AxRef {
+    fn role(&self) -> Read<String> {
+        self.string_read("AXRole")
+    }
+
+    fn subrole(&self) -> Read<String> {
+        self.string_read("AXSubrole")
+    }
+
+    fn parent(&self) -> Read<Self> {
+        self.read("AXParent")
+    }
+
+    fn child_list(&self) -> Read<Vec<Self>> {
+        match self.copy("AXChildren") {
+            Ok(v) => v
+                .downcast::<CFArray>()
+                .map_or(Read::Failed, |a| Read::Value(elements_of(&a))),
+            Err(AXError::NoValue | AXError::AttributeUnsupported) => Read::Absent,
+            Err(_) => Read::Failed,
+        }
+    }
+
+    fn caret(&self) -> Read<Self> {
+        let range = match self.copy("AXSelectedTextMarkerRange") {
+            Ok(r) => r,
+            Err(AXError::NoValue | AXError::AttributeUnsupported) => return Read::Absent,
+            Err(_) => return Read::Failed,
+        };
+        let pointer = CFRetained::as_ptr(&range).as_ptr().cast_const().cast::<c_void>();
+        // SAFETY: a live CF object; the type is checked before the copy.
+        let start = unsafe {
+            if CFGetTypeID(pointer) != AXTextMarkerRangeGetTypeID() {
+                return Read::Failed;
+            }
+            AXTextMarkerRangeCopyStartMarker(pointer)
+        };
+        let Some(start) = NonNull::new(start.cast_mut()) else {
+            return Read::Failed;
+        };
+        // SAFETY: the copy rule gives us the ownership of a CF object.
+        let start = unsafe { CFRetained::from_raw(start.cast::<CFType>()) };
+        match self.parameterized("AXUIElementForTextMarker", &start) {
+            Ok(v) => v
+                .downcast::<AXUIElement>()
+                .map_or(Read::Failed, |e| Read::Value(AxRef(e))),
+            Err(AXError::NoValue | AXError::AttributeUnsupported) => Read::Absent,
+            Err(_) => Read::Failed,
+        }
+    }
+
+    fn search_fields(&self) -> Read<Vec<Self>> {
+        let key = |s| NSString::from_str(s);
+        let keys = [
+            key("AXSearchKey"),
+            key("AXResultsLimit"),
+            key("AXDirection"),
+            key("AXVisibleOnly"),
+            key("AXImmediateDescendantsOnly"),
+        ];
+        let values: [Retained<NSObject>; 5] = [
+            key("AXTextFieldSearchKey").into_super(),
+            NSNumber::new_usize(SEARCH_LIMIT).into_super().into_super(),
+            key("AXDirectionNext").into_super(),
+            NSNumber::new_bool(false).into_super().into_super(),
+            NSNumber::new_bool(false).into_super().into_super(),
+        ];
+        let keys: Vec<&NSString> = keys.iter().map(|k| &**k).collect();
+        let values: Vec<&NSObject> = values.iter().map(|v| &**v).collect();
+        let predicate = NSDictionary::from_slices(&keys, &values);
+        // SAFETY: NSDictionary is toll-free bridged with CFDictionary.
+        let predicate = unsafe { &*Retained::as_ptr(&predicate).cast::<CFType>() };
+        match self.parameterized("AXUIElementsForSearchPredicate", predicate) {
+            // An answer it cannot give: walk the page.
+            Ok(v) => v
+                .downcast::<CFArray>()
+                .map_or(Read::Absent, |a| Read::Value(elements_of(&a))),
+            Err(
+                AXError::ParameterizedAttributeUnsupported
+                | AXError::AttributeUnsupported
+                | AXError::IllegalArgument
+                | AXError::NoValue,
+            ) => Read::Absent,
+            Err(_) => Read::Failed,
+        }
+    }
+
+    fn same(&self, other: &Self) -> bool {
+        self.0 == other.0
+    }
 }
 
 impl Element for AxRef {
@@ -214,6 +363,16 @@ impl Element for AxRef {
                 out.push(w);
             }
         }
+        // Menus opened from the menu bar are under no window.
+        if let Read::Value(bar) = self.read("AXMenuBar") {
+            for item in bar.elements("AXChildren") {
+                if item.bool_attr("AXSelected") == Some(true) {
+                    out.extend(item.elements("AXChildren"));
+                }
+            }
+        }
+        // Layers first, so the walk's node and time limits never cut them off.
+        out.sort_by_cached_key(AxRef::layer);
         out
     }
 
