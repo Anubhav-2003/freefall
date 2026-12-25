@@ -1,0 +1,23 @@
+[package]
+name = "freefall-server"
+description = "The native brain on the Freefall v1 protocol (loopback WebSocket)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+freefall-brain-api.workspace = true
+freefall-engine.workspace = true
+freefall-providers.workspace = true
+freefall-safety.workspace = true
+freefall-gate.workspace = true
+freefall-lines.workspace = true
+freefall-protocol.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+getrandom.workspace = true
+tokio-tungstenite = { version = "=0.30.0", default-features = false, features = ["handshake"] }
+futures-util = { version = "=0.3.34", default-features = false, features = ["sink", "std"] }

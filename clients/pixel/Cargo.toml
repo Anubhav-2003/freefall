@@ -1,0 +1,10 @@
+[package]
+name = "freefall-pixel"
+description = "Pixel kernels: swizzle, box downscale, change map. AVX2, NEON and scalar"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]

@@ -1,0 +1,26 @@
+[package]
+name = "freefall-macos"
+description = "Freefall client backends for macOS (Intel and Apple silicon)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+freefall-client-core.workspace = true
+freefall-pixel.workspace = true
+jpeg-encoder = { version = "=0.6.1", features = ["simd"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "=0.6.2"
+dispatch2 = "=0.3.1"
+objc2 = "=0.6.5"
+objc2-app-kit = "=0.3.2"
+objc2-application-services = "=0.3.2"
+objc2-core-foundation = "=0.3.2"
+objc2-core-graphics = "=0.3.2"
+objc2-core-media = "=0.3.2"
+objc2-core-video = "=0.3.2"
+objc2-foundation = "=0.3.2"
+objc2-screen-capture-kit = "=0.3.2"

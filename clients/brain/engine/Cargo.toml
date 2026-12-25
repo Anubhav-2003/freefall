@@ -1,0 +1,17 @@
+[package]
+name = "freefall-engine"
+description = "The native planner loop: prompt, turns, tasks, settle, verification"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+freefall-brain-api.workspace = true
+freefall-safety.workspace = true
+freefall-gate.workspace = true
+freefall-lines.workspace = true
+freefall-pycompat.workspace = true
+tokio.workspace = true
+serde_json.workspace = true

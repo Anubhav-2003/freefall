@@ -1,0 +1,19 @@
+[package]
+name = "freefall-native"
+description = "One native binary: brain and client together"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+freefall-client-core.workspace = true
+freefall-server.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+freefall-macos.workspace = true
+[target.'cfg(target_os = "linux")'.dependencies]
+freefall-linux = { path = "../linux" }
+[target.'cfg(windows)'.dependencies]
+freefall-windows = { path = "../windows" }
